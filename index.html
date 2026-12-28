@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Felix Nyakwara Omariba — Full-Stack Fintech &amp; AI Engineer in Nairobi, Kenya. Payment integrations (M-Pesa, Paystack, Flutterwave, Stripe), apps, and AI." />
-  <meta name="theme-color" content="#F42902" />
+  <meta name="theme-color" content="#1565FF" />
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Felix Nyakwara Omariba" />
@@ -18,10 +18,10 @@
   <meta property="og:image:alt" content="Felix Nyakwara Omariba — Full-Stack Fintech &amp; AI Engineer portfolio preview card" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Felix Nyakwara Omariba — Full-Stack Fintech &amp; AI Engineer" />
-  <meta name="twitter:description" content="Full-Stack Fintech &amp; AI Engineer in Ruiru / Nairobi, Kenya (Zetech Class of 2027). Building M-Pesa Daraja systems, multi-role PWAs, and Kenyan road AI." />
+  <meta name="twitter:description" content="Full-Stack Fintech &amp; AI Engineer in Nairobi, Kenya. Payment integrations, apps, and practical AI." />
   <meta name="twitter:image" content="https://omariba.vercel.app/og-preview.png" />
   <title>Felix Nyakwara Omariba — Full-Stack Fintech &amp; AI Engineer</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F42902'/%3E%3Cpath d='M16 18h18v7H24v5h8v6h-8v10h-8V18zm22 0h8l8 16V18h7v28h-7l-9-17v17h-7V18z' fill='%23FFFFFF'/%3E%3Ccircle cx='50' cy='15' r='5' fill='%23C9FB06'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231565FF'/%3E%3Cpath d='M16 18h18v7H24v5h8v6h-8v10h-8V18zm22 0h8l8 16V18h7v28h-7l-9-17v17h-7V18z' fill='%23FFFFFF'/%3E%3Ccircle cx='50' cy='15' r='5' fill='%23C9FB06'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,11 +33,12 @@
       theme: {
         extend: {
           colors: {
-            loud: '#F42902',
-            snow: '#FDFDFF',
-            warm: '#F5F5F2',
+            loud: '#1565FF',
+            snow: '#0A0A0D',
+            warm: '#111116',
+            card: '#15151C',
             lime: '#C9FB06',
-            ink: '#111111',
+            ink: '#FFFFFF',
             obsidian: '#0E0E10'
           },
           fontFamily: {
@@ -52,15 +53,16 @@
 
   <style>
     :root {
-      --loud: #F42902;
-      --snow: #FDFDFF;
-      --warm: #F5F5F2;
+      --loud: #1565FF;
+      --snow: #0A0A0D;
+      --warm: #111116;
+      --card: #15151C;
       --lime: #C9FB06;
-      --ink: #111111;
+      --ink: #FFFFFF;
       --obsidian: #0E0E10;
-      --grid-line-loud: rgba(255, 255, 255, 0.13);
+      --grid-line-loud: rgba(255, 255, 255, 0.14);
       --grid-line-dark: rgba(255, 255, 255, 0.06);
-      --hairline: rgba(17, 17, 17, 0.08);
+      --hairline: rgba(255, 255, 255, 0.09);
     }
 
     *, *::before, *::after {
@@ -107,12 +109,12 @@
       border-bottom: 1px solid var(--hairline);
     }
 
-    /* Editorial light surfaces (replacing heavy comic shadows) */
+    /* Editorial dark card surfaces */
     .editorial-card {
-      background: #FFFFFF;
-      border: 1.5px solid rgba(17, 17, 17, 0.09);
+      background: #15151C;
+      border: 1.5px solid rgba(255, 255, 255, 0.10);
       border-radius: 26px;
-      box-shadow: 0 14px 36px rgba(17, 17, 17, 0.06);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
       transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
                   box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
                   border-color 220ms ease;
@@ -120,8 +122,8 @@
 
     .editorial-card-interactive:hover {
       transform: translateY(-4px);
-      box-shadow: 0 22px 48px rgba(17, 17, 17, 0.10);
-      border-color: rgba(244, 41, 2, 0.28);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.60);
+      border-color: rgba(21, 101, 255, 0.55);
     }
 
     /* Dark glass cards for #process */
@@ -188,11 +190,11 @@
     }
 
     .glass-pill-cta {
-      background: linear-gradient(155deg, rgba(196, 26, 4, 0.80), rgba(145, 16, 2, 0.74));
+      background: linear-gradient(155deg, rgba(11, 56, 175, 0.86), rgba(8, 38, 128, 0.82));
       border: 1.5px solid rgba(255, 255, 255, 0.78);
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.55),
-        0 16px 34px rgba(0, 0, 0, 0.26);
+        0 16px 34px rgba(0, 0, 0, 0.30);
     }
 
     .glass-pill-cta:hover {
@@ -258,27 +260,27 @@
     }
 
     .glass-nav.nav-on-loud {
-      background: rgba(188, 28, 4, 0.36);
+      background: rgba(11, 56, 175, 0.42);
       border: 1.5px solid rgba(255, 255, 255, 0.72);
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.55),
-        0 14px 30px rgba(0, 0, 0, 0.16);
+        0 14px 30px rgba(0, 0, 0, 0.20);
     }
 
     .glass-nav.nav-on-light {
-      background: rgba(17, 17, 17, 0.86);
+      background: rgba(17, 17, 22, 0.88);
       border: 1.5px solid rgba(255, 255, 255, 0.22);
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.16),
-        0 16px 36px rgba(17, 17, 17, 0.24);
+        0 16px 36px rgba(0, 0, 0, 0.45);
     }
 
     .glass-nav.nav-on-lime {
-      background: rgba(38, 46, 12, 0.72);
+      background: rgba(38, 46, 12, 0.78);
       border: 1.5px solid rgba(255, 255, 255, 0.65);
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.32),
-        0 16px 34px rgba(17, 17, 17, 0.18);
+        0 16px 34px rgba(17, 17, 17, 0.22);
     }
 
     .nav-link {
@@ -303,7 +305,7 @@
     .nav-on-light .nav-link[aria-current="true"] {
       background-color: var(--lime);
       border-color: var(--lime);
-      color: var(--ink);
+      color: #0B0B0D;
     }
 
     .nav-on-lime .nav-link[aria-current="true"] {
@@ -312,30 +314,32 @@
       color: #FFFFFF;
     }
 
-    /* About section frosted-white bio pills & speech bubble */
+    /* About section dark pills & speech bubble (white -> black theme) */
     .about-pill {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(11, 11, 13, 0.90);
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
-      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      border: 1.5px solid rgba(11, 11, 13, 0.95);
       border-radius: 9999px;
-      color: #0B0B0D;
-      box-shadow: 0 12px 28px rgba(17, 17, 17, 0.11);
+      color: #FFFFFF;
+      box-shadow: 0 12px 28px rgba(17, 17, 17, 0.18);
       transform: rotate(var(--tilt, 0deg));
-      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, background-color 200ms ease;
     }
 
     .about-pill:hover {
       transform: rotate(0deg) translateY(-2px);
-      box-shadow: 0 16px 34px rgba(17, 17, 17, 0.16);
+      background: #1565FF;
+      border-color: #1565FF;
+      box-shadow: 0 16px 34px rgba(21, 101, 255, 0.28);
     }
 
     .about-speech {
       position: relative;
-      background: #FFFFFF;
-      color: #0B0B0D;
+      background: #0B0B0D;
+      color: #FFFFFF;
       border-radius: 9999px;
-      box-shadow: 0 12px 28px rgba(17, 17, 17, 0.12);
+      box-shadow: 0 12px 28px rgba(17, 17, 17, 0.20);
       cursor: pointer;
     }
 
@@ -346,7 +350,7 @@
       bottom: -8px;
       width: 16px;
       height: 16px;
-      background: #FFFFFF;
+      background: #0B0B0D;
       border-bottom-right-radius: 4px;
       transform: rotate(45deg);
     }
@@ -498,38 +502,26 @@
     }
 
     .shelf-card {
-      background: transparent;
-      border: 0;
-      padding: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.10);
+      border-radius: 22px;
+      background: #15151C;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
       cursor: pointer;
-      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 200ms ease,
+                  border-color 200ms ease;
     }
 
     .shelf-card:hover {
       transform: translateY(-3px);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.52);
+      border-color: rgba(255, 255, 255, 0.28);
     }
 
-    .shelf-thumb {
-      border-radius: 16px;
-      border: 2.5px solid rgba(17, 17, 17, 0.08);
-      box-shadow: 0 10px 22px rgba(17, 17, 17, 0.10);
-      overflow: hidden;
-      transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
-    }
-
-    .shelf-card[aria-selected="true"] .shelf-thumb {
-      border-color: var(--lime);
-      box-shadow: 0 0 0 4px var(--lime), 0 14px 30px rgba(17, 17, 17, 0.16);
-    }
-
-    .shelf-label {
-      color: rgba(17, 17, 17, 0.72);
-      transition: color 180ms ease;
-    }
-
-    .shelf-card[aria-selected="true"] .shelf-label {
-      color: #0B0B0D;
-      font-weight: 800;
+    .shelf-card[aria-selected="true"] {
+      border-color: var(--loud);
+      box-shadow: 0 0 0 3px rgba(21, 101, 255, 0.28), 0 18px 40px rgba(21, 101, 255, 0.22);
+      transform: translateY(-3px);
     }
 
     /* Sleek range slider */
@@ -539,8 +531,8 @@
       width: 100%;
       height: 12px;
       border-radius: 9999px;
-      border: 1px solid rgba(17, 17, 17, 0.10);
-      background: linear-gradient(to right, var(--lime) 0%, var(--lime) var(--fill, 0%), #E8E8E3 var(--fill, 0%), #E8E8E3 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(to right, var(--lime) 0%, var(--lime) var(--fill, 0%), #242430 var(--fill, 0%), #242430 100%);
       cursor: pointer;
     }
 
@@ -552,7 +544,7 @@
       border-radius: 9999px;
       background: var(--loud);
       border: 3px solid #FFFFFF;
-      box-shadow: 0 6px 16px rgba(244, 41, 2, 0.38);
+      box-shadow: 0 6px 18px rgba(21, 101, 255, 0.50);
       cursor: grab;
       transition: transform 140ms ease;
     }
@@ -567,22 +559,22 @@
       border-radius: 9999px;
       background: var(--loud);
       border: 3px solid #FFFFFF;
-      box-shadow: 0 6px 16px rgba(244, 41, 2, 0.38);
+      box-shadow: 0 6px 18px rgba(21, 101, 255, 0.50);
       cursor: grab;
     }
 
     /* FAQ accordion */
     details.faq-item {
-      border: 1.5px solid rgba(17, 17, 17, 0.09);
+      border: 1.5px solid rgba(255, 255, 255, 0.10);
       border-radius: 22px;
-      background: #FFFFFF;
-      box-shadow: 0 10px 26px rgba(17, 17, 17, 0.05);
+      background: #15151C;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
       transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
     }
 
     details.faq-item[open] {
-      border-color: rgba(244, 41, 2, 0.28);
-      box-shadow: 0 16px 36px rgba(17, 17, 17, 0.08);
+      border-color: rgba(21, 101, 255, 0.50);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.50);
     }
 
     details.faq-item summary {
@@ -685,7 +677,7 @@
     }
   </style>
 </head>
-<body class="bg-snow text-ink font-body selection:bg-lime selection:text-ink">
+<body class="bg-snow text-white font-body selection:bg-lime selection:text-[#0B0B0D]">
 
   <!-- Adaptive Sticky Frosted-Glass Capsule Navbar -->
   <header class="fixed top-3.5 left-0 right-0 z-50 px-3 sm:px-4 pointer-events-none">
@@ -790,33 +782,44 @@
       </div>
     </section>
 
-    <!-- 2. STRAIGHT OFF MY REPO -->
+    <!-- 2. STRAIGHT OFF MY REPO (Restored Banner Card Shelf & Boxed Story Layout) -->
     <section id="work" class="bg-snow section-divider py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-6xl">
-        <div class="text-center">
-          <div class="relative inline-block">
-            <h2 class="font-display font-black text-[clamp(2.3rem,6vw,4.4rem)] leading-[0.95] tracking-[-0.04em]">
-              Straight off my repo
-            </h2>
-            <svg aria-hidden="true" class="w-48 sm:w-64 h-4 ml-auto mt-1 overflow-visible" viewBox="0 0 280 18" preserveAspectRatio="none">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+          <div class="relative">
+            <p class="inline-flex items-center gap-1.5 rounded-full bg-loud/20 text-[#7AB0FF] border border-loud/30 px-3.5 py-1 font-pill font-semibold text-xs uppercase tracking-wider">Selected builds</p>
+            <div class="relative inline-block">
+              <h2 class="font-display font-black text-white text-[clamp(2.2rem,5.4vw,3.8rem)] leading-[0.98] tracking-[-0.035em] mt-2">
+                Straight off my repo
+              </h2>
+              <svg aria-hidden="true" class="hidden sm:block absolute -top-2 -right-9 w-8 h-8 overflow-visible" viewBox="0 0 64 64" fill="none">
+                <path class="marker-path" style="--len:40" stroke-width="8" d="M20 42 L14 20" />
+                <path class="marker-path" style="--len:40" stroke-width="8" d="M36 36 L44 14" />
+                <path class="marker-path" style="--len:40" stroke-width="8" d="M44 46 L58 34" />
+              </svg>
+            </div>
+            <svg aria-hidden="true" class="w-56 sm:w-72 h-4 mt-1.5 overflow-visible" viewBox="0 0 280 18" preserveAspectRatio="none">
               <path class="marker-path" style="--len:300" stroke-width="7" d="M4 12 C88 4, 190 4, 276 11" />
             </svg>
           </div>
+          <p class="text-sm sm:text-base text-white/65 max-w-xs font-medium">
+            Tap any build below to view it directly.
+          </p>
         </div>
 
-        <!-- Horizontal Poster Thumbnail Shelf -->
-        <div id="project-shelf" role="tablist" aria-label="Featured builds and expertise" class="shelf-scroll mt-9 flex items-start justify-start sm:justify-center gap-4 sm:gap-5 overflow-x-auto pb-4 pt-2 snap-x snap-mandatory"></div>
+        <!-- Horizontal Banner-Topped Project Shelf -->
+        <div id="project-shelf" role="tablist" aria-label="Featured builds and expertise" class="shelf-scroll mt-9 flex gap-4 overflow-x-auto pb-4 pt-1 snap-x snap-mandatory"></div>
 
-        <!-- Active Project Story (Clean Centered Headline + 2-Col Direct Copy) -->
-        <article id="project-story" role="tabpanel" aria-live="polite" class="mt-10 sm:mt-12 max-w-4xl mx-auto text-center"></article>
+        <!-- Active Project Boxed Story Card -->
+        <article id="project-story" role="tabpanel" aria-live="polite" class="editorial-card mt-7 p-6 sm:p-10"></article>
       </div>
     </section>
 
     <!-- 3. MY SKILLS & TOOLBOX -->
     <section id="toolbox" class="bg-warm section-divider py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-6xl">
-        <p class="inline-flex items-center rounded-full bg-loud/10 text-loud px-3.5 py-1 font-pill font-semibold text-xs uppercase tracking-wider">Skills &amp; stack</p>
-        <h2 class="font-display font-black text-[clamp(2.2rem,5.4vw,3.8rem)] leading-[0.98] tracking-[-0.035em] mt-2">
+        <p class="inline-flex items-center rounded-full bg-loud/20 text-[#7AB0FF] border border-loud/30 px-3.5 py-1 font-pill font-semibold text-xs uppercase tracking-wider">Skills &amp; stack</p>
+        <h2 class="font-display font-black text-white text-[clamp(2.2rem,5.4vw,3.8rem)] leading-[0.98] tracking-[-0.035em] mt-2">
           My skills &amp; toolbox
         </h2>
         <svg aria-hidden="true" class="w-48 sm:w-60 h-4 mt-1.5 overflow-visible" viewBox="0 0 210 18" preserveAspectRatio="none">
@@ -825,14 +828,14 @@
 
         <!-- Languages I use -->
         <div class="mt-7 flex flex-wrap items-center gap-2.5">
-          <span class="font-pill font-bold text-xs uppercase tracking-wider text-ink/60 mr-1">Languages:</span>
-          <span class="rounded-full bg-white border border-ink/10 px-4 py-1.5 font-display font-bold text-sm text-ink shadow-sm">Kotlin</span>
-          <span class="rounded-full bg-white border border-ink/10 px-4 py-1.5 font-display font-bold text-sm text-ink shadow-sm">TypeScript</span>
-          <span class="rounded-full bg-white border border-ink/10 px-4 py-1.5 font-display font-bold text-sm text-ink shadow-sm">JavaScript</span>
-          <span class="rounded-full bg-white border border-ink/10 px-4 py-1.5 font-display font-bold text-sm text-ink shadow-sm">Python</span>
-          <span class="rounded-full bg-white border border-ink/10 px-4 py-1.5 font-display font-bold text-sm text-ink shadow-sm">HTML</span>
-          <span class="rounded-full bg-white border border-ink/10 px-4 py-1.5 font-display font-bold text-sm text-ink shadow-sm">CSS</span>
-          <span class="rounded-full bg-white border border-ink/10 px-4 py-1.5 font-display font-bold text-sm text-ink shadow-sm">SQL</span>
+          <span class="font-pill font-bold text-xs uppercase tracking-wider text-white/60 mr-1">Languages:</span>
+          <span class="rounded-full bg-card border border-white/15 px-4 py-1.5 font-display font-bold text-sm text-white">Kotlin</span>
+          <span class="rounded-full bg-card border border-white/15 px-4 py-1.5 font-display font-bold text-sm text-white">TypeScript</span>
+          <span class="rounded-full bg-card border border-white/15 px-4 py-1.5 font-display font-bold text-sm text-white">JavaScript</span>
+          <span class="rounded-full bg-card border border-white/15 px-4 py-1.5 font-display font-bold text-sm text-white">Python</span>
+          <span class="rounded-full bg-card border border-white/15 px-4 py-1.5 font-display font-bold text-sm text-white">HTML</span>
+          <span class="rounded-full bg-card border border-white/15 px-4 py-1.5 font-display font-bold text-sm text-white">CSS</span>
+          <span class="rounded-full bg-card border border-white/15 px-4 py-1.5 font-display font-bold text-sm text-white">SQL</span>
         </div>
 
         <div class="editorial-card mt-7 p-6 sm:p-10">
@@ -854,8 +857,8 @@
     <!-- 4. MY SERVICES -->
     <section id="services" class="bg-snow section-divider py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-6xl">
-        <p class="inline-flex items-center rounded-full bg-loud/10 text-loud px-3.5 py-1 font-pill font-semibold text-xs uppercase tracking-wider">What I ship</p>
-        <h2 class="font-display font-black text-[clamp(2.2rem,5.4vw,3.8rem)] leading-[0.98] tracking-[-0.035em] mt-2">
+        <p class="inline-flex items-center rounded-full bg-loud/20 text-[#7AB0FF] border border-loud/30 px-3.5 py-1 font-pill font-semibold text-xs uppercase tracking-wider">What I ship</p>
+        <h2 class="font-display font-black text-white text-[clamp(2.2rem,5.4vw,3.8rem)] leading-[0.98] tracking-[-0.035em] mt-2">
           My services
         </h2>
         <svg aria-hidden="true" class="w-44 sm:w-56 h-4 mt-1.5 overflow-visible" viewBox="0 0 220 18" preserveAspectRatio="none">
@@ -864,33 +867,33 @@
 
         <div class="mt-10 grid gap-6 sm:grid-cols-2">
           <div class="editorial-card editorial-card-interactive p-7 sm:p-8 flex flex-col gap-3">
-            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-lime text-ink font-display font-black text-lg">01</span>
-            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.025em]">Payment Integrations</h3>
-            <p class="text-[15px] leading-relaxed text-ink/75">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-lime text-[#0B0B0D] font-display font-black text-lg">01</span>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.025em] text-white">Payment Integrations</h3>
+            <p class="text-[15px] leading-relaxed text-white/75">
               M-Pesa Daraja, Paystack, Flutterwave, Stripe, cards, and USSD — wired cleanly with verified webhooks.
             </p>
           </div>
 
           <div class="editorial-card editorial-card-interactive p-7 sm:p-8 flex flex-col gap-3">
             <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-loud text-white font-display font-black text-lg">02</span>
-            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.025em]">Multi-Role Apps</h3>
-            <p class="text-[15px] leading-relaxed text-ink/75">
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.025em] text-white">Multi-Role Apps</h3>
+            <p class="text-[15px] leading-relaxed text-white/75">
               Fast mobile-first web and Android apps built for real roles and low-bandwidth phones.
             </p>
           </div>
 
           <div class="editorial-card editorial-card-interactive p-7 sm:p-8 flex flex-col gap-3">
-            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-obsidian text-lime font-display font-black text-lg">03</span>
-            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.025em]">AI Engineering</h3>
-            <p class="text-[15px] leading-relaxed text-ink/75">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0A0A0D] border border-white/15 text-lime font-display font-black text-lg">03</span>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.025em] text-white">AI Engineering</h3>
+            <p class="text-[15px] leading-relaxed text-white/75">
               Practical Python pipelines and AI-assisted builds shipped with clean human review.
             </p>
           </div>
 
           <div class="editorial-card editorial-card-interactive p-7 sm:p-8 flex flex-col gap-3">
-            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-lime text-ink font-display font-black text-lg">04</span>
-            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.025em]">Delivery &amp; Maps</h3>
-            <p class="text-[15px] leading-relaxed text-ink/75">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-lime text-[#0B0B0D] font-display font-black text-lg">04</span>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.025em] text-white">Delivery &amp; Maps</h3>
+            <p class="text-[15px] leading-relaxed text-white/75">
               Live order tracking, rider matching, and smooth pickup-to-payout workflows.
             </p>
           </div>
@@ -945,23 +948,23 @@
     <!-- 5B. JOURNEY FILM & EXPANDABLE STORY (Directly Before About) -->
     <section id="journey" class="bg-snow section-divider py-20 sm:py-28 px-4 sm:px-6 lg:px-8 overflow-x-clip">
       <div class="mx-auto max-w-5xl text-center">
-        <h2 class="font-display font-black text-[#0B0B0D] tracking-[-0.04em] leading-[0.96] text-[clamp(2.2rem,5.8vw,4.2rem)]">
+        <h2 class="font-display font-black text-white tracking-[-0.04em] leading-[0.96] text-[clamp(2.2rem,5.8vw,4.2rem)]">
           The journey behind the code.
         </h2>
-        <p class="mt-3 text-sm sm:text-base font-medium text-ink/65">
+        <p class="mt-3 text-sm sm:text-base font-medium text-white/65">
           How an IT student built payment rails, apps &amp; AI — told by Felix.
         </p>
 
         <!-- Cinema Frame (Ready for Felix's AI Voiceover Film) -->
-        <div class="relative mx-auto mt-10 max-w-4xl aspect-video rounded-[28px] overflow-hidden border border-ink/10 shadow-[0_24px_60px_rgba(17,17,17,0.12)] bg-gradient-to-b from-[#F5F5F2] to-[#E6E6E1]">
+        <div class="relative mx-auto mt-10 max-w-4xl aspect-video rounded-[28px] overflow-hidden border border-white/12 shadow-[0_24px_60px_rgba(0,0,0,0.55)] bg-gradient-to-b from-[#171720] to-[#0D0D12]">
           <video id="journey-video" class="hidden w-full h-full object-cover bg-black" playsinline controls preload="metadata"></video>
 
           <!-- Editorial Stage Poster (Shown Until Voiceover Video Is Attached) -->
           <div id="journey-poster" class="relative w-full h-full flex items-center justify-center overflow-hidden select-none">
             <!-- Split Headline -->
             <div class="absolute inset-x-0 top-[14%] sm:top-[16%] flex items-center justify-between px-5 sm:px-12 font-display font-black text-[clamp(1.05rem,3.3vw,2.5rem)] tracking-[-0.035em] leading-none pointer-events-none z-10">
-              <span class="text-[#0B0B0D]">built to run</span>
-              <span class="text-loud">at any scale</span>
+              <span class="text-white">built to run</span>
+              <span class="text-[#5C9BFF]">at any scale</span>
             </div>
 
             <!-- Left Floating Mini Showcase Cards -->
@@ -970,7 +973,7 @@
                 <span class="w-4 h-4 rounded-full bg-lime self-end"></span>
                 <span class="font-display font-black text-[9px] leading-none text-left">SAFISHA</span>
               </div>
-              <div class="w-20 h-14 rounded-xl bg-obsidian text-lime p-2 flex items-end shadow-lg rotate-3 translate-x-6">
+              <div class="w-20 h-14 rounded-xl bg-[#0B0B0D] border border-white/15 text-lime p-2 flex items-end shadow-lg rotate-3 translate-x-6">
                 <span class="font-display font-black text-[9px] leading-none">PAYMENTS</span>
               </div>
             </div>
@@ -987,88 +990,88 @@
             </div>
 
             <!-- Center Portrait Frame -->
-            <div class="relative z-10 w-[34%] sm:w-[27%] aspect-square rounded-full border-[4px] sm:border-[6px] border-white shadow-[0_20px_50px_rgba(17,17,17,0.18)] overflow-hidden bg-[#ECEFE9] -translate-y-3 sm:-translate-y-4">
+            <div class="relative z-10 w-[34%] sm:w-[27%] aspect-square rounded-full border-[4px] sm:border-[6px] border-white/90 shadow-[0_20px_50px_rgba(0,0,0,0.45)] overflow-hidden bg-[#1D1D26] -translate-y-3 sm:-translate-y-4">
               <img src="felix-portrait.jpg" alt="Felix Nyakwara Omariba" class="w-full h-full object-cover object-top" />
             </div>
 
             <!-- Bottom-Center Lime Play Button -->
-            <button type="button" id="journey-play-btn" class="absolute bottom-5 sm:bottom-8 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2.5 rounded-full bg-lime text-[#0B0B0D] hover:bg-white px-6 sm:px-8 py-3 sm:py-3.5 font-display font-extrabold text-sm sm:text-base shadow-[0_14px_34px_rgba(17,17,17,0.20)] transition-all hover:scale-105 cursor-pointer whitespace-nowrap">
+            <button type="button" id="journey-play-btn" class="absolute bottom-5 sm:bottom-8 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2.5 rounded-full bg-lime text-[#0B0B0D] hover:bg-loud hover:text-white px-6 sm:px-8 py-3 sm:py-3.5 font-display font-extrabold text-sm sm:text-base shadow-[0_14px_34px_rgba(0,0,0,0.40)] transition-all hover:scale-105 cursor-pointer whitespace-nowrap">
               <svg aria-hidden="true" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
               <span>Play it with sound</span>
-              <span class="rounded-full bg-[#0B0B0D]/10 px-2 py-0.5 text-[11px] font-bold">Voiceover soon</span>
+              <span class="rounded-full bg-[#0B0B0D]/15 px-2 py-0.5 text-[11px] font-bold">Voiceover soon</span>
             </button>
           </div>
         </div>
 
         <!-- 4-Milestone Horizontal Timeline Row -->
         <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
-          <button type="button" data-story-chapter="story-zetech" class="group border-t-2 border-ink/12 hover:border-loud pt-5 flex items-start gap-3.5 bg-transparent cursor-pointer transition-colors text-left">
-            <span class="shrink-0 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-warm border border-ink/10 font-display font-black text-xs text-[#0B0B0D] group-hover:bg-lime transition-colors">ZU</span>
+          <button type="button" data-story-chapter="story-zetech" class="group border-t-2 border-white/15 hover:border-loud pt-5 flex items-start gap-3.5 bg-transparent cursor-pointer transition-colors text-left">
+            <span class="shrink-0 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-card border border-white/15 font-display font-black text-xs text-white group-hover:bg-lime group-hover:text-[#0B0B0D] transition-colors">ZU</span>
             <span>
-              <span class="block font-display font-extrabold text-base text-[#0B0B0D] leading-snug">Zetech University</span>
-              <span class="mt-1 block text-xs sm:text-sm font-medium text-ink/60 leading-snug">BSc IT, Class of 2027</span>
+              <span class="block font-display font-extrabold text-base text-white leading-snug">Zetech University</span>
+              <span class="mt-1 block text-xs sm:text-sm font-medium text-white/60 leading-snug">BSc IT, Class of 2027</span>
             </span>
           </button>
 
-          <button type="button" data-story-chapter="story-payments" class="group border-t-2 border-ink/12 hover:border-loud pt-5 flex items-start gap-3.5 bg-transparent cursor-pointer transition-colors text-left">
-            <span class="shrink-0 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0C172A] font-display font-black text-xs text-lime">PAY</span>
+          <button type="button" data-story-chapter="story-payments" class="group border-t-2 border-white/15 hover:border-loud pt-5 flex items-start gap-3.5 bg-transparent cursor-pointer transition-colors text-left">
+            <span class="shrink-0 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0C172A] border border-white/15 font-display font-black text-xs text-lime">PAY</span>
             <span>
-              <span class="block font-display font-extrabold text-base text-[#0B0B0D] leading-snug">Payment Systems</span>
-              <span class="mt-1 block text-xs sm:text-sm font-medium text-ink/60 leading-snug">M-Pesa, Paystack, Flutterwave &amp; Stripe</span>
+              <span class="block font-display font-extrabold text-base text-white leading-snug">Payment Systems</span>
+              <span class="mt-1 block text-xs sm:text-sm font-medium text-white/60 leading-snug">M-Pesa, Paystack, Flutterwave &amp; Stripe</span>
             </span>
           </button>
 
-          <button type="button" data-story-chapter="story-builds" class="group border-t-2 border-ink/12 hover:border-loud pt-5 flex items-start gap-3.5 bg-transparent cursor-pointer transition-colors text-left">
+          <button type="button" data-story-chapter="story-builds" class="group border-t-2 border-white/15 hover:border-loud pt-5 flex items-start gap-3.5 bg-transparent cursor-pointer transition-colors text-left">
             <span class="shrink-0 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-loud font-display font-black text-xs text-white">AI</span>
             <span>
-              <span class="block font-display font-extrabold text-base text-[#0B0B0D] leading-snug">Open-Source &amp; PWAs</span>
-              <span class="mt-1 block text-xs sm:text-sm font-medium text-ink/60 leading-snug">Umoja, DriveSync AI &amp; Mkulima</span>
+              <span class="block font-display font-extrabold text-base text-white leading-snug">Open-Source &amp; PWAs</span>
+              <span class="mt-1 block text-xs sm:text-sm font-medium text-white/60 leading-snug">Umoja, DriveSync AI &amp; Mkulima</span>
             </span>
           </button>
 
-          <button type="button" data-story-chapter="story-safisha" class="group border-t-2 border-ink/12 hover:border-loud pt-5 flex items-start gap-3.5 bg-transparent cursor-pointer transition-colors text-left">
+          <button type="button" data-story-chapter="story-safisha" class="group border-t-2 border-white/15 hover:border-loud pt-5 flex items-start gap-3.5 bg-transparent cursor-pointer transition-colors text-left">
             <span class="shrink-0 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#1B8A5A] font-display font-black text-xs text-lime">SA</span>
             <span>
-              <span class="block font-display font-extrabold text-base text-[#0B0B0D] leading-snug">Safisha Africa</span>
-              <span class="mt-1 block text-xs sm:text-sm font-medium text-ink/60 leading-snug">Founder &amp; Lead, Today</span>
+              <span class="block font-display font-extrabold text-base text-white leading-snug">Safisha Africa</span>
+              <span class="mt-1 block text-xs sm:text-sm font-medium text-white/60 leading-snug">Founder &amp; Lead, Today</span>
             </span>
           </button>
         </div>
 
         <!-- Expandable Read The Story Summary -->
         <details id="journey-story-details" class="mx-auto mt-10 max-w-2xl text-center">
-          <summary class="inline-flex items-center gap-2 font-display font-extrabold text-base sm:text-lg text-[#0B0B0D] border-b-2 border-[#0B0B0D] pb-0.5 hover:text-loud hover:border-loud transition-colors">
+          <summary class="inline-flex items-center gap-2 font-display font-extrabold text-base sm:text-lg text-white border-b-2 border-lime pb-0.5 hover:text-lime transition-colors">
             <span>Read the story</span>
             <svg aria-hidden="true" class="journey-chevron w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5l5 5 5-5"/></svg>
           </summary>
 
-          <div class="mt-8 space-y-6 text-[15px] sm:text-base leading-relaxed text-ink/80">
+          <div class="mt-8 space-y-6 text-[15px] sm:text-base leading-relaxed text-white/80">
             <p>
-              Yo! I'm Felix Omariba. Kila engineer huanza mahali. <span class="text-ink/50">(Every engineer starts somewhere.)</span>
+              Yo! I'm Felix Omariba. Kila engineer huanza mahali. <span class="text-white/50">(Every engineer starts somewhere.)</span>
             </p>
 
             <div id="story-zetech">
-              <h3 class="font-display font-extrabold text-lg text-[#0B0B0D]">Zetech University</h3>
+              <h3 class="font-display font-extrabold text-lg text-white">Zetech University</h3>
               <p class="mt-1">Started with IT fundamentals — learning how systems, databases, and networks actually work.</p>
             </div>
 
             <div id="story-payments">
-              <h3 class="font-display font-extrabold text-lg text-[#0B0B0D]">Payment Systems</h3>
+              <h3 class="font-display font-extrabold text-lg text-white">Payment Systems</h3>
               <p class="mt-1">Mastered real money rails: M-Pesa Daraja, Paystack, Flutterwave, Stripe, cards, and USSD with exact math.</p>
             </div>
 
             <div id="story-builds">
-              <h3 class="font-display font-extrabold text-lg text-[#0B0B0D]">Open-Source &amp; PWAs</h3>
+              <h3 class="font-display font-extrabold text-lg text-white">Open-Source &amp; PWAs</h3>
               <p class="mt-1">Shipped Umoja PWA, Mkulima, and DriveSync Kenya to solve real local problems on real phones.</p>
             </div>
 
             <div id="story-safisha">
-              <h3 class="font-display font-extrabold text-lg text-[#0B0B0D]">Safisha Africa</h3>
-              <p class="mt-1">And sasa hivi? <span class="text-ink/50">(Right now?)</span> Leading Safisha Africa — connecting households, shops, and riders seamlessly.</p>
+              <h3 class="font-display font-extrabold text-lg text-white">Safisha Africa</h3>
+              <p class="mt-1">And sasa hivi? <span class="text-white/50">(Right now?)</span> Leading Safisha Africa — connecting households, shops, and riders seamlessly.</p>
             </div>
 
-            <p class="pt-2 font-semibold text-[#0B0B0D]">
-              Still building. Still shipping. So… twende kazi! <span class="text-ink/50 font-normal">(Let's get to work!)</span>
+            <p class="pt-2 font-semibold text-white">
+              Still building. Still shipping. So… twende kazi! <span class="text-white/50 font-normal">(Let's get to work!)</span>
             </p>
           </div>
         </details>
@@ -1094,17 +1097,17 @@
               <g id="gear-rim-36"></g>
             </svg>
 
-            <!-- Hand-Drawn Red 3-Ray Burst (Top-Right above Speech Bubble) -->
+            <!-- Hand-Drawn Electric Blue 3-Ray Burst (Top-Right above Speech Bubble) -->
             <svg aria-hidden="true" class="hidden sm:block pointer-events-none absolute right-[18%] md:right-[21%] -top-[2%] w-12 h-12 md:w-14 md:h-14 overflow-visible" viewBox="0 0 64 64" fill="none">
-              <path d="M18 40 L12 20" stroke="#F42902" stroke-width="7.5" stroke-linecap="round"/>
-              <path d="M32 36 L34 12" stroke="#F42902" stroke-width="7.5" stroke-linecap="round"/>
-              <path d="M44 42 L56 26" stroke="#F42902" stroke-width="7.5" stroke-linecap="round"/>
+              <path d="M18 40 L12 20" stroke="#1565FF" stroke-width="7.5" stroke-linecap="round"/>
+              <path d="M32 36 L34 12" stroke="#1565FF" stroke-width="7.5" stroke-linecap="round"/>
+              <path d="M44 42 L56 26" stroke="#1565FF" stroke-width="7.5" stroke-linecap="round"/>
             </svg>
 
-            <!-- Hand-Drawn Red Squiggle Arrow (Bottom-Left pointing into White 9-Tooth Gear) -->
+            <!-- Hand-Drawn Electric Blue Squiggle Arrow (Bottom-Left pointing into White 9-Tooth Gear) -->
             <svg aria-hidden="true" class="hidden sm:block pointer-events-none absolute left-[11%] md:left-[12%] bottom-[8%] w-20 h-16 md:w-24 md:h-20 overflow-visible" viewBox="0 0 110 86" fill="none">
-              <path d="M8 70 L28 18 L52 64 L82 22 L98 22" stroke="#F42902" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M83 10 L100 22 L84 36" stroke="#F42902" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 70 L28 18 L52 64 L82 22 L98 22" stroke="#1565FF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M83 10 L100 22 L84 36" stroke="#1565FF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
 
             <!-- Circular Interactive Portrait -->
@@ -1181,8 +1184,8 @@
     <!-- 7. FAQ -->
     <section id="faq" class="bg-warm py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-4xl">
-        <p class="inline-flex items-center rounded-full bg-loud/10 text-loud px-3.5 py-1 font-pill font-semibold text-xs uppercase tracking-wider">Quick answers</p>
-        <h2 class="font-display font-black text-[clamp(2.2rem,5.4vw,3.6rem)] leading-[0.98] tracking-[-0.035em] mt-2">
+        <p class="inline-flex items-center rounded-full bg-loud/20 text-[#7AB0FF] border border-loud/30 px-3.5 py-1 font-pill font-semibold text-xs uppercase tracking-wider">Quick answers</p>
+        <h2 class="font-display font-black text-white text-[clamp(2.2rem,5.4vw,3.6rem)] leading-[0.98] tracking-[-0.035em] mt-2">
           FAQ
         </h2>
         <svg aria-hidden="true" class="w-24 h-4 mt-1.5 overflow-visible" viewBox="0 0 110 18" preserveAspectRatio="none">
@@ -1191,31 +1194,31 @@
 
         <div class="mt-9 flex flex-col gap-4">
           <details class="faq-item p-6 sm:p-7" open>
-            <summary class="flex items-center justify-between gap-4 font-display font-extrabold text-lg sm:text-xl">
+            <summary class="flex items-center justify-between gap-4 font-display font-extrabold text-lg sm:text-xl text-white">
               <span>Are you available for attachment, internships, or project work?</span>
-              <span class="faq-plus shrink-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-lime text-ink font-pill text-xl leading-none" aria-hidden="true">+</span>
+              <span class="faq-plus shrink-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-lime text-[#0B0B0D] font-pill text-xl leading-none" aria-hidden="true">+</span>
             </summary>
-            <p class="mt-4 pt-4 border-t border-ink/10 text-[15px] leading-relaxed text-ink/75">
+            <p class="mt-4 pt-4 border-t border-white/10 text-[15px] leading-relaxed text-white/75">
               Yes — I'm open to industrial attachments, internships, and scoped app or payment integration builds in Nairobi or remote.
             </p>
           </details>
 
           <details class="faq-item p-6 sm:p-7">
-            <summary class="flex items-center justify-between gap-4 font-display font-extrabold text-lg sm:text-xl">
+            <summary class="flex items-center justify-between gap-4 font-display font-extrabold text-lg sm:text-xl text-white">
               <span>What payment integrations do you do?</span>
-              <span class="faq-plus shrink-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-lime text-ink font-pill text-xl leading-none" aria-hidden="true">+</span>
+              <span class="faq-plus shrink-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-lime text-[#0B0B0D] font-pill text-xl leading-none" aria-hidden="true">+</span>
             </summary>
-            <p class="mt-4 pt-4 border-t border-ink/10 text-[15px] leading-relaxed text-ink/75">
+            <p class="mt-4 pt-4 border-t border-white/10 text-[15px] leading-relaxed text-white/75">
               M-Pesa Daraja (STK Push &amp; B2C), Paystack, Flutterwave, Stripe, cards, and USSD — all with clean webhooks and exact math.
             </p>
           </details>
 
           <details class="faq-item p-6 sm:p-7">
-            <summary class="flex items-center justify-between gap-4 font-display font-extrabold text-lg sm:text-xl">
+            <summary class="flex items-center justify-between gap-4 font-display font-extrabold text-lg sm:text-xl text-white">
               <span>Why do LinkedIn &amp; Telegram show "Soon"?</span>
-              <span class="faq-plus shrink-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-lime text-ink font-pill text-xl leading-none" aria-hidden="true">+</span>
+              <span class="faq-plus shrink-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-lime text-[#0B0B0D] font-pill text-xl leading-none" aria-hidden="true">+</span>
             </summary>
-            <p class="mt-4 pt-4 border-t border-ink/10 text-[15px] leading-relaxed text-ink/75">
+            <p class="mt-4 pt-4 border-t border-white/10 text-[15px] leading-relaxed text-white/75">
               Both links are being finalized. Use WhatsApp, Email, GitHub, or Facebook in the meantime.
             </p>
           </details>
@@ -1445,7 +1448,7 @@
               <div class="text-[5.5px] sm:text-[7px] font-bold tracking-wider uppercase text-lime">YOLO • IMU</div>
               <div class="relative h-8 sm:h-12 w-full rounded-md bg-black/30 border border-white/20 flex items-center justify-center">
                 <div class="w-6 h-5 sm:w-9 sm:h-7 border-2 border-lime rounded-sm relative">
-                  <span class="absolute -top-2 left-0 bg-lime text-ink text-[5px] sm:text-[6px] font-black px-0.5">MATATU</span>
+                  <span class="absolute -top-2 left-0 bg-lime text-[#0B0B0D] text-[5px] sm:text-[6px] font-black px-0.5">MATATU</span>
                 </div>
               </div>
               <div class="font-display font-black text-[8px] sm:text-[10px] leading-none">DRIVESYNC</div>
@@ -1812,7 +1815,7 @@
       }
 
       /* =====================================================================
-         6. PROJECT SHELF (POSTER THUMBNAILS) & ACTIVE STORY
+         6. RESTORED BANNER-TOPPED PROJECT SHELF & BOXED STORY CARD
          ===================================================================== */
       function renderProjectShelf() {
         const shelf = document.getElementById('project-shelf');
@@ -1826,16 +1829,23 @@
           card.id = `shelf-tab-${project.id}`;
           card.setAttribute('aria-selected', String(project.id === appState.activeProjectId));
           card.setAttribute('aria-controls', 'project-story');
-          card.className = 'shelf-card shrink-0 snap-start w-[106px] sm:w-[122px] flex flex-col items-center text-center gap-2.5';
+          card.className = 'shelf-card shrink-0 snap-start w-[238px] sm:w-[228px] lg:flex-1 lg:min-w-[198px] overflow-hidden text-left flex flex-col';
+          const shortStatus = project.status.split('•')[0].trim();
           card.innerHTML = `
-            <div class="shelf-thumb w-full aspect-[3/4] p-2.5 flex flex-col justify-between text-white" style="background:${project.bannerBg}">
-              <span class="self-start inline-flex h-7 w-7 items-center justify-center rounded-lg bg-white/20 text-white">${renderIcon(project.icon, 'w-3.5 h-3.5')}</span>
-              <div class="text-left">
-                <span class="block font-display font-black text-[12px] sm:text-[13px] leading-[0.95] tracking-[-0.02em]">${project.bannerGlyph}</span>
-                <span class="mt-0.5 block text-[8px] sm:text-[9px] font-bold tracking-wider uppercase text-lime">${project.bannerSub}</span>
+            <div class="w-full h-20 px-4 py-3 flex flex-col justify-between text-white" style="background:${project.bannerBg}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-pill font-semibold tracking-wider uppercase text-white/85">${project.bannerSub}</span>
+                <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-white/20 text-white">${renderIcon(project.icon, 'w-3.5 h-3.5')}</span>
               </div>
+              <span class="font-display font-black text-base tracking-[-0.02em] leading-none">${project.bannerGlyph}</span>
             </div>
-            <span class="shelf-label font-display font-bold text-xs sm:text-[13px] leading-tight px-0.5">${project.name}</span>
+            <div class="p-4 flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-display font-extrabold text-[17px] leading-tight text-white">${project.name}</h3>
+                <span class="rounded-full bg-lime text-[#0B0B0D] px-2.5 py-0.5 font-pill text-[10px] font-bold tracking-wide shrink-0">${shortStatus}</span>
+              </div>
+              <p class="text-xs font-medium text-white/65 leading-snug">${project.headline}</p>
+            </div>
           `;
           card.addEventListener('click', () => {
             selectProject(project.id, false);
@@ -1850,31 +1860,31 @@
         const project = PROJECTS.find((p) => p.id === appState.activeProjectId) || PROJECTS[0];
 
         const tagsHtml = project.tags
-          .map((tag) => `<span class="rounded-full bg-warm border border-ink/10 px-3 py-1 font-pill text-xs font-semibold text-ink/80">${tag}</span>`)
+          .map((tag) => `<span class="rounded-full bg-[#1F1F29] border border-white/15 px-3 py-1 font-pill text-xs font-semibold text-white/85">${tag}</span>`)
           .join('');
 
         story.innerHTML = `
-          <h3 class="font-display font-black text-2xl sm:text-4xl lg:text-5xl tracking-[-0.035em] leading-[1.02] text-[#0B0B0D]">
-            ${project.headline}
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-lime text-[#0B0B0D] px-3.5 py-1 font-pill text-xs font-bold tracking-wide">${project.status}</span>
+            <div class="flex flex-wrap gap-2">${tagsHtml}</div>
+          </div>
+
+          <h3 class="mt-5 font-display font-black text-2xl sm:text-4xl tracking-[-0.03em] leading-tight text-white">
+            ${project.name}: <span class="text-[#5C9BFF]">${project.headline}</span>
           </h3>
 
-          <p class="mt-3 text-sm sm:text-base font-medium text-ink/60">
-            <strong class="font-display font-extrabold text-[#0B0B0D]">${project.name}</strong> &nbsp;•&nbsp; ${project.status}
-          </p>
-
-          <div class="mt-8 grid gap-7 md:grid-cols-2 text-left border-t border-ink/10 pt-7">
-            <div>
-              <p class="font-display font-extrabold text-sm sm:text-base text-[#0B0B0D]">What it is</p>
-              <p class="mt-2 text-[15px] sm:text-base leading-relaxed text-ink/75">${project.whatItIs}</p>
+          <div class="mt-7 grid gap-5 md:grid-cols-2">
+            <div class="rounded-2xl bg-[#1D1D26] border border-white/10 p-6">
+              <p class="font-pill font-bold text-xs uppercase tracking-wider text-[#5C9BFF]">What it is</p>
+              <p class="mt-2.5 text-[15px] leading-relaxed text-white/85">${project.whatItIs}</p>
             </div>
-            <div>
-              <p class="font-display font-extrabold text-sm sm:text-base text-[#0B0B0D]">How I approached it</p>
-              <p class="mt-2 text-[15px] sm:text-base leading-relaxed text-ink/75">${project.approach}</p>
+            <div class="rounded-2xl bg-lime p-6">
+              <p class="font-pill font-bold text-xs uppercase tracking-wider text-[#0B0B0D]">How I approached it</p>
+              <p class="mt-2.5 text-[15px] font-medium leading-relaxed text-[#0B0B0D]">${project.approach}</p>
             </div>
           </div>
 
-          <div class="mt-6 flex flex-wrap items-center justify-center gap-2">${tagsHtml}</div>
-          <div class="mt-7 flex flex-wrap items-center justify-center gap-3" id="story-actions"></div>
+          <div class="mt-7 flex flex-wrap gap-3" id="story-actions"></div>
         `;
 
         const actions = document.getElementById('story-actions');
@@ -1911,7 +1921,7 @@
           apkA.href = project.apkUrl;
           apkA.target = '_blank';
           apkA.rel = 'noopener noreferrer';
-          apkA.className = 'action-pill bg-lime text-ink border-transparent px-5 py-2.5 text-sm';
+          apkA.className = 'action-pill bg-lime text-[#0B0B0D] border-transparent px-5 py-2.5 text-sm';
           apkA.innerHTML = `${renderIcon('download', 'w-4 h-4')}<span>${project.apkLabel || 'Download APK'}</span>`;
           actions.appendChild(apkA);
         }
@@ -1921,13 +1931,13 @@
           repoA.href = project.repoUrl;
           repoA.target = '_blank';
           repoA.rel = 'noopener noreferrer';
-          repoA.className = 'action-pill bg-obsidian text-white border-transparent px-5 py-2.5 text-sm';
+          repoA.className = 'action-pill bg-[#0B0B0D] text-white border-white/20 px-5 py-2.5 text-sm';
           repoA.innerHTML = `${renderIcon('code', 'w-4 h-4')}<span>GitHub Repo</span>`;
           actions.appendChild(repoA);
         } else if (project.repoToast) {
           const repoBtn = document.createElement('button');
           repoBtn.type = 'button';
-          repoBtn.className = 'action-pill bg-white text-ink border-dashed border-ink/25 px-5 py-2.5 text-sm';
+          repoBtn.className = 'action-pill bg-[#1D1D26] text-white/85 border-dashed border-white/25 px-5 py-2.5 text-sm';
           repoBtn.innerHTML = `${renderIcon('code', 'w-4 h-4')}<span>GitHub Repo</span>`;
           repoBtn.addEventListener('click', () => showToast(project.repoToast));
           actions.appendChild(repoBtn);
@@ -1991,30 +2001,31 @@
           const active = i === clamped;
           btn.setAttribute('aria-pressed', String(active));
           btn.classList.toggle('bg-lime', active);
-          btn.classList.toggle('text-ink', active);
+          btn.classList.toggle('text-[#0B0B0D]', active);
           btn.classList.toggle('border-transparent', active);
-          btn.classList.toggle('bg-warm', !active);
+          btn.classList.toggle('bg-[#1D1D26]', !active);
+          btn.classList.toggle('text-white/85', !active);
         });
 
         const detail = document.getElementById('toolbox-detail');
         if (!detail) return;
         const toolChips = stage.tools
-          .map((tool) => `<span class="rounded-full bg-white border border-ink/10 px-3 py-1 font-pill text-xs font-semibold text-ink">${tool}</span>`)
+          .map((tool) => `<span class="rounded-full bg-[#15151C] border border-white/15 px-3 py-1 font-pill text-xs font-semibold text-white">${tool}</span>`)
           .join('');
 
         detail.innerHTML = `
-          <div class="rounded-2xl bg-warm p-6">
-            <p class="font-pill font-bold text-xs uppercase tracking-wider text-loud">Tools</p>
-            <h3 class="mt-1 font-display font-extrabold text-xl">${stage.code} ${stage.name}</h3>
+          <div class="rounded-2xl bg-[#1D1D26] border border-white/10 p-6">
+            <p class="font-pill font-bold text-xs uppercase tracking-wider text-[#5C9BFF]">Tools</p>
+            <h3 class="mt-1 font-display font-extrabold text-xl text-white">${stage.code} ${stage.name}</h3>
             <div class="mt-3.5 flex flex-wrap gap-2">${toolChips}</div>
           </div>
-          <div class="rounded-2xl bg-obsidian text-white p-6">
+          <div class="rounded-2xl bg-[#0A0A0D] border border-white/10 text-white p-6">
             <p class="font-pill font-bold text-xs uppercase tracking-wider text-lime">What AI does</p>
             <p class="mt-2.5 text-[15px] leading-relaxed text-white/85">${stage.aiDoes}</p>
           </div>
-          <div class="rounded-2xl bg-lime text-ink p-6">
-            <p class="font-pill font-bold text-xs uppercase tracking-wider text-ink">My call</p>
-            <p class="mt-2.5 text-[15px] font-medium leading-relaxed text-ink">${stage.myCall}</p>
+          <div class="rounded-2xl bg-lime text-[#0B0B0D] p-6">
+            <p class="font-pill font-bold text-xs uppercase tracking-wider text-[#0B0B0D]">My call</p>
+            <p class="mt-2.5 text-[15px] font-medium leading-relaxed text-[#0B0B0D]">${stage.myCall}</p>
           </div>
         `;
       }
@@ -2081,7 +2092,7 @@
           group.appendChild(path);
         };
 
-        addGear(redG, 12, r12, 16, '#E92400');
+        addGear(redG, 12, r12, 16, '#1565FF');
         addGear(whiteG, 9, r9, 14, 'rgba(255, 255, 255, 0.88)');
         addGear(blackG, 16, r16, 26, '#161618');
         addGear(rimG, 36, r36, 164, 'rgba(255, 255, 255, 0.88)');
@@ -2176,7 +2187,7 @@
 
           const copyBtn = document.createElement('button');
           copyBtn.type = 'button';
-          copyBtn.className = 'on-loud rounded-full bg-white text-[#0B0B0D] hover:bg-lime px-8 sm:px-10 py-3.5 sm:py-4 font-display font-extrabold text-sm sm:text-base shadow-[0_12px_28px_rgba(0,0,0,0.16)] transition-all hover:-translate-y-0.5 cursor-pointer';
+          copyBtn.className = 'on-loud rounded-full bg-[#0B0B0D] text-white hover:bg-lime hover:text-[#0B0B0D] px-8 sm:px-10 py-3.5 sm:py-4 font-display font-extrabold text-sm sm:text-base shadow-[0_12px_28px_rgba(0,0,0,0.28)] transition-all hover:-translate-y-0.5 cursor-pointer';
           copyBtn.textContent = 'Copy email';
           copyBtn.addEventListener('click', () => {
             copyTextToClipboard(LINKS.email, `Email copied: ${LINKS.email}`);
@@ -2187,7 +2198,7 @@
           waLink.href = LINKS.whatsappUrl;
           waLink.target = '_blank';
           waLink.rel = 'noopener noreferrer';
-          waLink.className = 'on-loud inline-flex items-center justify-center rounded-full bg-lime text-[#0B0B0D] hover:bg-white px-8 sm:px-10 py-3.5 sm:py-4 font-display font-extrabold text-sm sm:text-base shadow-[0_12px_28px_rgba(0,0,0,0.16)] transition-all hover:-translate-y-0.5';
+          waLink.className = 'on-loud inline-flex items-center justify-center rounded-full bg-lime text-[#0B0B0D] hover:bg-[#0B0B0D] hover:text-white px-8 sm:px-10 py-3.5 sm:py-4 font-display font-extrabold text-sm sm:text-base shadow-[0_12px_28px_rgba(0,0,0,0.28)] transition-all hover:-translate-y-0.5';
           waLink.textContent = 'Message me on WhatsApp';
           primary.appendChild(waLink);
 
@@ -2195,7 +2206,7 @@
           ghLink.href = LINKS.github;
           ghLink.target = '_blank';
           ghLink.rel = 'noopener noreferrer';
-          ghLink.className = 'on-loud inline-flex items-center justify-center rounded-full bg-white text-[#0B0B0D] hover:bg-lime px-8 sm:px-10 py-3.5 sm:py-4 font-display font-extrabold text-sm sm:text-base shadow-[0_12px_28px_rgba(0,0,0,0.16)] transition-all hover:-translate-y-0.5';
+          ghLink.className = 'on-loud inline-flex items-center justify-center rounded-full bg-[#0B0B0D] text-white hover:bg-lime hover:text-[#0B0B0D] px-8 sm:px-10 py-3.5 sm:py-4 font-display font-extrabold text-sm sm:text-base shadow-[0_12px_28px_rgba(0,0,0,0.28)] transition-all hover:-translate-y-0.5';
           ghLink.textContent = 'Explore GitHub';
           primary.appendChild(ghLink);
         }
@@ -2210,10 +2221,10 @@
             const isLive = def.ready && Boolean(LINKS[def.urlKey]);
             const displayLabel = isLive ? def.label : def.soonLabel;
             const classes = id === 'github'
-              ? 'action-pill bg-[#0B0B0D] text-white border-transparent hover:bg-loud px-5 py-2.5 text-xs sm:text-sm'
+              ? 'action-pill bg-loud text-white border-transparent hover:bg-[#0B0B0D] px-5 py-2.5 text-xs sm:text-sm'
               : (isLive
-                  ? 'action-pill bg-white/90 text-[#0B0B0D] border-transparent hover:bg-white px-5 py-2.5 text-xs sm:text-sm'
-                  : 'action-pill bg-white/55 text-[#0B0B0D]/80 border-dashed border-[#0B0B0D]/25 hover:bg-white/80 px-5 py-2.5 text-xs sm:text-sm');
+                  ? 'action-pill bg-[#0B0B0D] text-white border-transparent hover:bg-loud px-5 py-2.5 text-xs sm:text-sm'
+                  : 'action-pill bg-[#0B0B0D]/55 text-white/90 border-dashed border-[#0B0B0D]/30 hover:bg-[#0B0B0D] px-5 py-2.5 text-xs sm:text-sm');
             const el = createChannelElement(def, classes, `${renderIcon(def.icon, 'w-4 h-4')}<span>${displayLabel}</span>`);
             aboutLinks.appendChild(el);
           });

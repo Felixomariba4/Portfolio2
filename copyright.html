@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Copyright policy for Felix Nyakwara Omariba — source code, apps, APIs, private posts, photos, and portfolio rights." />
-  <meta name="theme-color" content="#F42902" />
+  <meta name="theme-color" content="#1565FF" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Felix Nyakwara Omariba" />
   <meta property="og:title" content="Copyright — Felix Nyakwara Omariba" />
@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="Look all you like. Ask before you use it." />
   <meta name="twitter:image" content="https://omariba.vercel.app/og-preview.png" />
   <title>Copyright — Felix Nyakwara Omariba</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F42902'/%3E%3Cpath d='M16 18h18v7H24v5h8v6h-8v10h-8V18zm22 0h8l8 16V18h7v28h-7l-9-17v17h-7V18z' fill='%23FFFFFF'/%3E%3Ccircle cx='50' cy='15' r='5' fill='%23C9FB06'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231565FF'/%3E%3Cpath d='M16 18h18v7H24v5h8v6h-8v10h-8V18zm22 0h8l8 16V18h7v28h-7l-9-17v17h-7V18z' fill='%23FFFFFF'/%3E%3Ccircle cx='50' cy='15' r='5' fill='%23C9FB06'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,9 +31,10 @@
       theme: {
         extend: {
           colors: {
-            loud: '#F42902',
-            snow: '#FDFDFF',
-            warm: '#F5F5F2',
+            loud: '#1565FF',
+            surface: '#0A0A0D',
+            surfaceAlt: '#111116',
+            card: '#15151C',
             lime: '#C9FB06',
             ink: '#111111',
             obsidian: '#0E0E10'
@@ -50,12 +51,13 @@
 
   <style>
     :root {
-      --loud: #F42902;
-      --snow: #FDFDFF;
+      --loud: #1565FF;
+      --bg-dark: #0A0A0D;
+      --bg-alt: #111116;
       --lime: #C9FB06;
       --ink: #111111;
       --obsidian: #0E0E10;
-      --grid-line-loud: rgba(255, 255, 255, 0.13);
+      --grid-line-loud: rgba(255, 255, 255, 0.14);
     }
 
     *, *::before, *::after {
@@ -64,16 +66,16 @@
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--snow);
-      color: var(--ink);
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
       overflow-x: clip;
     }
 
     body {
       margin: 0;
       font-family: "Archivo", system-ui, -apple-system, sans-serif;
-      background-color: var(--snow);
-      color: var(--ink);
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
@@ -91,11 +93,11 @@
       border-radius: 9999px;
       -webkit-backdrop-filter: blur(18px) saturate(170%);
       backdrop-filter: blur(18px) saturate(170%);
-      background: rgba(17, 17, 17, 0.86);
+      background: rgba(17, 17, 22, 0.88);
       border: 1.5px solid rgba(255, 255, 255, 0.22);
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.16),
-        0 16px 36px rgba(17, 17, 17, 0.24);
+        0 16px 36px rgba(0, 0, 0, 0.45);
     }
 
     .nav-link {
@@ -107,7 +109,7 @@
     }
 
     .nav-link:hover {
-      background-color: rgba(255, 255, 255, 0.18);
+      background-color: rgba(255, 255, 255, 0.16);
       color: #FFFFFF;
     }
 
@@ -155,7 +157,7 @@
     }
   </style>
 </head>
-<body class="bg-snow text-ink font-body selection:bg-lime selection:text-ink">
+<body class="bg-surface text-white font-body selection:bg-lime selection:text-ink">
 
   <!-- Sticky Smoked-Glass Navbar -->
   <header class="fixed top-3.5 left-0 right-0 z-50 px-3 sm:px-4 pointer-events-none">
@@ -175,14 +177,14 @@
   </header>
 
   <main>
-    <section class="bg-snow pt-32 pb-20 sm:pt-36 sm:pb-24 px-4 sm:px-6 lg:px-8">
+    <section class="bg-surface pt-32 pb-20 sm:pt-36 sm:pb-24 px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-5xl text-center">
         <h1 class="font-display font-black text-loud tracking-[-0.04em] leading-[0.94] text-[clamp(2.4rem,6.8vw,4.9rem)]">
           <span class="block">Look all you like. Ask</span>
           <span class="block">before you <span class="relative inline-block">use it.<svg aria-hidden="true" class="w-full h-4 sm:h-5 -mt-1 overflow-visible" viewBox="0 0 220 24" preserveAspectRatio="none"><path class="marker-path" style="--len:240" stroke-width="6.5" d="M4 13 C68 6, 148 5, 216 10" /><path class="marker-path" style="--len:160" stroke-width="5.5" d="M42 20 C96 15, 162 14, 212 17" /></svg></span></span>
         </h1>
 
-        <p class="mx-auto mt-7 max-w-xl text-[15px] sm:text-[17px] font-medium leading-relaxed text-[#111111]">
+        <p class="mx-auto mt-7 max-w-xl text-[15px] sm:text-[17px] font-medium leading-relaxed text-white/80">
           Copyright protects my work from the moment I build it. Share the link with anyone. For anything else you need my written yes first, and nobody may show my work as their own.
         </p>
 
@@ -223,22 +225,22 @@
           </div>
         </div>
 
-        <p class="mx-auto mt-12 max-w-xl text-[15px] sm:text-[17px] font-medium leading-relaxed text-[#111111]">
+        <p class="mx-auto mt-12 max-w-xl text-[15px] sm:text-[17px] font-medium leading-relaxed text-white/80">
           Do you want to use something? Have you seen my work under another name? Tell me what it is and where.
         </p>
 
-        <a href="#contact" id="write-to-me-btn" class="mt-6 inline-flex items-center justify-center rounded-full bg-loud text-white hover:bg-[#0B0B0D] px-9 py-4 font-display font-extrabold text-base sm:text-lg shadow-[0_12px_28px_rgba(244,41,2,0.26)] transition-all hover:-translate-y-0.5">
+        <a href="#contact" id="write-to-me-btn" class="mt-6 inline-flex items-center justify-center rounded-full bg-loud text-white hover:bg-lime hover:text-[#0B0B0D] px-9 py-4 font-display font-extrabold text-base sm:text-lg shadow-[0_12px_28px_rgba(21,101,255,0.34)] transition-all hover:-translate-y-0.5">
           Write to me
         </a>
 
-        <p class="mt-8 text-xs sm:text-sm font-medium text-[#111111]/75">
+        <p class="mt-8 text-xs sm:text-sm font-medium text-white/60">
           Last changed on 28 December 2026
         </p>
       </div>
     </section>
   </main>
 
-  <!-- Matching Loud-Grid Contact Footer -->
+  <!-- Matching Blue-Grid Contact Footer -->
   <footer id="contact" class="bg-loud-grid text-white py-24 sm:py-28 px-4 sm:px-6 lg:px-8 relative overflow-x-clip">
     <div class="mx-auto max-w-5xl text-center relative">
       <div class="relative inline-block">
@@ -255,7 +257,7 @@
       </div>
 
       <p class="mt-6 sm:mt-7 mx-auto max-w-xl text-[15px] sm:text-[18px] font-semibold leading-snug text-white/95">
-        I'm open to internships, attachments, and fintech or AI projects. Tell me what you're building and when you need it.
+        Open to internships, attachments, and payment or software projects.
       </p>
 
       <div class="mt-10 sm:mt-12">
@@ -265,13 +267,13 @@
       </div>
 
       <div class="mt-9 sm:mt-10 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
-        <button type="button" id="copy-email-btn" class="on-loud rounded-full bg-white text-[#0B0B0D] hover:bg-lime px-8 sm:px-10 py-3.5 sm:py-4 font-display font-extrabold text-sm sm:text-base shadow-[0_12px_28px_rgba(0,0,0,0.16)] transition-all hover:-translate-y-0.5 cursor-pointer">
+        <button type="button" id="copy-email-btn" class="on-loud rounded-full bg-[#0B0B0D] text-white hover:bg-lime hover:text-[#0B0B0D] px-8 sm:px-10 py-3.5 sm:py-4 font-display font-extrabold text-sm sm:text-base shadow-[0_12px_28px_rgba(0,0,0,0.28)] transition-all hover:-translate-y-0.5 cursor-pointer">
           Copy email
         </button>
-        <a href="https://wa.me/254187229847" target="_blank" rel="noopener noreferrer" class="on-loud inline-flex items-center justify-center rounded-full bg-lime text-[#0B0B0D] hover:bg-white px-8 sm:px-10 py-3.5 sm:py-4 font-display font-extrabold text-sm sm:text-base shadow-[0_12px_28px_rgba(0,0,0,0.16)] transition-all hover:-translate-y-0.5">
+        <a href="https://wa.me/254187229847" target="_blank" rel="noopener noreferrer" class="on-loud inline-flex items-center justify-center rounded-full bg-lime text-[#0B0B0D] hover:bg-[#0B0B0D] hover:text-white px-8 sm:px-10 py-3.5 sm:py-4 font-display font-extrabold text-sm sm:text-base shadow-[0_12px_28px_rgba(0,0,0,0.28)] transition-all hover:-translate-y-0.5">
           Message me on WhatsApp
         </a>
-        <a href="https://github.com/Felixomariba4" target="_blank" rel="noopener noreferrer" class="on-loud inline-flex items-center justify-center rounded-full bg-white text-[#0B0B0D] hover:bg-lime px-8 sm:px-10 py-3.5 sm:py-4 font-display font-extrabold text-sm sm:text-base shadow-[0_12px_28px_rgba(0,0,0,0.16)] transition-all hover:-translate-y-0.5">
+        <a href="https://github.com/Felixomariba4" target="_blank" rel="noopener noreferrer" class="on-loud inline-flex items-center justify-center rounded-full bg-[#0B0B0D] text-white hover:bg-lime hover:text-[#0B0B0D] px-8 sm:px-10 py-3.5 sm:py-4 font-display font-extrabold text-sm sm:text-base shadow-[0_12px_28px_rgba(0,0,0,0.28)] transition-all hover:-translate-y-0.5">
           Explore GitHub
         </a>
       </div>
