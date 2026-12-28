@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Felix Nyakwara Omariba — Full-Stack Fintech &amp; AI Engineer and final-year BSc Information Technology student at Zetech University (Class of 2027) based in Ruiru / Nairobi, Kenya." />
+  <meta name="description" content="Felix Nyakwara Omariba — Full-Stack Fintech &amp; AI Engineer in Nairobi, Kenya. Payment integrations (M-Pesa, Paystack, Flutterwave, Stripe), apps, and AI." />
   <meta name="theme-color" content="#F42902" />
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Felix Nyakwara Omariba" />
   <meta property="og:title" content="Felix Nyakwara Omariba — Full-Stack Fintech &amp; AI Engineer" />
-  <meta property="og:description" content="Full-Stack Fintech &amp; AI Engineer in Ruiru / Nairobi, Kenya (Zetech Class of 2027). Building M-Pesa Daraja systems, multi-role PWAs, and Kenyan road AI." />
+  <meta property="og:description" content="Full-Stack Fintech &amp; AI Engineer in Nairobi, Kenya. Payment integrations, apps, and practical AI." />
   <meta property="og:url" content="https://omariba.vercel.app" />
   <meta property="og:image" content="https://omariba.vercel.app/og-preview.png" />
   <meta property="og:image:width" content="1200" />
@@ -498,26 +498,38 @@
     }
 
     .shelf-card {
-      border: 1.5px solid rgba(17, 17, 17, 0.09);
-      border-radius: 22px;
-      background: #FFFFFF;
-      box-shadow: 0 10px 26px rgba(17, 17, 17, 0.05);
+      background: transparent;
+      border: 0;
+      padding: 0;
       cursor: pointer;
-      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 200ms ease,
-                  border-color 200ms ease;
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .shelf-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 16px 34px rgba(17, 17, 17, 0.09);
-      border-color: rgba(17, 17, 17, 0.22);
     }
 
-    .shelf-card[aria-selected="true"] {
-      border-color: var(--loud);
-      box-shadow: 0 0 0 3px rgba(244, 41, 2, 0.14), 0 18px 38px rgba(244, 41, 2, 0.12);
-      transform: translateY(-3px);
+    .shelf-thumb {
+      border-radius: 16px;
+      border: 2.5px solid rgba(17, 17, 17, 0.08);
+      box-shadow: 0 10px 22px rgba(17, 17, 17, 0.10);
+      overflow: hidden;
+      transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
+    }
+
+    .shelf-card[aria-selected="true"] .shelf-thumb {
+      border-color: var(--lime);
+      box-shadow: 0 0 0 4px var(--lime), 0 14px 30px rgba(17, 17, 17, 0.16);
+    }
+
+    .shelf-label {
+      color: rgba(17, 17, 17, 0.72);
+      transition: color 180ms ease;
+    }
+
+    .shelf-card[aria-selected="true"] .shelf-label {
+      color: #0B0B0D;
+      font-weight: 800;
     }
 
     /* Sleek range slider */
@@ -704,19 +716,19 @@
 
           <!-- Concise Crisp White 2-Line Subheadline -->
           <p class="mt-5 sm:mt-6 mx-auto max-w-2xl text-[15px] sm:text-[18px] font-semibold leading-snug text-white/95">
-            I'm Felix Omariba, a Full-Stack Fintech &amp; AI Engineer in Nairobi. I build M-Pesa systems, multi-role PWAs and AI tools that work on real Kenyan phones.
+            I'm Felix Omariba, a Full-Stack Fintech &amp; AI Engineer in Nairobi. I build payment integrations, apps, and practical AI.
           </p>
         </div>
 
         <!-- Orbit Stage + Flanking Tilted Frosted-Glass Role Pills -->
         <div class="relative mt-6 sm:mt-10 w-full">
           <!-- Flanking Tilted Frosted-Glass Role Pills (Desktop lg+) -->
-          <button type="button" data-jump-project="mkulima" style="--tilt:-9deg" class="hidden lg:inline-flex glass-pill on-loud role-pill-float absolute left-2 xl:left-6 -top-6 z-30 items-center justify-center rounded-full px-9 py-3.5 font-display font-extrabold text-xl xl:text-2xl text-white cursor-pointer">
-            <span>Fintech</span>
+          <button type="button" data-jump-project="payments-expert" style="--tilt:-9deg" class="hidden lg:inline-flex glass-pill on-loud role-pill-float absolute left-2 xl:left-6 -top-6 z-30 items-center justify-center rounded-full px-9 py-3.5 font-display font-extrabold text-xl xl:text-2xl text-white cursor-pointer">
+            <span>Payments</span>
           </button>
 
           <button type="button" data-jump-project="safisha-v2" style="--tilt:7deg" class="hidden lg:inline-flex glass-pill on-loud role-pill-float absolute left-8 xl:left-16 bottom-1 z-30 items-center justify-center rounded-full px-9 py-3.5 font-display font-extrabold text-xl xl:text-2xl text-white cursor-pointer">
-            <span>PWAs &amp; Apps</span>
+            <span>Apps</span>
           </button>
 
           <button type="button" data-jump-project="drivesync-kenya" style="--tilt:-7deg" class="hidden lg:inline-flex glass-pill on-loud role-pill-float absolute right-2 xl:right-8 top-1/2 -translate-y-1/2 z-30 items-center justify-center rounded-full px-9 py-3.5 font-display font-extrabold text-xl xl:text-2xl text-white cursor-pointer">
@@ -729,7 +741,7 @@
               <ellipse id="orbit-ellipse" class="orbit-ring-glow" cx="50%" cy="50%" rx="220" ry="62" fill="none" stroke="#C9FB06" stroke-width="7" />
             </svg>
 
-            <!-- 9 Bespoke Mini Visual Poster Cards Injected via JS -->
+            <!-- 6 Crisp Poster Cards Injected via JS -->
             <div id="orbit-layer" class="absolute inset-0"></div>
 
             <!-- Center Frosted Crimson Glass CTA -->
@@ -740,11 +752,11 @@
 
           <!-- Responsive Role Pills Cluster (Mobile / Tablet < lg) -->
           <div class="mt-6 flex lg:hidden flex-wrap items-center justify-center gap-3">
-            <button type="button" data-jump-project="mkulima" style="--tilt:-3deg" class="glass-pill on-loud role-pill-float rounded-full px-6 py-2.5 font-display font-extrabold text-sm sm:text-base text-white cursor-pointer">
-              <span>Fintech</span>
+            <button type="button" data-jump-project="payments-expert" style="--tilt:-3deg" class="glass-pill on-loud role-pill-float rounded-full px-6 py-2.5 font-display font-extrabold text-sm sm:text-base text-white cursor-pointer">
+              <span>Payments</span>
             </button>
             <button type="button" data-jump-project="safisha-v2" style="--tilt:2deg" class="glass-pill on-loud role-pill-float rounded-full px-6 py-2.5 font-display font-extrabold text-sm sm:text-base text-white cursor-pointer">
-              <span>PWAs &amp; Apps</span>
+              <span>Apps</span>
             </button>
             <button type="button" data-jump-project="drivesync-kenya" style="--tilt:-2deg" class="glass-pill on-loud role-pill-float rounded-full px-6 py-2.5 font-display font-extrabold text-sm sm:text-base text-white cursor-pointer">
               <span>AI Systems</span>
@@ -764,48 +776,49 @@
     <!-- 2. STRAIGHT OFF MY REPO -->
     <section id="work" class="bg-snow section-divider py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-6xl">
-        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-          <div class="relative">
-            <p class="inline-flex items-center gap-1.5 rounded-full bg-loud/10 text-loud px-3.5 py-1 font-pill font-semibold text-xs uppercase tracking-wider">Selected builds</p>
-            <div class="relative inline-block">
-              <h2 class="font-display font-black text-[clamp(2.2rem,5.4vw,3.8rem)] leading-[0.98] tracking-[-0.035em] mt-2">
-                Straight off my repo
-              </h2>
-              <svg aria-hidden="true" class="hidden sm:block absolute -top-2 -right-9 w-8 h-8 overflow-visible" viewBox="0 0 64 64" fill="none">
-                <path class="marker-path" style="--len:40" stroke-width="8" d="M20 42 L14 20" />
-                <path class="marker-path" style="--len:40" stroke-width="8" d="M36 36 L44 14" />
-                <path class="marker-path" style="--len:40" stroke-width="8" d="M44 46 L58 34" />
-              </svg>
-            </div>
-            <svg aria-hidden="true" class="w-56 sm:w-72 h-4 mt-1.5 overflow-visible" viewBox="0 0 280 18" preserveAspectRatio="none">
+        <div class="text-center">
+          <div class="relative inline-block">
+            <h2 class="font-display font-black text-[clamp(2.3rem,6vw,4.4rem)] leading-[0.95] tracking-[-0.04em]">
+              Straight off my repo
+            </h2>
+            <svg aria-hidden="true" class="w-48 sm:w-64 h-4 ml-auto mt-1 overflow-visible" viewBox="0 0 280 18" preserveAspectRatio="none">
               <path class="marker-path" style="--len:300" stroke-width="7" d="M4 12 C88 4, 190 4, 276 11" />
             </svg>
           </div>
-          <p class="text-sm sm:text-base text-ink/65 max-w-xs font-medium">
-            Tap any build below to explore the architecture, live links, and engineering approach.
-          </p>
         </div>
 
-        <!-- Horizontal / 4-Column Project Shelf With Mini Visual Banner Previews -->
-        <div id="project-shelf" role="tablist" aria-label="Featured projects" class="shelf-scroll mt-9 flex gap-4 overflow-x-auto pb-4 pt-1 snap-x snap-mandatory"></div>
+        <!-- Horizontal Poster Thumbnail Shelf -->
+        <div id="project-shelf" role="tablist" aria-label="Featured builds and expertise" class="shelf-scroll mt-9 flex items-start justify-start sm:justify-center gap-4 sm:gap-5 overflow-x-auto pb-4 pt-2 snap-x snap-mandatory"></div>
 
-        <!-- Active Project Story Card -->
-        <article id="project-story" role="tabpanel" aria-live="polite" class="editorial-card mt-7 p-6 sm:p-10"></article>
+        <!-- Active Project Story (Clean Centered Headline + 2-Col Direct Copy) -->
+        <article id="project-story" role="tabpanel" aria-live="polite" class="mt-10 sm:mt-12 max-w-4xl mx-auto text-center"></article>
       </div>
     </section>
 
-    <!-- 3. MY TOOLBOX -->
+    <!-- 3. MY SKILLS & TOOLBOX -->
     <section id="toolbox" class="bg-warm section-divider py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-6xl">
-        <p class="inline-flex items-center rounded-full bg-loud/10 text-loud px-3.5 py-1 font-pill font-semibold text-xs uppercase tracking-wider">Workflow &amp; stack</p>
+        <p class="inline-flex items-center rounded-full bg-loud/10 text-loud px-3.5 py-1 font-pill font-semibold text-xs uppercase tracking-wider">Skills &amp; stack</p>
         <h2 class="font-display font-black text-[clamp(2.2rem,5.4vw,3.8rem)] leading-[0.98] tracking-[-0.035em] mt-2">
-          My toolbox
+          My skills &amp; toolbox
         </h2>
-        <svg aria-hidden="true" class="w-40 sm:w-52 h-4 mt-1.5 overflow-visible" viewBox="0 0 210 18" preserveAspectRatio="none">
+        <svg aria-hidden="true" class="w-48 sm:w-60 h-4 mt-1.5 overflow-visible" viewBox="0 0 210 18" preserveAspectRatio="none">
           <path class="marker-path" style="--len:230" stroke-width="7" d="M4 11 C68 15, 138 4, 206 11" />
         </svg>
 
-        <div class="editorial-card mt-9 p-6 sm:p-10">
+        <!-- Languages I use -->
+        <div class="mt-7 flex flex-wrap items-center gap-2.5">
+          <span class="font-pill font-bold text-xs uppercase tracking-wider text-ink/60 mr-1">Languages:</span>
+          <span class="rounded-full bg-white border border-ink/10 px-4 py-1.5 font-display font-bold text-sm text-ink shadow-sm">Kotlin</span>
+          <span class="rounded-full bg-white border border-ink/10 px-4 py-1.5 font-display font-bold text-sm text-ink shadow-sm">TypeScript</span>
+          <span class="rounded-full bg-white border border-ink/10 px-4 py-1.5 font-display font-bold text-sm text-ink shadow-sm">JavaScript</span>
+          <span class="rounded-full bg-white border border-ink/10 px-4 py-1.5 font-display font-bold text-sm text-ink shadow-sm">Python</span>
+          <span class="rounded-full bg-white border border-ink/10 px-4 py-1.5 font-display font-bold text-sm text-ink shadow-sm">HTML</span>
+          <span class="rounded-full bg-white border border-ink/10 px-4 py-1.5 font-display font-bold text-sm text-ink shadow-sm">CSS</span>
+          <span class="rounded-full bg-white border border-ink/10 px-4 py-1.5 font-display font-bold text-sm text-ink shadow-sm">SQL</span>
+        </div>
+
+        <div class="editorial-card mt-7 p-6 sm:p-10">
           <!-- Clickable Stage Pill Tabs -->
           <div id="toolbox-stages" class="flex flex-wrap gap-2 sm:gap-2.5" role="group" aria-label="Engineering stages"></div>
 
@@ -833,35 +846,35 @@
         </svg>
 
         <div class="mt-10 grid gap-6 sm:grid-cols-2">
-          <div class="editorial-card editorial-card-interactive p-7 sm:p-8 flex flex-col gap-3.5">
+          <div class="editorial-card editorial-card-interactive p-7 sm:p-8 flex flex-col gap-3">
             <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-lime text-ink font-display font-black text-lg">01</span>
-            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.025em]">M-Pesa &amp; Fintech APIs</h3>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.025em]">Payment Integrations</h3>
             <p class="text-[15px] leading-relaxed text-ink/75">
-              Daraja STK Push, B2C payouts, idempotent callbacks, automatic reversal on failed transfers, and exact integer-KES or <code class="px-1.5 py-0.5 rounded-md bg-lime/40 text-ink text-xs font-semibold">Decimal</code> ledgers.
+              M-Pesa Daraja, Paystack, Flutterwave, Stripe, cards, and USSD — wired cleanly with verified webhooks.
             </p>
           </div>
 
-          <div class="editorial-card editorial-card-interactive p-7 sm:p-8 flex flex-col gap-3.5">
+          <div class="editorial-card editorial-card-interactive p-7 sm:p-8 flex flex-col gap-3">
             <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-loud text-white font-display font-black text-lg">02</span>
-            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.025em]">Multi-Role PWAs</h3>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.025em]">Multi-Role Apps</h3>
             <p class="text-[15px] leading-relaxed text-ink/75">
-              Installable mobile-first web and Android-paired experiences with strict role separation — Customer, Shop, Driver, Clerk, Manager, and Admin portals synced cleanly.
+              Fast mobile-first web and Android apps built for real roles and low-bandwidth phones.
             </p>
           </div>
 
-          <div class="editorial-card editorial-card-interactive p-7 sm:p-8 flex flex-col gap-3.5">
+          <div class="editorial-card editorial-card-interactive p-7 sm:p-8 flex flex-col gap-3">
             <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-obsidian text-lime font-display font-black text-lg">03</span>
-            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.025em]">AI-Assisted Engineering</h3>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.025em]">AI Engineering</h3>
             <p class="text-[15px] leading-relaxed text-ink/75">
-              Model-assisted prototyping paired with strict human code review, API contracts, edge-case testing, and Python pipelines for Kenyan real-world perception data.
+              Practical Python pipelines and AI-assisted builds shipped with clean human review.
             </p>
           </div>
 
-          <div class="editorial-card editorial-card-interactive p-7 sm:p-8 flex flex-col gap-3.5">
+          <div class="editorial-card editorial-card-interactive p-7 sm:p-8 flex flex-col gap-3">
             <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-lime text-ink font-display font-black text-lg">04</span>
-            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.025em]">Delivery &amp; Maps Flows</h3>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.025em]">Delivery &amp; Maps</h3>
             <p class="text-[15px] leading-relaxed text-ink/75">
-              Keyless OpenStreetMap tracking, live rider dispatch matching, pickup vs. self drop-off pricing rules, and real-time handoff confirmation gates on low-end Android phones.
+              Live order tracking, rider matching, and smooth pickup-to-payout workflows.
             </p>
           </div>
         </div>
@@ -887,25 +900,25 @@
         <div class="mt-11 grid gap-6 md:grid-cols-3">
           <div class="dark-glass-card p-7 sm:p-8">
             <p class="font-display font-black text-4xl text-lime leading-none">01</p>
-            <h3 class="font-display font-extrabold text-xl sm:text-2xl mt-4 text-white">Audit &amp; Contract</h3>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl mt-4 text-white">Plan</h3>
             <p class="mt-3 text-[15px] leading-relaxed text-white/75">
-              Lock down API payloads, roles, payment state machines, and edge cases before writing UI. No fuzzy math or surprise schema changes mid-sprint.
+              Lock API rules, roles, and payment math before coding.
             </p>
           </div>
 
           <div class="dark-glass-card p-7 sm:p-8">
             <p class="font-display font-black text-4xl text-lime leading-none">02</p>
-            <h3 class="font-display font-extrabold text-xl sm:text-2xl mt-4 text-white">Build in Rounds</h3>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl mt-4 text-white">Build</h3>
             <p class="mt-3 text-[15px] leading-relaxed text-white/75">
-              Ship small, reviewable vertical slices from database to screen. Keep each round crisp, fast, and clickable so feedback lands early.
+              Ship clean, testable slices straight from database to screen.
             </p>
           </div>
 
           <div class="dark-glass-card p-7 sm:p-8">
             <p class="font-display font-black text-4xl text-lime leading-none">03</p>
-            <h3 class="font-display font-extrabold text-xl sm:text-2xl mt-4 text-white">Phone Test &amp; Ship</h3>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl mt-4 text-white">Ship</h3>
             <p class="mt-3 text-[15px] leading-relaxed text-white/75">
-              Stress-test layouts, scroll ergonomics, and payment callbacks on real phones over Kenyan mobile networks, then deploy cleanly via <strong class="text-lime">GitHub → Vercel</strong>.
+              Test on real phones and deploy live via <strong class="text-lime">GitHub → Vercel</strong>.
             </p>
           </div>
         </div>
@@ -944,8 +957,8 @@
               <path d="M83 10 L100 22 L84 36" stroke="#F42902" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
 
-            <!-- Circular Interactive Portrait (Felix's real headshot; alternates with workspace desk on poke) -->
-            <button type="button" id="geared-portrait-card" class="portrait-trigger group absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[37%] aspect-square rounded-full p-0 border-[4px] sm:border-[6px] border-white/95 bg-[#F2F4F0] shadow-[0_0_0_6px_rgba(255,255,255,0.28),0_24px_50px_rgba(17,17,17,0.22)] overflow-hidden cursor-pointer" aria-label="Interactive portrait of Felix Omariba. Click to spin the gears, cycle quotes, and flip between portrait and workspace.">
+            <!-- Circular Interactive Portrait -->
+            <button type="button" id="geared-portrait-card" class="portrait-trigger group absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[37%] aspect-square rounded-full p-0 border-[4px] sm:border-[6px] border-white/95 bg-[#F2F4F0] shadow-[0_0_0_6px_rgba(255,255,255,0.28),0_24px_50px_rgba(17,17,17,0.22)] overflow-hidden cursor-pointer" aria-label="Interactive portrait of Felix Omariba. Click to spin the gears and cycle quotes.">
               <img id="about-portrait-img" src="felix-portrait.jpg" alt="Felix Nyakwara Omariba" class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105" />
             </button>
 
@@ -998,10 +1011,10 @@
           </div>
         </div>
 
-        <!-- Centered Bio Paragraph, Direct Links & Copy Bio Pills -->
+        <!-- Centered Bio Paragraph, Direct Links & Account Pills -->
         <div class="mx-auto mt-10 sm:mt-12 max-w-2xl text-center">
           <p class="text-[16px] sm:text-[19px] font-semibold leading-relaxed text-[#0B0B0D]">
-            I'm a Full-Stack Fintech &amp; AI Engineer and final-year BSc IT student at Zetech University (Class of 2027). I build M-Pesa Daraja payment engines, multi-role PWAs like Safisha Africa, and Kenyan road AI — engineered to run fast on real phones.
+            I'm a Full-Stack Fintech &amp; AI Engineer studying BSc IT at Zetech University ('27). I specialize in payment integrations, fast apps, and practical AI built for real phones.
           </p>
 
           <div class="mt-5 flex flex-wrap items-center justify-center gap-4 text-[15px] sm:text-base font-display font-extrabold text-[#0B0B0D]">
@@ -1009,20 +1022,6 @@
             <span aria-hidden="true" class="opacity-40">•</span>
             <a href="mailto:felixomariba026@gmail.com" class="underline decoration-2 underline-offset-4 hover:text-loud transition-colors">Email Felix</a>
           </div>
-
-          <!-- Ruiru Workspace Showcase Card -->
-          <figure class="mx-auto mt-8 max-w-2xl rounded-[24px] bg-white/90 p-2.5 sm:p-3 shadow-[0_20px_50px_rgba(17,17,17,0.14)] text-left">
-            <div class="relative overflow-hidden rounded-[18px] bg-[#161618]">
-              <img src="felix-workspace.jpg" alt="Felix Nyakwara Omariba working at his triple-screen setup in Ruiru, Kenya" class="w-full aspect-[16/10] object-cover object-center block" />
-              <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/70 px-3 py-1 font-pill text-[11px] font-semibold text-white backdrop-blur-md border border-white/20">
-                <span class="h-2 w-2 rounded-full bg-lime"></span>
-                Ruiru Desk • Triple-Screen Setup
-              </span>
-            </div>
-            <figcaption class="px-2 pt-2.5 pb-1 text-center font-pill text-xs sm:text-[13px] font-semibold text-[#0B0B0D]/80">
-              Where Safisha Africa, Umoja PWA, DriveSync Kenya &amp; Mkulima ship.
-            </figcaption>
-          </figure>
 
           <div class="mt-8 flex flex-wrap items-center justify-center gap-2.5" id="about-account-links" aria-label="Direct account links"></div>
         </div>
@@ -1047,17 +1046,17 @@
               <span class="faq-plus shrink-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-lime text-ink font-pill text-xl leading-none" aria-hidden="true">+</span>
             </summary>
             <p class="mt-4 pt-4 border-t border-ink/10 text-[15px] leading-relaxed text-ink/75">
-              Yes — I'm a final-year BSc Information Technology student at Zetech University (Class of 2027) based in Ruiru / Nairobi, Kenya. I'm open to industrial attachment, software/fintech internships, AI evaluation collaborations, and scoped PWA or M-Pesa API builds.
+              Yes — I'm open to industrial attachments, internships, and scoped app or payment integration builds in Nairobi or remote.
             </p>
           </details>
 
           <details class="faq-item p-6 sm:p-7">
             <summary class="flex items-center justify-between gap-4 font-display font-extrabold text-lg sm:text-xl">
-              <span>What payment integrations have you built?</span>
+              <span>What payment integrations do you do?</span>
               <span class="faq-plus shrink-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-lime text-ink font-pill text-xl leading-none" aria-hidden="true">+</span>
             </summary>
             <p class="mt-4 pt-4 border-t border-ink/10 text-[15px] leading-relaxed text-ink/75">
-              M-Pesa Daraja STK Push and B2C payout workflows with idempotent webhook callbacks, strict integer-KES escrow splits (Safisha Africa), automatic wallet reversal on failed B2C transfers, and exact <code class="px-1.5 py-0.5 rounded-md bg-lime/50 text-ink text-xs font-semibold">Decimal</code> SACCO waterfall ledgers (Mkulima).
+              M-Pesa Daraja (STK Push &amp; B2C), Paystack, Flutterwave, Stripe, cards, and USSD — all with clean webhooks and exact math.
             </p>
           </details>
 
@@ -1067,7 +1066,7 @@
               <span class="faq-plus shrink-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-lime text-ink font-pill text-xl leading-none" aria-hidden="true">+</span>
             </summary>
             <p class="mt-4 pt-4 border-t border-ink/10 text-[15px] leading-relaxed text-ink/75">
-              My LinkedIn profile is temporarily restricted while recovery wraps up, and my public Telegram contact link is being finalized. Both are wired into the single <code class="px-1.5 py-0.5 rounded-md bg-lime/50 text-ink text-xs font-semibold">LINKS</code> object so flipping them live is a one-line change. In the meantime, my Website, GitHub, and Facebook are live.
+              Both links are being finalized. Use WhatsApp, Email, GitHub, or Facebook in the meantime.
             </p>
           </details>
         </div>
@@ -1094,7 +1093,7 @@
       </div>
 
       <p class="mt-6 sm:mt-7 mx-auto max-w-xl text-[15px] sm:text-[18px] font-semibold leading-snug text-white/95">
-        I'm open to internships, attachments, and fintech or AI projects. Tell me what you're building and when you need it.
+        Open to internships, attachments, and payment or software projects.
       </p>
 
       <!-- Giant Clickable Underlined Email Address -->
@@ -1217,7 +1216,7 @@
       ];
 
       /* =====================================================================
-         2. 9 BESPOKE MINI VISUAL POSTER CARDS FOR THE 3D ORBIT RING
+         2. 6 CRISP POSTER CARDS FOR THE 3D ORBIT RING (NO PROFILE PHOTO)
          ===================================================================== */
       const ORBIT_POSTERS = [
         {
@@ -1238,19 +1237,19 @@
                   <path d="M18 10c4 4 6 8 6 11a6 6 0 1 1-12 0c0-3 2-7 6-11z" fill="#C9FB06"/>
                 </svg>
                 <div class="font-display font-black text-[9px] sm:text-[11px] leading-[0.95]">SAFISHA</div>
-                <div class="text-[6px] sm:text-[7px] text-lime font-bold mt-0.5">v2.0.8 APK</div>
+                <div class="text-[6px] sm:text-[7px] text-lime font-bold mt-0.5">AFRICA</div>
               </div>
             </div>`
         },
         {
-          id: 'mpesa',
-          label: 'M-Pesa STK Push & Ledger Engine',
+          id: 'payments',
+          label: 'Payment Integrations — M-Pesa, Paystack, Flutterwave & Stripe',
           targetType: 'project',
-          targetId: 'mkulima',
+          targetId: 'payments-expert',
           bg: 'linear-gradient(160deg, #0C172A 0%, #072A1E 100%)',
           html: `
             <div class="w-full h-full p-2 flex flex-col justify-between text-white">
-              <div class="text-[6px] sm:text-[7px] font-bold tracking-widest uppercase text-[#34D399]">DARAJA API</div>
+              <div class="text-[5.5px] sm:text-[7px] font-bold tracking-widest uppercase text-[#34D399]">ALL RAILS</div>
               <div class="flex items-center justify-center my-0.5">
                 <svg class="w-7 h-7 sm:w-10 sm:h-10" viewBox="0 0 40 40" fill="none">
                   <path d="M20 4l12 5v9c0 8.5-5.2 14.8-12 18-6.8-3.2-12-9.5-12-18V9l12-5z" fill="rgba(52,211,153,0.18)" stroke="#34D399" stroke-width="2"/>
@@ -1258,8 +1257,8 @@
                 </svg>
               </div>
               <div>
-                <div class="font-display font-black text-[8px] sm:text-[10.5px] leading-none">M-PESA</div>
-                <div class="text-[6px] sm:text-[7px] text-white/75 font-semibold mt-0.5">KES LEDGER</div>
+                <div class="font-display font-black text-[8px] sm:text-[10px] leading-none">PAYMENTS</div>
+                <div class="text-[5.5px] sm:text-[6.5px] text-lime font-semibold mt-0.5">M-Pesa • Cards</div>
               </div>
             </div>`
         },
@@ -1322,74 +1321,13 @@
           targetId: 'about',
           bg: '#0B0B0D',
           html: `
-            <div class="relative w-full h-full overflow-hidden">
-              <img src="felix-portrait.jpg" alt="" class="w-full h-full object-cover object-top" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
-              <div class="absolute inset-x-0 bottom-0 p-1.5 sm:p-2 flex flex-col items-center text-center">
-                <svg class="w-6 h-4 sm:w-8 sm:h-5" viewBox="0 0 42 28" fill="none">
-                  <path d="M2 3h16v5H9v4h7v5H9v8H2V3z" fill="#C9FB06"/>
-                  <path d="M21 3h6.8L35 16.5V3h6v22h-6.6L27 11.2V25h-6V3z" fill="#FFFFFF"/>
-                </svg>
-                <div class="font-display font-black text-[6.5px] sm:text-[8px] tracking-[0.12em] text-white mt-0.5">OMARIBA</div>
-              </div>
-            </div>`
-        },
-        {
-          id: 'e2ee',
-          label: 'E2EE Inspection Chat — Safisha Africa',
-          targetType: 'project',
-          targetId: 'safisha-v2',
-          bg: 'linear-gradient(155deg, #0F172A 0%, #0D9488 100%)',
-          html: `
-            <div class="w-full h-full p-2 flex flex-col justify-between text-white">
-              <div class="text-[5.5px] sm:text-[7px] font-bold uppercase text-[#5EEAD4]">P-256</div>
-              <div class="flex items-center justify-center">
-                <svg class="w-7 h-7 sm:w-10 sm:h-10" viewBox="0 0 40 40" fill="none">
-                  <rect x="10" y="18" width="20" height="15" rx="4" fill="#C9FB06"/>
-                  <path d="M14 18v-4a6 6 0 1 1 12 0v4" stroke="#5EEAD4" stroke-width="3"/>
-                  <circle cx="20" cy="25.5" r="2.2" fill="#0F172A"/>
-                </svg>
-              </div>
-              <div class="font-display font-black text-[8px] sm:text-[10.5px] leading-none">E2EE CHAT</div>
-            </div>`
-        },
-        {
-          id: 'livemaps',
-          label: 'Live OSM Rider Tracking — Safisha Africa',
-          targetType: 'project',
-          targetId: 'safisha-v2',
-          bg: 'linear-gradient(160deg, #1E293B 0%, #111827 100%)',
-          html: `
-            <div class="w-full h-full p-2 flex flex-col justify-between text-white relative overflow-hidden">
-              <svg class="absolute inset-0 w-full h-full opacity-35" viewBox="0 0 80 110" fill="none">
-                <path d="M0 30h80M0 70h80M25 0v110M58 0v110" stroke="#94A3B8" stroke-width="1"/>
-                <path d="M12 88 C28 60, 44 62, 66 24" stroke="#C9FB06" stroke-width="3.5" stroke-linecap="round"/>
-                <circle cx="66" cy="24" r="5" fill="#C9FB06"/>
+            <div class="w-full h-full p-2 flex flex-col items-center justify-center text-center">
+              <svg class="w-9 h-7 sm:w-14 sm:h-10" viewBox="0 0 42 28" fill="none">
+                <path d="M2 3h16v5H9v4h7v5H9v8H2V3z" fill="#C9FB06"/>
+                <path d="M21 3h6.8L35 16.5V3h6v22h-6.6L27 11.2V25h-6V3z" fill="#FFFFFF"/>
               </svg>
-              <span class="relative z-10 text-[5.5px] sm:text-[7px] font-bold uppercase text-lime">OSM LIVE</span>
-              <div class="relative z-10">
-                <div class="font-display font-black text-[8px] sm:text-[10px] leading-none">LIVE MAPS</div>
-                <div class="text-[5.5px] sm:text-[6.5px] text-white/75 mt-0.5">Bike Pin</div>
-              </div>
-            </div>`
-        },
-        {
-          id: 'vercel',
-          label: 'Nairobi Desk — Live Builds & Contact',
-          targetType: 'section',
-          targetId: 'contact',
-          bg: '#09090B',
-          html: `
-            <div class="relative w-full h-full overflow-hidden">
-              <img src="felix-workspace.jpg" alt="" class="w-full h-full object-cover object-center" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/35"></div>
-              <div class="relative z-10 w-full h-full p-1.5 sm:p-2 flex flex-col justify-between text-white">
-                <span class="self-start rounded-full bg-black/55 border border-lime/60 px-1.5 py-0.5 text-[5px] sm:text-[6.5px] font-bold uppercase tracking-wider text-lime">LIVE</span>
-                <div>
-                  <div class="font-display font-black text-[7.5px] sm:text-[9.5px] leading-none">NAIROBI</div>
-                  <div class="text-[5.5px] sm:text-[6.5px] text-lime font-semibold mt-0.5">Desk • Live</div>
-                </div>
-              </div>
+              <div class="mt-1.5 font-display font-black text-[7px] sm:text-[9px] tracking-[0.14em] text-white">OMARIBA</div>
+              <div class="text-[5px] sm:text-[6.5px] font-bold tracking-widest text-lime uppercase mt-0.5">NAIROBI</div>
             </div>`
         }
       ];
@@ -1398,83 +1336,92 @@
         {
           id: 'safisha-v2',
           name: 'Safisha Africa',
-          status: 'LIVE • VERCEL',
-          badgeClass: 'bg-lime text-ink',
-          bannerBg: 'linear-gradient(135deg, #1B8A5A 0%, #0A3826 100%)',
-          bannerLabel: 'ANDROID v2.0.8 + VERCEL',
+          status: 'LIVE • ANDROID + WEB',
+          bannerBg: 'linear-gradient(155deg, #1B8A5A 0%, #0A3826 100%)',
           bannerGlyph: 'SAFISHA',
-          headline: 'Feeds-first hygiene community & automated cleaning marketplace',
-          whatItIs: 'A live multi-role platform (Android v2.0.8 + Vercel portal) connecting Kenyan households, verified cleaning shops, and delivery riders across 7 service categories — combining a public community feed with M-Pesa Daraja/cash payments, Self Drop-Off, keyless OpenStreetMap + Esri Satellite live moving motorbike tracking, Google Maps navigation, and E2EE inspection chat.',
-          approach: 'Built around strict module isolation, Dark Mode by default, a single deterministic integer-KES checkout ledger, deduplicated shop/service directory cards, and 43/43 passing unit tests. Customers, shops, and drivers advance bookings manually in real time with zero fake timers.',
-          tags: ['Kotlin', 'Compose', 'M-Pesa Daraja', 'E2EE Chat', 'Vercel', 'OpenStreetMap'],
+          bannerSub: 'AFRICA',
+          headline: 'Hygiene feed & cleaning marketplace',
+          whatItIs: 'A live Android and web platform connecting households, verified cleaning shops, and delivery riders.',
+          approach: 'Clean role flows, integer-KES checkout, and real-time order updates built for Kenyan phones.',
+          tags: ['Kotlin', 'Compose', 'M-Pesa', 'Vercel'],
           liveUrl: LINKS.safishaLive,
           liveReady: true,
-          liveToast: '',
           apkUrl: LINKS.safishaApk,
           apkLabel: 'Download APK (v2.0.8)',
           repoUrl: '',
           repoReady: false,
-          repoToast: 'Safisha Africa source repo is private — tap Open Live or Download APK to test v2.0.8.',
+          repoToast: 'Private repo — tap Open Live or Download APK.',
           icon: 'sparkles'
+        },
+        {
+          id: 'payments-expert',
+          name: 'Payment Integrations',
+          status: 'EXPERT • ALL RAILS',
+          bannerBg: 'linear-gradient(160deg, #0C172A 0%, #072A1E 100%)',
+          bannerGlyph: 'PAYMENTS',
+          bannerSub: 'ALL RAILS',
+          headline: 'Every payment rail, wired clean.',
+          whatItIs: 'Expert end-to-end integration across M-Pesa Daraja, Paystack, Flutterwave, Stripe, cards, and USSD.',
+          approach: 'Idempotent webhooks, exact integer/Decimal math, escrow splits, and automatic reversals — zero lost money.',
+          tags: ['M-Pesa', 'Paystack', 'Flutterwave', 'Stripe', 'USSD'],
+          isExpertPayments: true,
+          liveUrl: '',
+          liveReady: false,
+          repoUrl: '',
+          repoReady: false,
+          icon: 'wallet'
         },
         {
           id: 'umoja-pwa',
           name: 'Umoja PWA',
           status: 'LIVE • STAGING',
-          badgeClass: 'bg-lime text-ink',
-          bannerBg: 'linear-gradient(135deg, #6D28D9 0%, #F43F5E 100%)',
-          bannerLabel: 'TYPESCRIPT • REACT 19',
+          bannerBg: 'linear-gradient(155deg, #6D28D9 0%, #F43F5E 100%)',
           bannerGlyph: 'UMOJA',
-          headline: 'Community celebrations & harambee fundraising platform',
-          whatItIs: 'A full-stack Kenyan community platform built for organizing celebrations, coordinating contributor pledges, and running transparent harambee fundraising campaigns from any smartphone browser.',
-          approach: 'Shipped with a TypeScript monolith combining Express 5, PostgreSQL migrations, React 19, Vite, and Vitest verification suites — designed for mobile-first speed, clean API boundaries, and predictable deployments.',
-          tags: ['TypeScript', 'React 19', 'Express 5', 'PostgreSQL', 'Vite', 'Vitest'],
+          bannerSub: 'HARAMBEE',
+          headline: 'Community celebrations & fundraising',
+          whatItIs: 'A browser-based platform for organizing events, pledges, and transparent harambee campaigns.',
+          approach: 'Full-stack TypeScript app with React 19, Express 5, and PostgreSQL built for mobile speed.',
+          tags: ['TypeScript', 'React', 'PostgreSQL', 'Vite'],
           liveUrl: LINKS.umojaLive,
           liveReady: true,
-          liveToast: '',
           repoUrl: LINKS.umojaRepo,
           repoReady: true,
-          repoToast: '',
           icon: 'heart'
         },
         {
           id: 'drivesync-kenya',
           name: 'DriveSync Kenya',
           status: 'OPEN-SOURCE AI',
-          badgeClass: 'bg-loud text-white',
-          bannerBg: 'linear-gradient(135deg, #0F172A 0%, #0284C7 100%)',
-          bannerLabel: 'PYTHON • CV + GPS/IMU',
+          bannerBg: 'linear-gradient(160deg, #0F172A 0%, #0284C7 100%)',
           bannerGlyph: 'DRIVESYNC',
-          headline: 'Kenyan road-hazard perception & multimodal telemetry pipeline',
-          whatItIs: 'An open-source AI training framework tailored to real Kenyan traffic — detecting matatus, boda bodas, pedestrians, unmarked lanes, potholes, and speed bumps where Western highway datasets fall short.',
-          approach: 'Started with a clear YAML class taxonomy and a modular Python ingestion pipeline synchronizing camera frames, GPS, and smartphone IMU telemetry so contributors can annotate and benchmark safely in passive logging mode.',
-          tags: ['Python', 'Computer Vision', 'Sensor Fusion', 'GPS/IMU', 'Open Data'],
+          bannerSub: 'ROAD AI',
+          headline: 'Kenyan road-hazard AI pipeline',
+          whatItIs: 'Open-source computer vision dataset and telemetry pipeline built for real Kenyan traffic.',
+          approach: 'Modular Python ingestion syncing camera frames, GPS, and phone IMU data safely.',
+          tags: ['Python', 'Computer Vision', 'GPS/IMU'],
           liveUrl: '',
           liveReady: false,
-          liveToast: 'DriveSync Kenya is an open-source Python training pipeline — open GitHub Repo to inspect.',
+          liveToast: 'Open-source Python pipeline — open GitHub Repo.',
           repoUrl: LINKS.drivesyncRepo,
           repoReady: true,
-          repoToast: '',
           icon: 'cpu'
         },
         {
           id: 'mkulima',
           name: 'Mkulima',
           status: 'PUBLIC REPO',
-          badgeClass: 'bg-obsidian text-lime',
-          bannerBg: 'linear-gradient(135deg, #14532D 0%, #CA8A04 100%)',
-          bannerLabel: 'FLASK • DARAJA + USSD',
+          bannerBg: 'linear-gradient(160deg, #14532D 0%, #CA8A04 100%)',
           bannerGlyph: 'MKULIMA',
-          headline: 'KTDA & Tea SACCO platform — M-Pesa Daraja STK/B2C & bilingual USSD',
-          whatItIs: 'Unified KTDA & Tea SACCO admin web application (Flask + SQLAlchemy) paired with a bilingual EN/SW USSD (*384*XXXX#) and single-page SMS gateway for smallholder tea farmers.',
-          approach: 'Eliminated floating-point drift by using Python Decimal ROUND_HALF_UP across the full SACCO waterfall (cess, input credits, shares, loans, net wallet), with idempotent callbacks and automatic wallet reversal if any B2C transfer fails.',
-          tags: ['Python', 'Flask', 'M-Pesa Daraja', 'B2C & STK Push', 'USSD/SMS', 'Decimal'],
+          bannerSub: '*384# USSD',
+          headline: 'Tea SACCO, M-Pesa & bilingual USSD',
+          whatItIs: 'Admin web app plus EN/SW USSD and SMS gateway for smallholder tea farmers.',
+          approach: 'Exact Decimal math, STK/B2C workflows, and automatic wallet reversals on failed payouts.',
+          tags: ['Python', 'Flask', 'M-Pesa', 'USSD'],
           liveUrl: '',
           liveReady: false,
-          liveToast: 'Mkulima runs as a Flask + SQLAlchemy service — open GitHub Repo for local setup & E2E verification.',
+          liveToast: 'Runs locally — open GitHub Repo for setup.',
           repoUrl: LINKS.mkulimaRepo,
           repoReady: true,
-          repoToast: '',
           icon: 'wallet'
         }
       ];
@@ -1483,46 +1430,46 @@
         {
           code: '01',
           name: 'Discover',
-          tools: ['Field Interviews', 'User Flows', 'M-Pesa Edge Cases', 'GitHub Issues'],
-          aiDoes: 'Summarizes user notes, lists failure states across poor network coverage, and drafts competing flow comparisons fast.',
-          myCall: 'I validate what actually matters on Kenyan phones — payment trust, cash vs. M-Pesa fallbacks, and zero wasted taps.'
+          tools: ['Interviews', 'User Flows', 'Edge Cases', 'Issues'],
+          aiDoes: 'Drafts flows and flags failure states fast.',
+          myCall: 'I focus on trust, speed, and zero wasted taps.'
         },
         {
           code: '02',
           name: 'Plan',
-          tools: ['API Contracts', 'SQL Schemas', 'State Machines', 'Pricing Matrices'],
-          aiDoes: 'Scaffolds DTO tables, drafts OpenAPI-style endpoint specs, and flags missing idempotency keys before coding begins.',
-          myCall: 'I lock integer-KES math, role permissions, and milestone transitions in writing so frontend and backend stay honest.'
+          tools: ['API Specs', 'SQL Schemas', 'State Machines'],
+          aiDoes: 'Scaffolds tables and checks missing edge cases.',
+          myCall: 'I lock exact payment math and roles before coding.'
         },
         {
           code: '03',
           name: 'Build',
-          tools: ['HTML/CSS/JS', 'TypeScript', 'Python & Flask', 'Kotlin Compose'],
-          aiDoes: 'Accelerates boilerplate, generates repetitive adapters, and helps compare clean layout or algorithm alternatives.',
-          myCall: 'I own architecture, security boundaries, state sync, and every line handling money or user identity.'
+          tools: ['Kotlin', 'TypeScript', 'Python', 'SQL'],
+          aiDoes: 'Speeds up boilerplate and compares clean options.',
+          myCall: 'I own security, state sync, and every money line.'
         },
         {
           code: '04',
           name: 'Test',
-          tools: ['Vitest', 'Python E2E Scripts', 'Real Android Phones', 'Browser DevTools'],
-          aiDoes: 'Proposes boundary test cases, spots duplicate selectors or overflow risks, and audits race conditions.',
-          myCall: 'I verify manually on narrow mobile viewports, simulate failed callbacks, and refuse to ship broken console logs.'
+          tools: ['Vitest', 'E2E Scripts', 'Real Phones', 'DevTools'],
+          aiDoes: 'Suggests boundary cases and spots layout risks.',
+          myCall: 'I test live on real phones and verify failed callbacks.'
         },
         {
           code: '05',
           name: 'Ship',
-          tools: ['Git & GitHub', 'Vercel', 'Render', 'Build Stamping'],
-          aiDoes: 'Reviews diffs for stray secrets, polishes deployment configs, and tightens release notes.',
-          myCall: 'I push clean commits to main, verify live URLs after deploy, and keep one source of truth for every public link.'
+          tools: ['Git & GitHub', 'Vercel', 'Render'],
+          aiDoes: 'Reviews diffs and cleans up deploy configs.',
+          myCall: 'I push clean commits and verify every live URL.'
         }
       ];
 
       const PORTRAIT_QUOTES = [
         'Go on, poke me.',
-        'Integer KES or exact Decimal — never float math for money.',
-        'Zetech BSc IT Class of 2027, shipping from Ruiru & Nairobi.',
-        'Fast on 3G, crisp on 375px phones, clean on desktop.',
-        'Zero fake timers. Real sync. GitHub → Vercel.'
+        'All payment rails. Zero lost money.',
+        'Zetech BSc IT — Nairobi, Kenya.',
+        'Fast on real phones.',
+        'Clean code. Live deploys.'
       ];
 
       /* =====================================================================
@@ -1715,7 +1662,7 @@
       }
 
       /* =====================================================================
-         6. PROJECT SHELF & ACTIVE STORY CARD
+         6. PROJECT SHELF (POSTER THUMBNAILS) & ACTIVE STORY
          ===================================================================== */
       function renderProjectShelf() {
         const shelf = document.getElementById('project-shelf');
@@ -1729,22 +1676,16 @@
           card.id = `shelf-tab-${project.id}`;
           card.setAttribute('aria-selected', String(project.id === appState.activeProjectId));
           card.setAttribute('aria-controls', 'project-story');
-          card.className = 'shelf-card shrink-0 snap-start w-[248px] sm:w-[238px] lg:flex-1 lg:min-w-[205px] overflow-hidden text-left flex flex-col';
+          card.className = 'shelf-card shrink-0 snap-start w-[106px] sm:w-[122px] flex flex-col items-center text-center gap-2.5';
           card.innerHTML = `
-            <div class="w-full h-20 px-4 py-3 flex flex-col justify-between text-white" style="background:${project.bannerBg}">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] font-pill font-semibold tracking-wider uppercase text-white/85">${project.bannerLabel}</span>
-                <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-white/20 text-white">${renderIcon(project.icon, 'w-3.5 h-3.5')}</span>
+            <div class="shelf-thumb w-full aspect-[3/4] p-2.5 flex flex-col justify-between text-white" style="background:${project.bannerBg}">
+              <span class="self-start inline-flex h-7 w-7 items-center justify-center rounded-lg bg-white/20 text-white">${renderIcon(project.icon, 'w-3.5 h-3.5')}</span>
+              <div class="text-left">
+                <span class="block font-display font-black text-[12px] sm:text-[13px] leading-[0.95] tracking-[-0.02em]">${project.bannerGlyph}</span>
+                <span class="mt-0.5 block text-[8px] sm:text-[9px] font-bold tracking-wider uppercase text-lime">${project.bannerSub}</span>
               </div>
-              <span class="font-display font-black text-base tracking-[-0.02em] leading-none">${project.bannerGlyph}</span>
             </div>
-            <div class="p-4 flex flex-col gap-2">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="font-display font-extrabold text-lg leading-tight">${project.name}</h3>
-                <span class="rounded-full px-2.5 py-0.5 font-pill text-[10px] font-bold tracking-wide ${project.badgeClass}">${project.status.split('•')[0].trim()}</span>
-              </div>
-              <p class="text-xs font-medium text-ink/65 leading-snug">${project.headline}</p>
-            </div>
+            <span class="shelf-label font-display font-bold text-xs sm:text-[13px] leading-tight px-0.5">${project.name}</span>
           `;
           card.addEventListener('click', () => {
             selectProject(project.id, false);
@@ -1759,34 +1700,51 @@
         const project = PROJECTS.find((p) => p.id === appState.activeProjectId) || PROJECTS[0];
 
         const tagsHtml = project.tags
-          .map((tag) => `<span class="rounded-full bg-warm border border-ink/10 px-3 py-1 font-pill text-xs font-semibold text-ink/85">${tag}</span>`)
+          .map((tag) => `<span class="rounded-full bg-warm border border-ink/10 px-3 py-1 font-pill text-xs font-semibold text-ink/80">${tag}</span>`)
           .join('');
 
         story.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <span class="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-pill text-xs font-bold tracking-wide ${project.badgeClass}">${project.status}</span>
-            <div class="flex flex-wrap gap-2">${tagsHtml}</div>
-          </div>
-
-          <h3 class="mt-5 font-display font-black text-2xl sm:text-4xl tracking-[-0.03em] leading-tight">
-            ${project.name}: <span class="text-loud">${project.headline}</span>
+          <h3 class="font-display font-black text-2xl sm:text-4xl lg:text-5xl tracking-[-0.035em] leading-[1.02] text-[#0B0B0D]">
+            ${project.headline}
           </h3>
 
-          <div class="mt-7 grid gap-5 md:grid-cols-2">
-            <div class="rounded-2xl bg-warm p-6">
-              <p class="font-pill font-bold text-xs uppercase tracking-wider text-loud">What it is</p>
-              <p class="mt-2.5 text-[15px] leading-relaxed text-ink/80">${project.whatItIs}</p>
+          <p class="mt-3 text-sm sm:text-base font-medium text-ink/60">
+            <strong class="font-display font-extrabold text-[#0B0B0D]">${project.name}</strong> &nbsp;•&nbsp; ${project.status}
+          </p>
+
+          <div class="mt-8 grid gap-7 md:grid-cols-2 text-left border-t border-ink/10 pt-7">
+            <div>
+              <p class="font-display font-extrabold text-sm sm:text-base text-[#0B0B0D]">What it is</p>
+              <p class="mt-2 text-[15px] sm:text-base leading-relaxed text-ink/75">${project.whatItIs}</p>
             </div>
-            <div class="rounded-2xl bg-lime/70 p-6">
-              <p class="font-pill font-bold text-xs uppercase tracking-wider text-ink">How I approached it</p>
-              <p class="mt-2.5 text-[15px] leading-relaxed text-ink/85">${project.approach}</p>
+            <div>
+              <p class="font-display font-extrabold text-sm sm:text-base text-[#0B0B0D]">How I approached it</p>
+              <p class="mt-2 text-[15px] sm:text-base leading-relaxed text-ink/75">${project.approach}</p>
             </div>
           </div>
 
-          <div class="mt-7 flex flex-wrap gap-3" id="story-actions"></div>
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-2">${tagsHtml}</div>
+          <div class="mt-7 flex flex-wrap items-center justify-center gap-3" id="story-actions"></div>
         `;
 
         const actions = document.getElementById('story-actions');
+
+        if (project.isExpertPayments) {
+          const hireBtn = document.createElement('a');
+          hireBtn.href = '#contact';
+          hireBtn.className = 'action-pill bg-loud text-white border-transparent px-6 py-3 text-sm';
+          hireBtn.textContent = 'Hire me for payments';
+          actions.appendChild(hireBtn);
+
+          const waBtn = document.createElement('a');
+          waBtn.href = LINKS.whatsappUrl;
+          waBtn.target = '_blank';
+          waBtn.rel = 'noopener noreferrer';
+          waBtn.className = 'action-pill bg-lime text-[#0B0B0D] border-transparent px-6 py-3 text-sm';
+          waBtn.textContent = 'Message me on WhatsApp';
+          actions.appendChild(waBtn);
+          return;
+        }
 
         if (project.liveReady && project.liveUrl) {
           const liveA = document.createElement('a');
@@ -1796,13 +1754,6 @@
           liveA.className = 'action-pill bg-loud text-white border-transparent px-5 py-2.5 text-sm';
           liveA.innerHTML = `${renderIcon('globe', 'w-4 h-4')}<span>Open Live</span>`;
           actions.appendChild(liveA);
-        } else {
-          const liveBtn = document.createElement('button');
-          liveBtn.type = 'button';
-          liveBtn.className = 'action-pill bg-warm text-ink/75 px-5 py-2.5 text-sm';
-          liveBtn.innerHTML = `${renderIcon('globe', 'w-4 h-4')}<span>Open Live</span>`;
-          liveBtn.addEventListener('click', () => showToast(project.liveToast));
-          actions.appendChild(liveBtn);
         }
 
         if (project.apkUrl) {
@@ -1823,7 +1774,7 @@
           repoA.className = 'action-pill bg-obsidian text-white border-transparent px-5 py-2.5 text-sm';
           repoA.innerHTML = `${renderIcon('code', 'w-4 h-4')}<span>GitHub Repo</span>`;
           actions.appendChild(repoA);
-        } else {
+        } else if (project.repoToast) {
           const repoBtn = document.createElement('button');
           repoBtn.type = 'button';
           repoBtn.className = 'action-pill bg-white text-ink border-dashed border-ink/25 px-5 py-2.5 text-sm';
@@ -1988,23 +1939,12 @@
         applyGearTransforms(0);
 
         const trigger = document.getElementById('geared-portrait-card');
-        const portraitImg = document.getElementById('about-portrait-img');
         const bubbleDesktop = document.getElementById('portrait-bubble');
         const bubbleMobile = document.getElementById('portrait-bubble-mobile');
-        let showingWorkspace = false;
 
         const pokePortrait = () => {
           appState.quoteIndex = (appState.quoteIndex + 1) % PORTRAIT_QUOTES.length;
           appState.gearClickOffset += 22;
-          showingWorkspace = !showingWorkspace;
-          if (portraitImg) {
-            portraitImg.src = showingWorkspace ? 'felix-workspace.jpg' : 'felix-portrait.jpg';
-            portraitImg.alt = showingWorkspace
-              ? 'Felix Nyakwara Omariba at his triple-screen workspace in Ruiru'
-              : 'Felix Nyakwara Omariba';
-            portraitImg.classList.toggle('object-top', !showingWorkspace);
-            portraitImg.classList.toggle('object-center', showingWorkspace);
-          }
           const nextQuote = PORTRAIT_QUOTES[appState.quoteIndex];
           [bubbleDesktop, bubbleMobile].forEach((b) => {
             if (!b) return;
