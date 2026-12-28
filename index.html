@@ -944,27 +944,9 @@
               <path d="M83 10 L100 22 L84 36" stroke="#F42902" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
 
-            <!-- Circular Interactive Portrait (Placeholder SVG ready for Felix's real headshot) -->
-            <button type="button" id="geared-portrait-card" class="portrait-trigger group absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[37%] aspect-square rounded-full p-0 border-[4px] sm:border-[6px] border-white/95 bg-[#F2F4F0] shadow-[0_0_0_6px_rgba(255,255,255,0.28),0_24px_50px_rgba(17,17,17,0.22)] overflow-hidden cursor-pointer" aria-label="Interactive portrait of Felix Omariba. Click to spin the gears and cycle quotes.">
-              <!-- Replace the SVG below with <img src="felix-photo.jpg" alt="Felix Nyakwara Omariba" class="w-full h-full object-cover object-top" /> once Felix uploads his headshot -->
-              <svg viewBox="0 0 200 200" class="w-full h-full block transition-transform duration-300 group-hover:scale-105" aria-hidden="true">
-                <rect width="200" height="200" fill="#ECEFE9"/>
-                <circle cx="100" cy="76" r="56" fill="#F42902" opacity="0.10"/>
-                <path d="M22 206 C32 146, 62 128, 100 128 C138 128, 168 146, 178 206 Z" fill="#1F2421"/>
-                <path d="M68 130 L100 166 L132 130" fill="#FFFFFF"/>
-                <path d="M84 128 L100 156 L116 128" fill="#1B8A5A" opacity="0.22"/>
-                <rect x="85" y="106" width="30" height="30" rx="11" fill="#6F432A"/>
-                <circle cx="62" cy="84" r="10" fill="#6F432A"/>
-                <circle cx="138" cy="84" r="10" fill="#6F432A"/>
-                <rect x="64" y="42" width="72" height="76" rx="34" fill="#7D4C30"/>
-                <path d="M63 66 C61 32, 82 22, 100 22 C118 22, 139 32, 137 66 C128 52, 114 48, 100 48 C86 48, 72 52, 63 66 Z" fill="#111111"/>
-                <rect x="71" y="72" width="24" height="17" rx="6" fill="rgba(255,255,255,0.22)" stroke="#111111" stroke-width="3.5"/>
-                <rect x="105" y="72" width="24" height="17" rx="6" fill="rgba(255,255,255,0.22)" stroke="#111111" stroke-width="3.5"/>
-                <line x1="95" y1="80" x2="105" y2="80" stroke="#111111" stroke-width="3.5"/>
-                <circle cx="83" cy="80.5" r="3" fill="#111111"/>
-                <circle cx="117" cy="80.5" r="3" fill="#111111"/>
-                <path d="M84 98 Q100 112 116 98" fill="none" stroke="#111111" stroke-width="3.8" stroke-linecap="round"/>
-              </svg>
+            <!-- Circular Interactive Portrait (Felix's real headshot; alternates with workspace desk on poke) -->
+            <button type="button" id="geared-portrait-card" class="portrait-trigger group absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[37%] aspect-square rounded-full p-0 border-[4px] sm:border-[6px] border-white/95 bg-[#F2F4F0] shadow-[0_0_0_6px_rgba(255,255,255,0.28),0_24px_50px_rgba(17,17,17,0.22)] overflow-hidden cursor-pointer" aria-label="Interactive portrait of Felix Omariba. Click to spin the gears, cycle quotes, and flip between portrait and workspace.">
+              <img id="about-portrait-img" src="felix-portrait.jpg" alt="Felix Nyakwara Omariba" class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105" />
             </button>
 
             <!-- Interactive Speech Bubble (Desktop md+) -->
@@ -1027,6 +1009,20 @@
             <span aria-hidden="true" class="opacity-40">•</span>
             <a href="mailto:felixomariba026@gmail.com" class="underline decoration-2 underline-offset-4 hover:text-loud transition-colors">Email Felix</a>
           </div>
+
+          <!-- Ruiru Workspace Showcase Card -->
+          <figure class="mx-auto mt-8 max-w-2xl rounded-[24px] bg-white/90 p-2.5 sm:p-3 shadow-[0_20px_50px_rgba(17,17,17,0.14)] text-left">
+            <div class="relative overflow-hidden rounded-[18px] bg-[#161618]">
+              <img src="felix-workspace.jpg" alt="Felix Nyakwara Omariba working at his triple-screen setup in Ruiru, Kenya" class="w-full aspect-[16/10] object-cover object-center block" />
+              <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/70 px-3 py-1 font-pill text-[11px] font-semibold text-white backdrop-blur-md border border-white/20">
+                <span class="h-2 w-2 rounded-full bg-lime"></span>
+                Ruiru Desk • Triple-Screen Setup
+              </span>
+            </div>
+            <figcaption class="px-2 pt-2.5 pb-1 text-center font-pill text-xs sm:text-[13px] font-semibold text-[#0B0B0D]/80">
+              Where Safisha v2, Umoja PWA, DriveSync Kenya &amp; Mkulima ship.
+            </figcaption>
+          </figure>
 
           <div class="mt-8 flex flex-wrap items-center justify-center gap-2.5" id="bio-copy-group">
             <button type="button" data-copy-bio="linkedin" class="action-pill bg-white/85 text-[#0B0B0D] border-transparent hover:bg-white px-4 py-2.5 text-xs sm:text-sm">Copy LinkedIn Bio</button>
@@ -1309,13 +1305,16 @@
           targetId: 'about',
           bg: '#0B0B0D',
           html: `
-            <div class="w-full h-full p-2 flex flex-col items-center justify-center text-center">
-              <svg class="w-9 h-7 sm:w-14 sm:h-10" viewBox="0 0 42 28" fill="none">
-                <path d="M2 3h16v5H9v4h7v5H9v8H2V3z" fill="#C9FB06"/>
-                <path d="M21 3h6.8L35 16.5V3h6v22h-6.6L27 11.2V25h-6V3z" fill="#FFFFFF"/>
-              </svg>
-              <div class="mt-1.5 font-display font-black text-[7px] sm:text-[9px] tracking-[0.14em] text-white">OMARIBA</div>
-              <div class="text-[5px] sm:text-[6.5px] font-bold tracking-widest text-lime uppercase mt-0.5">NAIROBI</div>
+            <div class="relative w-full h-full overflow-hidden">
+              <img src="felix-portrait.jpg" alt="" class="w-full h-full object-cover object-top" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
+              <div class="absolute inset-x-0 bottom-0 p-1.5 sm:p-2 flex flex-col items-center text-center">
+                <svg class="w-6 h-4 sm:w-8 sm:h-5" viewBox="0 0 42 28" fill="none">
+                  <path d="M2 3h16v5H9v4h7v5H9v8H2V3z" fill="#C9FB06"/>
+                  <path d="M21 3h6.8L35 16.5V3h6v22h-6.6L27 11.2V25h-6V3z" fill="#FFFFFF"/>
+                </svg>
+                <div class="font-display font-black text-[6.5px] sm:text-[8px] tracking-[0.12em] text-white mt-0.5">OMARIBA</div>
+              </div>
             </div>`
         },
         {
@@ -1359,17 +1358,20 @@
         },
         {
           id: 'vercel',
-          label: 'Deployed Live — Contact Felix',
+          label: 'Nairobi Desk — Live Builds & Contact',
           targetType: 'section',
           targetId: 'contact',
-          bg: 'linear-gradient(155deg, #052E16 0%, #09090B 65%, #16A34A 100%)',
+          bg: '#09090B',
           html: `
-            <div class="w-full h-full p-2 flex flex-col justify-between text-white">
-              <span class="text-[5.5px] sm:text-[7px] font-bold uppercase text-lime">DEPLOY</span>
-              <div class="font-display font-black text-[14px] sm:text-[22px] leading-none text-lime">KE</div>
-              <div>
-                <div class="font-display font-black text-[8px] sm:text-[10px] leading-none">VERCEL</div>
-                <div class="text-[5.5px] sm:text-[6.5px] text-white/75 mt-0.5">Nairobi • Live</div>
+            <div class="relative w-full h-full overflow-hidden">
+              <img src="felix-workspace.jpg" alt="" class="w-full h-full object-cover object-center" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/35"></div>
+              <div class="relative z-10 w-full h-full p-1.5 sm:p-2 flex flex-col justify-between text-white">
+                <span class="self-start rounded-full bg-black/55 border border-lime/60 px-1.5 py-0.5 text-[5px] sm:text-[6.5px] font-bold uppercase tracking-wider text-lime">LIVE</span>
+                <div>
+                  <div class="font-display font-black text-[7.5px] sm:text-[9.5px] leading-none">NAIROBI</div>
+                  <div class="text-[5.5px] sm:text-[6.5px] text-lime font-semibold mt-0.5">Desk • Live</div>
+                </div>
               </div>
             </div>`
         }
@@ -2005,12 +2007,23 @@
         applyGearTransforms(0);
 
         const trigger = document.getElementById('geared-portrait-card');
+        const portraitImg = document.getElementById('about-portrait-img');
         const bubbleDesktop = document.getElementById('portrait-bubble');
         const bubbleMobile = document.getElementById('portrait-bubble-mobile');
+        let showingWorkspace = false;
 
         const pokePortrait = () => {
           appState.quoteIndex = (appState.quoteIndex + 1) % PORTRAIT_QUOTES.length;
           appState.gearClickOffset += 22;
+          showingWorkspace = !showingWorkspace;
+          if (portraitImg) {
+            portraitImg.src = showingWorkspace ? 'felix-workspace.jpg' : 'felix-portrait.jpg';
+            portraitImg.alt = showingWorkspace
+              ? 'Felix Nyakwara Omariba at his triple-screen workspace in Ruiru'
+              : 'Felix Nyakwara Omariba';
+            portraitImg.classList.toggle('object-top', !showingWorkspace);
+            portraitImg.classList.toggle('object-center', showingWorkspace);
+          }
           const nextQuote = PORTRAIT_QUOTES[appState.quoteIndex];
           [bubbleDesktop, bubbleMobile].forEach((b) => {
             if (!b) return;
