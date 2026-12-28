@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Felix Nyakwara Omariba — Full-Stack Fintech &amp; AI Engineer and final-year BSc Information Technology student at Zetech University (Class of 2027) based in Ruiru / Nairobi, Kenya." />
   <meta name="theme-color" content="#F42902" />
+  <!-- Open Graph / Social Preview (update og:url or og:image to your Vercel domain once live if desired) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Felix Nyakwara Omariba" />
+  <meta property="og:title" content="Felix Nyakwara Omariba — Full-Stack Fintech &amp; AI Engineer" />
+  <meta property="og:description" content="Full-Stack Fintech &amp; AI Engineer in Ruiru / Nairobi, Kenya (Zetech Class of 2027). Building M-Pesa Daraja systems, multi-role PWAs, and Kenyan road AI." />
+  <meta property="og:image" content="https://raw.githubusercontent.com/Felixomariba4/Portfolio2/main/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="Felix Nyakwara Omariba — Full-Stack Fintech &amp; AI Engineer portfolio preview card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Felix Nyakwara Omariba — Full-Stack Fintech &amp; AI Engineer" />
+  <meta name="twitter:description" content="Full-Stack Fintech &amp; AI Engineer in Ruiru / Nairobi, Kenya (Zetech Class of 2027). Building M-Pesa Daraja systems, multi-role PWAs, and Kenyan road AI." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/Felixomariba4/Portfolio2/main/og-preview.png" />
   <title>Felix Nyakwara Omariba — Full-Stack Fintech &amp; AI Engineer</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F42902' stroke='%23111111' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial Black,sans-serif' font-size='28' font-weight='900' fill='%23C9FB06'%3EFN.%3C/text%3E%3C/svg%3E" />
 
@@ -572,10 +586,10 @@
 
         <!-- Single Responsive Row of 3 Role Pills -->
         <div id="role-pills" class="mt-4 sm:mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-3.5">
-          <button type="button" data-jump-project="daraja-api" class="glass-pill on-loud rounded-full px-3.5 sm:px-5 py-1.5 sm:py-2 font-pill font-semibold text-xs sm:text-sm text-snow hover:bg-lime hover:text-ink hover:border-ink cursor-pointer">
+          <button type="button" data-jump-project="mkulima" class="glass-pill on-loud rounded-full px-3.5 sm:px-5 py-1.5 sm:py-2 font-pill font-semibold text-xs sm:text-sm text-snow hover:bg-lime hover:text-ink hover:border-ink cursor-pointer">
             <span>Full-Stack Fintech</span>
           </button>
-          <button type="button" data-jump-project="nairide" class="glass-pill on-loud rounded-full px-3.5 sm:px-5 py-1.5 sm:py-2 font-pill font-semibold text-xs sm:text-sm text-snow hover:bg-lime hover:text-ink hover:border-ink cursor-pointer">
+          <button type="button" data-jump-project="drivesync-kenya" class="glass-pill on-loud rounded-full px-3.5 sm:px-5 py-1.5 sm:py-2 font-pill font-semibold text-xs sm:text-sm text-snow hover:bg-lime hover:text-ink hover:border-ink cursor-pointer">
             <span>AI Engineering</span>
           </button>
           <button type="button" data-jump-project="safisha-v2" class="glass-pill on-loud rounded-full px-3.5 sm:px-5 py-1.5 sm:py-2 font-pill font-semibold text-xs sm:text-sm text-snow hover:bg-lime hover:text-ink hover:border-ink cursor-pointer">
@@ -611,7 +625,7 @@
           </p>
         </div>
 
-        <!-- Horizontal Scrollable Shelf (5 Project Cards) -->
+        <!-- Horizontal Scrollable Shelf (4 Project Cards) -->
         <div id="project-shelf" role="tablist" aria-label="Featured projects" class="shelf-scroll mt-8 flex gap-4 overflow-x-auto pb-5 pt-2 snap-x snap-mandatory"></div>
 
         <!-- Active Project Story Card -->
@@ -843,7 +857,7 @@
               <span class="faq-plus shrink-0 inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-lime font-pill text-xl leading-none" aria-hidden="true">+</span>
             </summary>
             <p class="mt-3 pt-3 border-t-2 border-ink/15 text-[15px] leading-relaxed text-ink/80">
-              M-Pesa Daraja STK Push and B2C payout workflows with idempotent webhook callbacks, strict integer-KES escrow splits (Safisha v2), automatic wallet reversal on failed B2C transfers, and exact <code class="px-1.5 py-0.5 rounded bg-lime/50 border border-ink text-xs font-semibold">Decimal</code> SACCO waterfall ledgers (Mkulima / Daraja API).
+              M-Pesa Daraja STK Push and B2C payout workflows with idempotent webhook callbacks, strict integer-KES escrow splits (Safisha v2), automatic wallet reversal on failed B2C transfers, and exact <code class="px-1.5 py-0.5 rounded bg-lime/50 border border-ink text-xs font-semibold">Decimal</code> SACCO waterfall ledgers (Mkulima).
             </p>
           </details>
 
@@ -1001,51 +1015,34 @@
           icon: 'heart'
         },
         {
-          id: 'pedikonect',
-          name: 'PediKonect',
-          status: 'BUILDING • VERCEL NEXT',
-          badgeClass: 'bg-ink text-lime',
-          headline: 'Hyper-local rider dispatch & booking experience',
-          whatItIs: 'A lightweight, mobile-first local delivery and dispatch web app designed for quick Ruiru / Nairobi bookings, rider handoffs, and straightforward pickup-to-door status tracking.',
-          approach: 'Keeping the frontend lean with zero heavy bundles so orders load fast over Kenyan cellular data, backed by clean state transitions, distance-aware delivery fees, and a one-screen booking checkout ready for M-Pesa STK.',
-          tags: ['HTML/CSS/JS', 'PWA', 'Maps & Dispatch', 'M-Pesa STK', 'Mobile-First'],
-          liveUrl: '',
-          liveReady: false,
-          liveToast: 'PediKonect live preview is shipping to Vercel next — stay tuned!',
-          repoUrl: '',
-          repoReady: false,
-          repoToast: 'PediKonect repo is being prepared for public release.',
-          icon: 'map'
-        },
-        {
-          id: 'nairide',
-          name: 'NaiRide',
+          id: 'drivesync-kenya',
+          name: 'DriveSync Kenya',
           status: 'OPEN-SOURCE AI',
           badgeClass: 'bg-loud text-snow',
           headline: 'Kenyan road-hazard perception & multimodal telemetry pipeline',
-          whatItIs: 'An open-source AI training framework (DriveSync Kenya) tailored to real Kenyan traffic — detecting matatus, boda bodas, pedestrians, unmarked lanes, potholes, and speed bumps where Western highway datasets fall short.',
+          whatItIs: 'An open-source AI training framework tailored to real Kenyan traffic — detecting matatus, boda bodas, pedestrians, unmarked lanes, potholes, and speed bumps where Western highway datasets fall short.',
           approach: 'Started with a clear YAML class taxonomy and a modular Python ingestion pipeline synchronizing camera frames, GPS, and smartphone IMU telemetry so contributors can annotate and benchmark safely in passive logging mode.',
           tags: ['Python', 'Computer Vision', 'Sensor Fusion', 'GPS/IMU', 'Open Data'],
           liveUrl: '',
           liveReady: false,
-          liveToast: 'NaiRide / DriveSync Kenya is an open-source Python training pipeline — open GitHub Repo to inspect.',
+          liveToast: 'DriveSync Kenya is an open-source Python training pipeline — open GitHub Repo to inspect.',
           repoUrl: LINKS.drivesyncRepo,
           repoReady: true,
           repoToast: '',
           icon: 'cpu'
         },
         {
-          id: 'daraja-api',
-          name: 'Daraja API',
+          id: 'mkulima',
+          name: 'Mkulima',
           status: 'PUBLIC REPO',
           badgeClass: 'bg-snow text-ink',
-          headline: 'Exact-Decimal M-Pesa STK Push, B2C & USSD ledger engine',
-          whatItIs: 'Production-minded fintech engine powering Mkulima KTDA & Tea SACCO operations — pairing RBAC staff consoles with bilingual EN/SW USSD (*384*XXXX#), single-page SMS slips, and automated M-Pesa Daraja payouts.',
+          headline: 'KTDA & Tea SACCO platform — M-Pesa Daraja STK/B2C & bilingual USSD',
+          whatItIs: 'Unified KTDA & Tea SACCO admin web application (Flask + SQLAlchemy) paired with a bilingual EN/SW USSD (*384*XXXX#) and single-page SMS gateway for smallholder tea farmers.',
           approach: 'Eliminated floating-point drift by using Python Decimal ROUND_HALF_UP across the full SACCO waterfall (cess, input credits, shares, loans, net wallet), with idempotent callbacks and automatic wallet reversal if any B2C transfer fails.',
           tags: ['Python', 'Flask', 'M-Pesa Daraja', 'B2C & STK Push', 'USSD/SMS', 'Decimal'],
           liveUrl: '',
           liveReady: false,
-          liveToast: 'Daraja API runs as a Flask + SQLAlchemy sandbox service — open GitHub Repo for local setup & tests.',
+          liveToast: 'Mkulima runs as a Flask + SQLAlchemy service — open GitHub Repo for local setup & E2E verification.',
           repoUrl: LINKS.mkulimaRepo,
           repoReady: true,
           repoToast: '',
@@ -1194,7 +1191,7 @@
       }
 
       /* =====================================================================
-         4. INTERACTIVE ORBIT RING (10 CARDS = 5 PROJECTS + 5 CHANNELS)
+         4. INTERACTIVE ORBIT RING (9 CARDS = 4 PROJECTS + 5 CHANNELS)
          ===================================================================== */
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const appState = {
@@ -1251,9 +1248,10 @@
         if (!layer || !stage) return;
 
         const alternating = [];
-        for (let i = 0; i < 5; i++) {
-          alternating.push({ kind: 'project', data: PROJECTS[i] });
-          alternating.push({ kind: 'channel', data: CHANNEL_DEFS[i] });
+        const maxLen = Math.max(PROJECTS.length, CHANNEL_DEFS.length);
+        for (let i = 0; i < maxLen; i++) {
+          if (i < PROJECTS.length) alternating.push({ kind: 'project', data: PROJECTS[i] });
+          if (i < CHANNEL_DEFS.length) alternating.push({ kind: 'channel', data: CHANNEL_DEFS[i] });
         }
 
         alternating.forEach((entry, index) => {
