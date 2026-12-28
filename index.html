@@ -1024,12 +1024,7 @@
             </figcaption>
           </figure>
 
-          <div class="mt-8 flex flex-wrap items-center justify-center gap-2.5" id="bio-copy-group">
-            <button type="button" data-copy-bio="linkedin" class="action-pill bg-white/85 text-[#0B0B0D] border-transparent hover:bg-white px-4 py-2.5 text-xs sm:text-sm">Copy LinkedIn Bio</button>
-            <button type="button" data-copy-bio="github" class="action-pill bg-white/85 text-[#0B0B0D] border-transparent hover:bg-white px-4 py-2.5 text-xs sm:text-sm">Copy GitHub README</button>
-            <button type="button" data-copy-bio="facebook" class="action-pill bg-white/85 text-[#0B0B0D] border-transparent hover:bg-white px-4 py-2.5 text-xs sm:text-sm">Copy Facebook Bio</button>
-            <button type="button" data-copy-bio="telegram" class="action-pill bg-[#0B0B0D] text-white border-transparent hover:bg-loud px-4 py-2.5 text-xs sm:text-sm">Copy Telegram Bio</button>
-          </div>
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-2.5" id="about-account-links" aria-label="Direct account links"></div>
         </div>
       </div>
     </section>
@@ -1112,8 +1107,8 @@
       <!-- 3 Bold Action Pills (White | Lime | White) -->
       <div id="contact-primary-actions" class="mt-9 sm:mt-10 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4"></div>
 
-      <!-- 3-Column Top-Hairline Social Grid Rendered Dynamically from LINKS -->
-      <div id="contact-channels" class="mt-14 sm:mt-16 grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10 max-w-4xl mx-auto"></div>
+      <!-- 5-Column Top-Hairline Social Grid Rendered Dynamically from LINKS -->
+      <div id="contact-channels" class="mt-14 sm:mt-16 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-7 sm:gap-8 max-w-5xl mx-auto"></div>
 
       <!-- Minimalist Bottom Footer Strip -->
       <div class="mt-16 sm:mt-20 pt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs sm:text-sm font-display font-bold text-white/95">
@@ -1193,19 +1188,19 @@
         {
           id: 'linkedin',
           label: 'LinkedIn',
-          soonLabel: 'LinkedIn (Soon)',
+          soonLabel: 'LinkedIn',
           urlKey: 'linkedin',
           ready: LINKS.linkedinReady,
-          toastMsg: 'LinkedIn is temporarily restricted during recovery — use Website, GitHub, or Facebook for now.',
+          toastMsg: 'Send your LinkedIn link to wire this live.',
           icon: 'briefcase'
         },
         {
           id: 'telegram',
           label: 'Telegram',
-          soonLabel: 'Telegram (Soon)',
+          soonLabel: 'Telegram',
           urlKey: 'telegram',
           ready: LINKS.telegramReady,
-          toastMsg: 'Telegram link is being added soon — check Website, GitHub, or Facebook in the meantime.',
+          toastMsg: 'Send your Telegram username to wire this live.',
           icon: 'send'
         }
       ];
@@ -1576,29 +1571,6 @@
         }
       }
 
-      function buildBioPayload(kind) {
-        const liveStatus = (flag, url) => (flag && url ? url : 'Coming soon');
-        const map = {
-          linkedin: {
-            label: 'LinkedIn Bio copied!',
-            text: `Felix Nyakwara Omariba — Full-Stack Fintech & AI Engineer | Final-year BSc IT @ Zetech University ('27) | Ruiru / Nairobi, Kenya.\n\nI build M-Pesa Daraja payment engines (STK Push, B2C, idempotent ledgers), multi-role PWAs, and practical AI tooling for Kenyan roads and communities.\n\nPortfolio: ${LINKS.website}\nGitHub: ${LINKS.github}\nFacebook: ${LINKS.facebook}\nEmail: ${LINKS.email}\nTelegram: ${liveStatus(LINKS.telegramReady, LINKS.telegram)}`
-          },
-          github: {
-            label: 'GitHub README bio copied!',
-            text: `# Hi, I'm Felix Nyakwara Omariba\n\nFull-Stack Fintech & AI Engineer • BSc IT @ Zetech University (Class of 2027) • Ruiru / Nairobi, Kenya\n\n- Building **M-Pesa Daraja** APIs, **multi-role PWAs**, and **open-source Kenyan traffic AI**\n- Featured: Safisha v2 (${LINKS.safishaLive} • APK: ${LINKS.safishaApk}) • Umoja (${LINKS.umojaRepo}) • DriveSync Kenya (${LINKS.drivesyncRepo}) • Mkulima (${LINKS.mkulimaRepo})\n- Website: ${LINKS.website}\n- Email: ${LINKS.email}\n- LinkedIn: ${liveStatus(LINKS.linkedinReady, LINKS.linkedin)}`
-          },
-          facebook: {
-            label: 'Facebook Bio copied!',
-            text: `Felix Nyakwara Omariba • Full-Stack Fintech & AI Engineer in Ruiru / Nairobi, Kenya. Zetech University BSc IT ('27). Shipping M-Pesa Daraja apps, PWAs & AI tools. Live site: ${LINKS.website} | Code: ${LINKS.github} | Email: ${LINKS.email}`
-          },
-          telegram: {
-            label: 'Telegram Bio copied!',
-            text: `Felix Omariba | Full-Stack Fintech & AI Engineer (Nairobi, KE) • Zetech '27 • M-Pesa Daraja, PWAs & AI • ${LINKS.website} • ${LINKS.github} • ${LINKS.email}`
-          }
-        };
-        return map[kind] || map.github;
-      }
-
       /* =====================================================================
          4. POINTER-FOLLOW RADIAL GLOW FOR FROSTED GLASS PILLS
          ===================================================================== */
@@ -1848,19 +1820,6 @@
           repoBtn.addEventListener('click', () => showToast(project.repoToast));
           actions.appendChild(repoBtn);
         }
-
-        const blurbBtn = document.createElement('button');
-        blurbBtn.type = 'button';
-        blurbBtn.className = 'action-pill bg-white text-ink px-5 py-2.5 text-sm';
-        blurbBtn.textContent = 'Copy Share Blurb';
-        blurbBtn.addEventListener('click', () => {
-          const primaryLink = project.liveReady && project.liveUrl
-            ? project.liveUrl
-            : (project.repoReady && project.repoUrl ? project.repoUrl : LINKS.website);
-          const blurb = `${project.name} by Felix Nyakwara Omariba — ${project.headline}. Stack: ${project.tags.join(', ')}. Check it out: ${primaryLink}`;
-          copyTextToClipboard(blurb, `${project.name} share blurb copied!`);
-        });
-        actions.appendChild(blurbBtn);
       }
 
       function selectProject(projectId, scrollTabIntoView) {
@@ -2138,24 +2097,43 @@
           primary.appendChild(ghLink);
         }
 
+        const aboutLinks = document.getElementById('about-account-links');
+        if (aboutLinks) {
+          aboutLinks.innerHTML = '';
+          const accountOrder = ['website', 'linkedin', 'facebook', 'telegram', 'github'];
+          accountOrder.forEach((id) => {
+            const def = CHANNEL_DEFS.find((c) => c.id === id);
+            if (!def) return;
+            const classes = id === 'github'
+              ? 'action-pill bg-[#0B0B0D] text-white border-transparent hover:bg-loud px-5 py-2.5 text-xs sm:text-sm'
+              : 'action-pill bg-white/90 text-[#0B0B0D] border-transparent hover:bg-white px-5 py-2.5 text-xs sm:text-sm';
+            const el = createChannelElement(def, classes, `${renderIcon(def.icon, 'w-4 h-4')}<span>${def.label}</span>`);
+            aboutLinks.appendChild(el);
+          });
+        }
+
         const container = document.getElementById('contact-channels');
         if (!container) return;
         container.innerHTML = '';
 
         const featuredCols = [
-          { id: 'github', label: 'GitHub', sub: 'Repos & live code' },
-          { id: 'facebook', label: 'Facebook', sub: 'Latest updates & posts' },
-          { id: 'linkedin', label: 'LinkedIn', sub: 'Profile coming soon' }
+          { id: 'website', label: 'Website', sub: 'omariba.vercel.app' },
+          { id: 'linkedin', label: 'LinkedIn', sub: 'Link pending' },
+          { id: 'facebook', label: 'Facebook', sub: 'Latest updates' },
+          { id: 'telegram', label: 'Telegram', sub: 'Link pending' },
+          { id: 'github', label: 'GitHub', sub: 'Repos & code' }
         ];
 
         featuredCols.forEach((col) => {
           const def = CHANNEL_DEFS.find((c) => c.id === col.id);
           if (!def) return;
           const isLive = def.ready && Boolean(LINKS[def.urlKey]);
-          const subtitle = isLive && col.id === 'linkedin' ? 'Roles and experience' : col.sub;
+          const subtitle = isLive && col.id === 'linkedin'
+            ? 'Roles & experience'
+            : (isLive && col.id === 'telegram' ? 'Direct chat' : col.sub);
           const inner = `
-            <span class="block font-display font-black text-2xl sm:text-[26px] tracking-[-0.025em] text-white group-hover:text-lime transition-colors">${col.label}</span>
-            <span class="mt-1.5 block text-sm sm:text-[15px] font-semibold text-white/90">${subtitle}</span>
+            <span class="block font-display font-black text-xl sm:text-2xl tracking-[-0.025em] text-white group-hover:text-lime transition-colors">${col.label}</span>
+            <span class="mt-1.5 block text-xs sm:text-sm font-semibold text-white/90">${subtitle}</span>
           `;
           const el = createChannelElement(def, 'on-loud group block border-t-2 border-white/85 pt-5 text-center w-full bg-transparent cursor-pointer hover:border-lime transition-colors', inner);
           container.appendChild(el);
@@ -2256,13 +2234,6 @@
         if (slider) {
           slider.addEventListener('input', (event) => updateToolboxStage(Number(event.target.value)));
         }
-
-        document.querySelectorAll('#bio-copy-group button[data-copy-bio]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const payload = buildBioPayload(btn.dataset.copyBio);
-            copyTextToClipboard(payload.text, payload.label);
-          });
-        });
 
         const motionToggle = document.getElementById('motion-toggle');
         if (motionToggle) {
