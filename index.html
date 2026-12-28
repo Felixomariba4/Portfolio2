@@ -1265,11 +1265,11 @@
 
           <details class="faq-item p-6 sm:p-7">
             <summary class="flex items-center justify-between gap-4 font-display font-extrabold text-lg sm:text-xl text-white">
-              <span>Why do LinkedIn &amp; Telegram show "Soon"?</span>
+              <span>Why does LinkedIn show "Soon"?</span>
               <span class="faq-plus shrink-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-lime text-[#0B0B0D] font-pill text-xl leading-none" aria-hidden="true">+</span>
             </summary>
             <p class="mt-4 pt-4 border-t border-white/10 text-[15px] leading-relaxed text-white/75">
-              Both links are being finalized. Use WhatsApp, Email, GitHub, or Facebook in the meantime.
+              LinkedIn is being finalized. Use Telegram, WhatsApp, Email, GitHub, or Facebook in the meantime.
             </p>
           </details>
         </div>
@@ -1360,8 +1360,8 @@
         whatsappUrl: 'https://wa.me/254187229847',
         linkedin: '',
         linkedinReady: false,
-        telegram: '',
-        telegramReady: false,
+        telegram: 'https://t.me/Sharpfelixbot?startapp=explore',
+        telegramReady: true,
         safishaLive: 'https://safisha-africa.vercel.app',
         safishaApk: 'https://safisha-africa.vercel.app/Safisha-Africa.apk',
         umojaLive: 'https://umoja-staging.onrender.com/',
@@ -2298,7 +2298,7 @@
           const isLive = def.ready && Boolean(LINKS[def.urlKey]);
           const subtitle = isLive && col.id === 'linkedin'
             ? 'Roles & experience'
-            : (isLive && col.id === 'telegram' ? 'Direct chat' : col.sub);
+            : (isLive && col.id === 'telegram' ? 'TelePulse Mini App' : col.sub);
           const inner = `
             <span class="block font-display font-black text-xl sm:text-2xl tracking-[-0.025em] text-white group-hover:text-lime transition-colors">${col.label}</span>
             <span class="mt-1.5 block text-xs sm:text-sm font-semibold text-white/90">${subtitle}</span>
