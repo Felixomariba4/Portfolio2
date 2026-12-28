@@ -273,6 +273,14 @@
         0 16px 36px rgba(17, 17, 17, 0.24);
     }
 
+    .glass-nav.nav-on-lime {
+      background: rgba(38, 46, 12, 0.72);
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
+        0 16px 34px rgba(17, 17, 17, 0.18);
+    }
+
     .nav-link {
       font-family: "Fredoka", system-ui, sans-serif;
       font-weight: 600;
@@ -296,6 +304,62 @@
       background-color: var(--lime);
       border-color: var(--lime);
       color: var(--ink);
+    }
+
+    .nav-on-lime .nav-link[aria-current="true"] {
+      background-color: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.55);
+      color: #FFFFFF;
+    }
+
+    /* About section frosted-white bio pills & speech bubble */
+    .about-pill {
+      background: rgba(255, 255, 255, 0.88);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      border-radius: 9999px;
+      color: #0B0B0D;
+      box-shadow: 0 12px 28px rgba(17, 17, 17, 0.11);
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+    }
+
+    .about-pill:hover {
+      transform: rotate(0deg) translateY(-2px);
+      box-shadow: 0 16px 34px rgba(17, 17, 17, 0.16);
+    }
+
+    .about-speech {
+      position: relative;
+      background: #FFFFFF;
+      color: #0B0B0D;
+      border-radius: 9999px;
+      box-shadow: 0 12px 28px rgba(17, 17, 17, 0.12);
+      cursor: pointer;
+    }
+
+    .about-speech::after {
+      content: "";
+      position: absolute;
+      left: 18px;
+      bottom: -8px;
+      width: 16px;
+      height: 16px;
+      background: #FFFFFF;
+      border-bottom-right-radius: 4px;
+      transform: rotate(45deg);
+    }
+
+    @keyframes portraitBounce {
+      0% { transform: translate(-50%, -50%) scale(1); }
+      35% { transform: translate(-50%, -50%) scale(0.95) rotate(-2deg); }
+      70% { transform: translate(-50%, -50%) scale(1.03) rotate(1.5deg); }
+      100% { transform: translate(-50%, -50%) scale(1); }
+    }
+
+    .portrait-bounce {
+      animation: portraitBounce 320ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Staggered word reveal */
@@ -612,7 +676,7 @@
   </header>
 
   <main>
-    <!-- 1. HERO (Exact Tipxah Glass & 3D Orbit Aesthetic) -->
+    <!-- 1. HERO (Glass & 3D Orbit Aesthetic) -->
     <section id="hero" class="bg-loud-grid relative min-h-[100svh] w-full overflow-x-clip pt-24 pb-10 sm:pt-28 sm:pb-12 flex flex-col justify-center">
       <div class="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-10 relative flex-1 flex flex-col justify-center">
 
@@ -848,78 +912,127 @@
       </div>
     </section>
 
-    <!-- 6. ABOUT -->
-    <section id="about" class="bg-snow section-divider py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-6xl grid gap-12 lg:grid-cols-12 items-center">
-        <!-- Lime Interactive Geared Portrait Showcase -->
-        <div class="lg:col-span-5 flex flex-col items-center">
-          <div class="w-full max-w-[400px] rounded-[28px] bg-lime p-5 sm:p-6 shadow-[0_24px_60px_rgba(17,17,17,0.12)] relative">
-            <!-- Speech Bubble -->
-            <div id="portrait-bubble" class="relative z-10 mx-auto mb-3 w-fit max-w-[92%] rounded-2xl bg-white px-4 py-2 text-center font-pill font-semibold text-sm text-ink shadow-[0_8px_20px_rgba(17,17,17,0.10)]">
-              Tap the gears — let's build something sharp!
-            </div>
+    <!-- 6. ABOUT (Full-Bleed Acid-Lime 4-Gear Showcase) -->
+    <section id="about" class="bg-lime text-[#0B0B0D] py-24 sm:py-28 px-4 sm:px-6 lg:px-8 overflow-x-clip">
+      <div class="mx-auto max-w-[1160px]">
+        <!-- Giant Centered Pitch-Black Heading -->
+        <h2 class="text-center font-display font-black text-[#0B0B0D] tracking-[-0.045em] leading-[0.92] text-[clamp(3.1rem,11vw,7.4rem)]">
+          Hi, I'm Felix.
+        </h2>
 
-            <button type="button" id="geared-portrait-card" class="portrait-trigger block w-full rounded-2xl bg-transparent border-0 p-0 cursor-pointer" aria-label="Interactive geared portrait of Felix Omariba. Click to spin gears and cycle quotes.">
-              <svg id="gear-scene" viewBox="0 0 420 420" class="w-full h-auto block select-none" role="img" aria-label="Procedurally generated interlocking 36-tooth center rim gear, 12-tooth red gear, and 9-tooth black gear framing a stylized portrait of Felix Omariba">
-                <g id="gear-rim-36"></g>
-                <g id="gear-red-12"></g>
-                <g id="gear-ink-9"></g>
+        <!-- 4-Gear Interlocking Center Portrait Stage -->
+        <div id="about-stage" class="relative mx-auto mt-8 sm:mt-10 w-full max-w-[960px]">
+          <div class="relative mx-auto w-full max-w-[900px] aspect-[900/540]">
+            <!-- Procedural 4-Gear SVG (36-tooth white rim, 12-tooth red, 9-tooth white, 16-tooth black) -->
+            <svg id="gear-scene" viewBox="0 0 900 540" class="w-full h-full block select-none overflow-visible" role="img" aria-label="Interlocking 4-gear showcase framing Felix Omariba's portrait">
+              <g id="gear-red-12"></g>
+              <g id="gear-white-9"></g>
+              <g id="gear-black-16"></g>
+              <g id="gear-rim-36"></g>
+            </svg>
 
-                <!-- Static upright stylized portrait inside the 36-tooth rim gear -->
-                <g transform="translate(206 222)">
-                  <circle r="76" fill="#FDFDFF" stroke="#111111" stroke-width="4" />
-                  <clipPath id="portrait-clip">
-                    <circle r="73" />
-                  </clipPath>
-                  <g clip-path="url(#portrait-clip)">
-                    <rect x="-80" y="-80" width="160" height="160" fill="#FFE7DC" />
-                    <circle cx="0" cy="-22" r="50" fill="#F42902" opacity="0.14" />
-                    <path d="M-54 80 C-48 44, -28 32, 0 32 C28 32, 48 44, 54 80 Z" fill="#F42902" stroke="#111111" stroke-width="3.5" />
-                    <path d="M-16 32 Q0 46 16 32" fill="#FDFDFF" stroke="#111111" stroke-width="3" />
-                    <rect x="-12" y="12" width="24" height="24" rx="8" fill="#6F432A" stroke="#111111" stroke-width="3" />
-                    <circle cx="-31" cy="-8" r="7.5" fill="#6F432A" stroke="#111111" stroke-width="3" />
-                    <circle cx="31" cy="-8" r="7.5" fill="#6F432A" stroke="#111111" stroke-width="3" />
-                    <rect x="-30" y="-42" width="60" height="62" rx="27" fill="#7D4C30" stroke="#111111" stroke-width="3.5" />
-                    <path d="M-31 -22 C-33 -49, -15 -56, 0 -56 C15 -56, 33 -49, 31 -22 C24 -32, 12 -35, 0 -35 C-12 -35, -24 -32, -31 -22 Z" fill="#111111" />
-                    <rect x="-25" y="-17" width="21" height="14" rx="5" fill="#FDFDFF" fill-opacity="0.28" stroke="#111111" stroke-width="3.2" />
-                    <rect x="4" y="-17" width="21" height="14" rx="5" fill="#FDFDFF" fill-opacity="0.28" stroke="#111111" stroke-width="3.2" />
-                    <line x1="-4" y1="-11" x2="4" y2="-11" stroke="#111111" stroke-width="3.2" />
-                    <circle cx="-14.5" cy="-10" r="2.7" fill="#111111" />
-                    <circle cx="14.5" cy="-10" r="2.7" fill="#111111" />
-                    <path d="M-12 4 Q0 14 12 4" fill="none" stroke="#111111" stroke-width="3.2" stroke-linecap="round" />
-                  </g>
-                </g>
+            <!-- Hand-Drawn Red 3-Ray Burst (Top-Right above Speech Bubble) -->
+            <svg aria-hidden="true" class="hidden sm:block pointer-events-none absolute right-[18%] md:right-[21%] -top-[2%] w-12 h-12 md:w-14 md:h-14 overflow-visible" viewBox="0 0 64 64" fill="none">
+              <path d="M18 40 L12 20" stroke="#F42902" stroke-width="7.5" stroke-linecap="round"/>
+              <path d="M32 36 L34 12" stroke="#F42902" stroke-width="7.5" stroke-linecap="round"/>
+              <path d="M44 42 L56 26" stroke="#F42902" stroke-width="7.5" stroke-linecap="round"/>
+            </svg>
+
+            <!-- Hand-Drawn Red Squiggle Arrow (Bottom-Left pointing into White 9-Tooth Gear) -->
+            <svg aria-hidden="true" class="hidden sm:block pointer-events-none absolute left-[11%] md:left-[12%] bottom-[8%] w-20 h-16 md:w-24 md:h-20 overflow-visible" viewBox="0 0 110 86" fill="none">
+              <path d="M8 70 L28 18 L52 64 L82 22 L98 22" stroke="#F42902" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M83 10 L100 22 L84 36" stroke="#F42902" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <!-- Circular Interactive Portrait (Placeholder SVG ready for Felix's real headshot) -->
+            <button type="button" id="geared-portrait-card" class="portrait-trigger group absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[37%] aspect-square rounded-full p-0 border-[4px] sm:border-[6px] border-white/95 bg-[#F2F4F0] shadow-[0_0_0_6px_rgba(255,255,255,0.28),0_24px_50px_rgba(17,17,17,0.22)] overflow-hidden cursor-pointer" aria-label="Interactive portrait of Felix Omariba. Click to spin the gears and cycle quotes.">
+              <!-- Replace the SVG below with <img src="felix-photo.jpg" alt="Felix Nyakwara Omariba" class="w-full h-full object-cover object-top" /> once Felix uploads his headshot -->
+              <svg viewBox="0 0 200 200" class="w-full h-full block transition-transform duration-300 group-hover:scale-105" aria-hidden="true">
+                <rect width="200" height="200" fill="#ECEFE9"/>
+                <circle cx="100" cy="76" r="56" fill="#F42902" opacity="0.10"/>
+                <path d="M22 206 C32 146, 62 128, 100 128 C138 128, 168 146, 178 206 Z" fill="#1F2421"/>
+                <path d="M68 130 L100 166 L132 130" fill="#FFFFFF"/>
+                <path d="M84 128 L100 156 L116 128" fill="#1B8A5A" opacity="0.22"/>
+                <rect x="85" y="106" width="30" height="30" rx="11" fill="#6F432A"/>
+                <circle cx="62" cy="84" r="10" fill="#6F432A"/>
+                <circle cx="138" cy="84" r="10" fill="#6F432A"/>
+                <rect x="64" y="42" width="72" height="76" rx="34" fill="#7D4C30"/>
+                <path d="M63 66 C61 32, 82 22, 100 22 C118 22, 139 32, 137 66 C128 52, 114 48, 100 48 C86 48, 72 52, 63 66 Z" fill="#111111"/>
+                <rect x="71" y="72" width="24" height="17" rx="6" fill="rgba(255,255,255,0.22)" stroke="#111111" stroke-width="3.5"/>
+                <rect x="105" y="72" width="24" height="17" rx="6" fill="rgba(255,255,255,0.22)" stroke="#111111" stroke-width="3.5"/>
+                <line x1="95" y1="80" x2="105" y2="80" stroke="#111111" stroke-width="3.5"/>
+                <circle cx="83" cy="80.5" r="3" fill="#111111"/>
+                <circle cx="117" cy="80.5" r="3" fill="#111111"/>
+                <path d="M84 98 Q100 112 116 98" fill="none" stroke="#111111" stroke-width="3.8" stroke-linecap="round"/>
               </svg>
             </button>
 
-            <p class="mt-2 text-center font-pill text-[11px] sm:text-xs font-semibold text-ink/75">
-              36-tooth rim • 12-tooth • 9-tooth • Tap or scroll
-            </p>
+            <!-- Interactive Speech Bubble (Desktop md+) -->
+            <button type="button" id="portrait-bubble" class="hidden md:inline-flex about-speech items-center px-5 py-2.5 font-display font-extrabold text-[15px] absolute right-[7%] lg:right-[9%] top-[10%] z-20">
+              Go on, poke me.
+            </button>
+
+            <!-- Floating Tilted Frosted-White Bio Pills (Desktop md+) -->
+            <div style="--tilt:-4deg" class="hidden md:inline-flex about-pill items-center px-5 py-2.5 font-display font-bold text-[13px] lg:text-[15px] whitespace-nowrap absolute left-0 lg:-left-2 top-[24%] z-20">
+              Nairobi, Kenya, where it's&nbsp;<span id="nairobi-time">--:--</span>
+            </div>
+
+            <div style="--tilt:3deg" class="hidden md:inline-flex about-pill items-center px-5 py-2.5 font-display font-bold text-[13px] lg:text-[15px] whitespace-nowrap absolute -left-2 lg:-left-4 top-[48%] z-20">
+              Founder &amp; Lead, Safisha Africa
+            </div>
+
+            <div style="--tilt:-2deg" class="hidden md:inline-flex about-pill items-center px-5 py-2.5 font-display font-bold text-[13px] lg:text-[15px] whitespace-nowrap absolute left-[4%] lg:left-[6%] bottom-[13%] z-20">
+              Built: Safisha v2, Umoja, DriveSync, Mkulima
+            </div>
+
+            <div style="--tilt:4deg" class="hidden md:inline-flex about-pill items-center px-5 py-2.5 font-display font-bold text-[13px] lg:text-[15px] whitespace-nowrap absolute right-0 lg:-right-2 top-[38%] z-20">
+              BSc IT, Zetech University ('27)
+            </div>
+
+            <div style="--tilt:-3deg" class="hidden md:inline-flex about-pill items-center px-5 py-2.5 font-display font-bold text-[13px] lg:text-[15px] whitespace-nowrap absolute right-[2%] lg:right-[1%] top-[59%] z-20">
+              Full-Stack Fintech &amp; AI
+            </div>
+
+            <div style="--tilt:3deg" class="hidden md:inline-flex about-pill items-center px-5 py-2.5 font-display font-bold text-[13px] lg:text-[15px] whitespace-nowrap absolute right-[6%] lg:right-[8%] bottom-[11%] z-20">
+              Ships for real Kenyan phones
+            </div>
+          </div>
+
+          <!-- Mobile / Compact Layout (< md): Speech Bubble + Bio Pills Wrapped Cleanly Below Portrait -->
+          <div class="mt-5 flex md:hidden flex-col items-center gap-3">
+            <button type="button" id="portrait-bubble-mobile" class="about-speech px-5 py-2 font-display font-extrabold text-sm">
+              Go on, poke me.
+            </button>
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+              <span style="--tilt:-2deg" class="about-pill inline-flex items-center px-4 py-2 font-display font-bold text-xs">
+                Nairobi, Kenya, where it's&nbsp;<span id="nairobi-time-mobile">--:--</span>
+              </span>
+              <span style="--tilt:2deg" class="about-pill inline-flex items-center px-4 py-2 font-display font-bold text-xs">Founder &amp; Lead, Safisha Africa</span>
+              <span style="--tilt:-1deg" class="about-pill inline-flex items-center px-4 py-2 font-display font-bold text-xs">BSc IT, Zetech University ('27)</span>
+              <span style="--tilt:2deg" class="about-pill inline-flex items-center px-4 py-2 font-display font-bold text-xs">Full-Stack Fintech &amp; AI</span>
+              <span style="--tilt:-2deg" class="about-pill inline-flex items-center px-4 py-2 font-display font-bold text-xs">Built: Safisha v2, Umoja, DriveSync, Mkulima</span>
+              <span style="--tilt:1deg" class="about-pill inline-flex items-center px-4 py-2 font-display font-bold text-xs">Ships for real Kenyan phones</span>
+            </div>
           </div>
         </div>
 
-        <!-- Bio & 4 Dynamic Copy Buttons -->
-        <div class="lg:col-span-7">
-          <p class="inline-flex items-center rounded-full bg-loud/10 text-loud px-3.5 py-1 font-pill font-semibold text-xs uppercase tracking-wider">About me</p>
-          <h2 class="font-display font-black text-[clamp(2.1rem,5vw,3.4rem)] leading-[1.0] tracking-[-0.035em] mt-2">
-            Built in Nairobi, tested on real phones.
-          </h2>
-          <svg aria-hidden="true" class="w-48 sm:w-64 h-4 mt-1.5 overflow-visible" viewBox="0 0 260 18" preserveAspectRatio="none">
-            <path class="marker-path" style="--len:280" stroke-width="7" d="M4 11 C90 4, 174 14, 256 9" />
-          </svg>
-
-          <p class="mt-5 text-base sm:text-lg leading-relaxed text-ink/85">
-            I'm <strong>Felix Nyakwara Omariba</strong>, a Full-Stack Fintech &amp; AI Engineer and final-year BSc Information Technology student at <strong>Zetech University (Class of 2027)</strong>, based in Ruiru / Nairobi, Kenya.
-          </p>
-          <p class="mt-3 text-[15px] sm:text-base leading-relaxed text-ink/75">
-            I build software that handles real Kenyan realities: M-Pesa STK Push and B2C reconciliation, low-bandwidth PWAs, bilingual USSD flows, automated cleaning and delivery ops, and open-source AI perception data for local roads. Every external link below pulls straight from one <code class="px-1.5 py-0.5 rounded-md bg-lime/50 text-ink text-xs font-semibold">LINKS</code> object.
+        <!-- Centered Bio Paragraph, Direct Links & Copy Bio Pills -->
+        <div class="mx-auto mt-10 sm:mt-12 max-w-2xl text-center">
+          <p class="text-[16px] sm:text-[19px] font-semibold leading-relaxed text-[#0B0B0D]">
+            I'm a Full-Stack Fintech &amp; AI Engineer and final-year BSc IT student at Zetech University (Class of 2027). I build M-Pesa Daraja payment engines, multi-role PWAs like Safisha Africa, and Kenyan road AI — engineered to run fast on real phones.
           </p>
 
-          <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3" id="bio-copy-group">
-            <button type="button" data-copy-bio="linkedin" class="action-pill bg-lime text-ink border-transparent px-5 py-3 text-sm">Copy LinkedIn Bio</button>
-            <button type="button" data-copy-bio="github" class="action-pill bg-white text-ink px-5 py-3 text-sm">Copy GitHub README</button>
-            <button type="button" data-copy-bio="facebook" class="action-pill bg-white text-ink px-5 py-3 text-sm">Copy Facebook Bio</button>
-            <button type="button" data-copy-bio="telegram" class="action-pill bg-obsidian text-white border-transparent px-5 py-3 text-sm">Copy Telegram Bio</button>
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-4 text-[15px] sm:text-base font-display font-extrabold text-[#0B0B0D]">
+            <a href="https://github.com/Felixomariba4" target="_blank" rel="noopener noreferrer" class="underline decoration-2 underline-offset-4 hover:text-loud transition-colors">Explore my GitHub</a>
+            <span aria-hidden="true" class="opacity-40">•</span>
+            <a href="mailto:felixomariba026@gmail.com" class="underline decoration-2 underline-offset-4 hover:text-loud transition-colors">Email Felix</a>
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-2.5" id="bio-copy-group">
+            <button type="button" data-copy-bio="linkedin" class="action-pill bg-white/85 text-[#0B0B0D] border-transparent hover:bg-white px-4 py-2.5 text-xs sm:text-sm">Copy LinkedIn Bio</button>
+            <button type="button" data-copy-bio="github" class="action-pill bg-white/85 text-[#0B0B0D] border-transparent hover:bg-white px-4 py-2.5 text-xs sm:text-sm">Copy GitHub README</button>
+            <button type="button" data-copy-bio="facebook" class="action-pill bg-white/85 text-[#0B0B0D] border-transparent hover:bg-white px-4 py-2.5 text-xs sm:text-sm">Copy Facebook Bio</button>
+            <button type="button" data-copy-bio="telegram" class="action-pill bg-[#0B0B0D] text-white border-transparent hover:bg-loud px-4 py-2.5 text-xs sm:text-sm">Copy Telegram Bio</button>
           </div>
         </div>
       </div>
@@ -1386,7 +1499,7 @@
       ];
 
       const PORTRAIT_QUOTES = [
-        "Tap the gears — let's build something sharp!",
+        'Go on, poke me.',
         'Integer KES or exact Decimal — never float math for money.',
         'Zetech BSc IT Class of 2027, shipping from Ruiru & Nairobi.',
         'Fast on 3G, crisp on 375px phones, clean on desktop.',
@@ -1823,7 +1936,8 @@
       }
 
       /* =====================================================================
-         8. PROCEDURAL INTERLOCKING SVG GEARS (36, 12, 9 TEETH)
+         8. PROCEDURAL INTERLOCKING 4-GEAR SVG SYSTEM (36, 12, 9, 16 TEETH)
+            + LIVE NAIROBI (EAST AFRICA TIME) CLOCK
          ===================================================================== */
       function buildGearPath(teeth, outerR, innerR, holeR) {
         const step = (Math.PI * 2) / teeth;
@@ -1853,98 +1967,119 @@
       }
 
       const GEAR_MATH = {
-        cx: 206,
-        cy: 222,
-        module: 6.4,
-        alphaRed: (-46 * Math.PI) / 180,
-        alphaInk: (146 * Math.PI) / 180
+        cx: 450,
+        cy: 270,
+        module: 10.0,
+        alphaRed: (-148 * Math.PI) / 180,
+        alphaWhite: (148 * Math.PI) / 180,
+        alphaBlack: (32 * Math.PI) / 180
       };
 
       function initGears() {
         const svgNS = 'http://www.w3.org/2000/svg';
         const rimG = document.getElementById('gear-rim-36');
         const redG = document.getElementById('gear-red-12');
-        const inkG = document.getElementById('gear-ink-9');
-        if (!rimG || !redG || !inkG) return;
+        const whiteG = document.getElementById('gear-white-9');
+        const blackG = document.getElementById('gear-black-16');
+        if (!rimG || !redG || !whiteG || !blackG) return;
 
         const m = GEAR_MATH.module;
         const r36 = 18 * m;
         const r12 = 6 * m;
         const r9 = 4.5 * m;
+        const r16 = 8 * m;
 
-        const rimPath = document.createElementNS(svgNS, 'path');
-        rimPath.setAttribute('d', buildGearPath(36, r36 + m * 0.9, r36 - m * 1.05, 82));
-        rimPath.setAttribute('fill', '#FDFDFF');
-        rimPath.setAttribute('fill-rule', 'evenodd');
-        rimPath.setAttribute('stroke', '#111111');
-        rimPath.setAttribute('stroke-width', '3');
-        rimPath.setAttribute('stroke-linejoin', 'round');
-        rimG.appendChild(rimPath);
+        const addGear = (group, teeth, pitchR, holeR, fill) => {
+          const path = document.createElementNS(svgNS, 'path');
+          path.setAttribute('d', buildGearPath(teeth, pitchR + m * 0.9, pitchR - m * 1.05, holeR));
+          path.setAttribute('fill', fill);
+          path.setAttribute('fill-rule', 'evenodd');
+          group.appendChild(path);
+        };
 
-        const redPath = document.createElementNS(svgNS, 'path');
-        redPath.setAttribute('d', buildGearPath(12, r12 + m * 0.9, r12 - m * 1.05, 11.5));
-        redPath.setAttribute('fill', '#F42902');
-        redPath.setAttribute('fill-rule', 'evenodd');
-        redPath.setAttribute('stroke', '#111111');
-        redPath.setAttribute('stroke-width', '3');
-        redPath.setAttribute('stroke-linejoin', 'round');
-        redG.appendChild(redPath);
-
-        const inkPath = document.createElementNS(svgNS, 'path');
-        inkPath.setAttribute('d', buildGearPath(9, r9 + m * 0.9, r9 - m * 1.05, 8.5));
-        inkPath.setAttribute('fill', '#111111');
-        inkPath.setAttribute('fill-rule', 'evenodd');
-        inkPath.setAttribute('stroke', '#FDFDFF');
-        inkPath.setAttribute('stroke-width', '2');
-        inkPath.setAttribute('stroke-linejoin', 'round');
-        inkG.appendChild(inkPath);
+        addGear(redG, 12, r12, 16, '#E92400');
+        addGear(whiteG, 9, r9, 14, 'rgba(255, 255, 255, 0.88)');
+        addGear(blackG, 16, r16, 26, '#161618');
+        addGear(rimG, 36, r36, 164, 'rgba(255, 255, 255, 0.88)');
 
         applyGearTransforms(0);
 
         const trigger = document.getElementById('geared-portrait-card');
-        const bubble = document.getElementById('portrait-bubble');
-        if (trigger && bubble) {
-          trigger.addEventListener('click', () => {
-            appState.quoteIndex = (appState.quoteIndex + 1) % PORTRAIT_QUOTES.length;
-            appState.gearClickOffset += 20;
-            bubble.textContent = PORTRAIT_QUOTES[appState.quoteIndex];
-            bubble.classList.remove('bubble-pop');
-            void bubble.offsetWidth;
-            bubble.classList.add('bubble-pop');
-            applyGearTransforms(appState.motionPaused ? appState.gearClickOffset : window.scrollY * 0.08 + appState.gearClickOffset);
+        const bubbleDesktop = document.getElementById('portrait-bubble');
+        const bubbleMobile = document.getElementById('portrait-bubble-mobile');
+
+        const pokePortrait = () => {
+          appState.quoteIndex = (appState.quoteIndex + 1) % PORTRAIT_QUOTES.length;
+          appState.gearClickOffset += 22;
+          const nextQuote = PORTRAIT_QUOTES[appState.quoteIndex];
+          [bubbleDesktop, bubbleMobile].forEach((b) => {
+            if (!b) return;
+            b.textContent = nextQuote;
+            b.classList.remove('bubble-pop');
+            void b.offsetWidth;
+            b.classList.add('bubble-pop');
           });
-        }
+          if (trigger && !appState.motionPaused) {
+            trigger.classList.remove('portrait-bounce');
+            void trigger.offsetWidth;
+            trigger.classList.add('portrait-bounce');
+          }
+          applyGearTransforms(appState.motionPaused ? appState.gearClickOffset : window.scrollY * 0.08 + appState.gearClickOffset);
+        };
+
+        if (trigger) trigger.addEventListener('click', pokePortrait);
+        if (bubbleDesktop) bubbleDesktop.addEventListener('click', pokePortrait);
+        if (bubbleMobile) bubbleMobile.addEventListener('click', pokePortrait);
       }
 
       function applyGearTransforms(angleDeg) {
         const rimG = document.getElementById('gear-rim-36');
         const redG = document.getElementById('gear-red-12');
-        const inkG = document.getElementById('gear-ink-9');
-        if (!rimG || !redG || !inkG) return;
+        const whiteG = document.getElementById('gear-white-9');
+        const blackG = document.getElementById('gear-black-16');
+        if (!rimG || !redG || !whiteG || !blackG) return;
 
         const m = GEAR_MATH.module;
         const r36 = 18 * m;
         const r12 = 6 * m;
         const r9 = 4.5 * m;
+        const r16 = 8 * m;
 
-        const dRed = r36 + r12;
-        const dInk = r36 + r9;
+        const placeMeshed = (group, alphaRad, pitchR, teeth) => {
+          const dist = r36 + pitchR;
+          const gx = GEAR_MATH.cx + Math.cos(alphaRad) * dist;
+          const gy = GEAR_MATH.cy + Math.sin(alphaRad) * dist;
+          const aDeg = (alphaRad * 180) / Math.PI;
+          const rot = aDeg + 180 + 180 / teeth - (angleDeg - aDeg) * (36 / teeth);
+          group.setAttribute('transform', `translate(${gx.toFixed(2)} ${gy.toFixed(2)}) rotate(${rot.toFixed(2)})`);
+        };
 
-        const redX = GEAR_MATH.cx + Math.cos(GEAR_MATH.alphaRed) * dRed;
-        const redY = GEAR_MATH.cy + Math.sin(GEAR_MATH.alphaRed) * dRed;
-        const inkX = GEAR_MATH.cx + Math.cos(GEAR_MATH.alphaInk) * dInk;
-        const inkY = GEAR_MATH.cy + Math.sin(GEAR_MATH.alphaInk) * dInk;
+        rimG.setAttribute('transform', `translate(${GEAR_MATH.cx} ${GEAR_MATH.cy}) rotate(${angleDeg.toFixed(2)})`);
+        placeMeshed(redG, GEAR_MATH.alphaRed, r12, 12);
+        placeMeshed(whiteG, GEAR_MATH.alphaWhite, r9, 9);
+        placeMeshed(blackG, GEAR_MATH.alphaBlack, r16, 16);
+      }
 
-        const a36 = angleDeg;
-        const aRedDeg = (GEAR_MATH.alphaRed * 180) / Math.PI;
-        const aInkDeg = (GEAR_MATH.alphaInk * 180) / Math.PI;
-
-        const redRot = aRedDeg + 180 + 180 / 12 - (a36 - aRedDeg) * (36 / 12);
-        const inkRot = aInkDeg + 180 + 180 / 9 - (a36 - aInkDeg) * (36 / 9);
-
-        rimG.setAttribute('transform', `translate(${GEAR_MATH.cx} ${GEAR_MATH.cy}) rotate(${a36.toFixed(2)})`);
-        redG.setAttribute('transform', `translate(${redX.toFixed(2)} ${redY.toFixed(2)}) rotate(${redRot.toFixed(2)})`);
-        inkG.setAttribute('transform', `translate(${inkX.toFixed(2)} ${inkY.toFixed(2)}) rotate(${inkRot.toFixed(2)})`);
+      function initNairobiClock() {
+        const update = () => {
+          let formatted = '--:--';
+          try {
+            formatted = new Intl.DateTimeFormat('en-GB', {
+              timeZone: 'Africa/Nairobi',
+              hour: '2-digit',
+              minute: '2-digit',
+              hour12: false
+            }).format(new Date());
+          } catch {
+            formatted = 'EAT';
+          }
+          const desk = document.getElementById('nairobi-time');
+          const mob = document.getElementById('nairobi-time-mobile');
+          if (desk) desk.textContent = formatted;
+          if (mob) mob.textContent = formatted;
+        };
+        update();
+        setInterval(update, 30000);
       }
 
       /* =====================================================================
@@ -1986,12 +2121,15 @@
         if (!nav) return;
         const navMid = nav.getBoundingClientRect().top + nav.getBoundingClientRect().height / 2;
         const hero = document.getElementById('hero');
+        const about = document.getElementById('about');
         const contact = document.getElementById('contact');
         const onHero = hero ? (hero.getBoundingClientRect().top <= navMid && hero.getBoundingClientRect().bottom >= navMid) : false;
+        const onAbout = about ? (about.getBoundingClientRect().top <= navMid && about.getBoundingClientRect().bottom >= navMid) : false;
         const onContact = contact ? (contact.getBoundingClientRect().top <= navMid && contact.getBoundingClientRect().bottom >= navMid) : false;
         const onLoud = onHero || onContact;
         nav.classList.toggle('nav-on-loud', onLoud);
-        nav.classList.toggle('nav-on-light', !onLoud);
+        nav.classList.toggle('nav-on-lime', !onLoud && onAbout);
+        nav.classList.toggle('nav-on-light', !onLoud && !onAbout);
       }
 
       function initScrollSpyAndMarkers() {
@@ -2062,6 +2200,7 @@
         renderToolboxControls();
         updateToolboxStage(0);
         initGears();
+        initNairobiClock();
         renderContactChannels();
         initScrollSpyAndMarkers();
         syncMotionUI();
