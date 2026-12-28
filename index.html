@@ -1080,42 +1080,53 @@
     </section>
   </main>
 
-  <!-- 8. CONTACT FOOTER (Mirrors Hero Loud Grid 1:1) -->
-  <footer id="contact" class="bg-loud-grid text-white py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative overflow-x-clip">
+  <!-- 8. CONTACT FOOTER -->
+  <footer id="contact" class="bg-loud-grid text-white py-24 sm:py-28 px-4 sm:px-6 lg:px-8 relative overflow-x-clip">
     <div class="mx-auto max-w-5xl text-center relative">
-      <p class="inline-flex items-center rounded-full glass-pill px-4 py-1.5 font-pill font-semibold text-xs sm:text-sm uppercase tracking-wider text-white">
-        <span>Ready to ship together?</span>
-      </p>
-
-      <div class="relative inline-block mt-4">
-        <!-- 3-Ray Lime Burst -->
-        <svg aria-hidden="true" class="hidden sm:block absolute -top-5 -left-14 w-12 h-12 overflow-visible" viewBox="0 0 64 64" fill="none">
-          <path class="marker-path" style="--len:40" stroke-width="8" d="M24 38 L10 26" />
-          <path class="marker-path" style="--len:40" stroke-width="8" d="M36 30 L32 10" />
-          <path class="marker-path" style="--len:40" stroke-width="8" d="M46 38 L54 20" />
-        </svg>
-
-        <h2 class="font-display font-black text-[clamp(3rem,10vw,6.4rem)] leading-[0.92] tracking-[-0.045em] text-white">
-          Twende kazi!
+      <!-- Giant 3-Line Pure White Headline + Large Looping Lime Arrow -->
+      <div class="relative inline-block">
+        <h2 class="font-display font-black text-white tracking-[-0.045em] leading-[0.90] text-[clamp(3rem,9.8vw,6.8rem)]">
+          <span class="block">Got something</span>
+          <span class="block">worth</span>
+          <span class="block">building?</span>
         </h2>
 
-        <!-- Looping Curved Lime Arrow -->
-        <svg aria-hidden="true" class="hidden sm:block absolute -right-16 md:-right-20 top-0 w-14 h-20 overflow-visible" viewBox="0 0 90 110">
-          <path class="marker-path" style="--len:210" stroke-width="7.5" d="M12 36 C32 6, 78 14, 72 52 C68 74, 48 90, 26 98" />
-          <path class="marker-path" style="--len:70" stroke-width="7.5" d="M18 76 L24 99 L47 94" />
+        <!-- Looping Curved Lime Arrow pointing toward email -->
+        <svg aria-hidden="true" class="hidden md:block absolute -right-24 lg:-right-32 -bottom-4 w-24 h-28 lg:w-28 lg:h-32 overflow-visible" viewBox="0 0 110 120">
+          <path class="marker-path" style="--len:240" stroke-width="8.5" d="M12 52 C28 10, 96 6, 94 54 C92 84, 68 102, 42 108" />
+          <path class="marker-path" style="--len:80" stroke-width="8.5" d="M52 80 L40 109 L70 110" />
         </svg>
       </div>
 
-      <p class="mt-5 mx-auto max-w-xl text-[15px] sm:text-lg font-semibold leading-snug text-white/95">
-        Pick a live channel below to inspect my code, follow builds, or reach out about fintech, PWAs, or AI engineering.
+      <p class="mt-6 sm:mt-7 mx-auto max-w-xl text-[15px] sm:text-[18px] font-semibold leading-snug text-white/95">
+        I'm open to internships, attachments, and fintech or AI projects. Tell me what you're building and when you need it.
       </p>
 
-      <!-- Signature Frosted Glass Channel Pills Rendered Dynamically from LINKS -->
-      <div id="contact-channels" class="mt-9 flex flex-wrap items-center justify-center gap-3"></div>
+      <!-- Giant Clickable Underlined Email Address -->
+      <div class="mt-10 sm:mt-12">
+        <a href="mailto:felixomariba026@gmail.com" class="inline-block font-display font-black text-[clamp(1.15rem,4.7vw,3.75rem)] tracking-[-0.03em] leading-none text-white border-b-[4px] sm:border-b-[5px] border-white pb-1.5 hover:text-lime hover:border-lime transition-colors break-all sm:break-normal on-loud">
+          felixomariba026@gmail.com
+        </a>
+      </div>
 
-      <p class="mt-16 pt-6 border-t border-white/25 font-pill text-xs sm:text-sm font-medium text-white/90">
-        © 2026 Felix Nyakwara Omariba • Built in Ruiru / Nairobi, Kenya • GitHub → Vercel
-      </p>
+      <!-- 3 Bold Action Pills (White | Lime | White) -->
+      <div id="contact-primary-actions" class="mt-9 sm:mt-10 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4"></div>
+
+      <!-- 3-Column Top-Hairline Social Grid Rendered Dynamically from LINKS -->
+      <div id="contact-channels" class="mt-14 sm:mt-16 grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10 max-w-4xl mx-auto"></div>
+
+      <!-- Minimalist Bottom Footer Strip -->
+      <div class="mt-16 sm:mt-20 pt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs sm:text-sm font-display font-bold text-white/95">
+        <a href="#hero" aria-label="Back to top" class="inline-flex items-center text-white hover:text-lime transition-colors on-loud">
+          <svg aria-hidden="true" class="w-8 h-6" viewBox="0 0 42 28" fill="none">
+            <path d="M2 3h16v5H9v4h7v5H9v8H2V3z" fill="currentColor"/>
+            <path d="M21 3h6.8L35 16.5V3h6v22h-6.6L27 11.2V25h-6V3z" fill="currentColor"/>
+          </svg>
+        </a>
+        <span>© 2026 Felix Nyakwara Omariba, Nairobi, Kenya. All rights reserved.</span>
+        <a href="https://safisha-africa.vercel.app" target="_blank" rel="noopener noreferrer" class="underline decoration-2 underline-offset-4 hover:text-lime transition-colors on-loud">Safisha v2</a>
+        <a href="#hero" class="underline decoration-2 underline-offset-4 hover:text-lime transition-colors on-loud">Back to top</a>
+      </div>
     </div>
   </footer>
 
@@ -2099,34 +2110,56 @@
          9. CONTACT CHANNEL FROSTED-GLASS PILLS & ADAPTIVE NAVBAR SCROLL SPY
          ===================================================================== */
       function renderContactChannels() {
+        const primary = document.getElementById('contact-primary-actions');
+        if (primary) {
+          primary.innerHTML = '';
+
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'on-loud rounded-full bg-white text-[#0B0B0D] hover:bg-lime px-8 sm:px-10 py-3.5 sm:py-4 font-display font-extrabold text-sm sm:text-base shadow-[0_12px_28px_rgba(0,0,0,0.16)] transition-all hover:-translate-y-0.5 cursor-pointer';
+          copyBtn.textContent = 'Copy email';
+          copyBtn.addEventListener('click', () => {
+            copyTextToClipboard(LINKS.email, `Email copied: ${LINKS.email}`);
+          });
+          primary.appendChild(copyBtn);
+
+          const emailLink = document.createElement('a');
+          emailLink.href = `mailto:${LINKS.email}`;
+          emailLink.className = 'on-loud inline-flex items-center justify-center rounded-full bg-lime text-[#0B0B0D] hover:bg-white px-8 sm:px-10 py-3.5 sm:py-4 font-display font-extrabold text-sm sm:text-base shadow-[0_12px_28px_rgba(0,0,0,0.16)] transition-all hover:-translate-y-0.5';
+          emailLink.textContent = 'Email me now';
+          primary.appendChild(emailLink);
+
+          const ghLink = document.createElement('a');
+          ghLink.href = LINKS.github;
+          ghLink.target = '_blank';
+          ghLink.rel = 'noopener noreferrer';
+          ghLink.className = 'on-loud inline-flex items-center justify-center rounded-full bg-white text-[#0B0B0D] hover:bg-lime px-8 sm:px-10 py-3.5 sm:py-4 font-display font-extrabold text-sm sm:text-base shadow-[0_12px_28px_rgba(0,0,0,0.16)] transition-all hover:-translate-y-0.5';
+          ghLink.textContent = 'Explore GitHub';
+          primary.appendChild(ghLink);
+        }
+
         const container = document.getElementById('contact-channels');
         if (!container) return;
         container.innerHTML = '';
 
-        CHANNEL_DEFS.forEach((ch) => {
-          const isLive = ch.ready && Boolean(LINKS[ch.urlKey]);
-          const label = isLive ? ch.label : ch.soonLabel;
-          const classes = isLive
-            ? 'glass-pill on-loud inline-flex items-center gap-2 rounded-full px-6 py-3 font-display font-bold text-sm text-white hover:border-lime hover:-translate-y-0.5 cursor-pointer'
-            : 'glass-pill on-loud inline-flex items-center gap-2 rounded-full px-6 py-3 font-display font-semibold text-sm text-white/80 border-dashed hover:border-lime cursor-pointer';
-          const el = createChannelElement(ch, classes, `${renderIcon(ch.icon, 'w-4 h-4')}<span>${label}</span>`);
+        const featuredCols = [
+          { id: 'github', label: 'GitHub', sub: 'Repos & live code' },
+          { id: 'facebook', label: 'Facebook', sub: 'Latest updates & posts' },
+          { id: 'linkedin', label: 'LinkedIn', sub: 'Profile coming soon' }
+        ];
+
+        featuredCols.forEach((col) => {
+          const def = CHANNEL_DEFS.find((c) => c.id === col.id);
+          if (!def) return;
+          const isLive = def.ready && Boolean(LINKS[def.urlKey]);
+          const subtitle = isLive && col.id === 'linkedin' ? 'Roles and experience' : col.sub;
+          const inner = `
+            <span class="block font-display font-black text-2xl sm:text-[26px] tracking-[-0.025em] text-white group-hover:text-lime transition-colors">${col.label}</span>
+            <span class="mt-1.5 block text-sm sm:text-[15px] font-semibold text-white/90">${subtitle}</span>
+          `;
+          const el = createChannelElement(def, 'on-loud group block border-t-2 border-white/85 pt-5 text-center w-full bg-transparent cursor-pointer hover:border-lime transition-colors', inner);
           container.appendChild(el);
         });
-
-        const emailA = document.createElement('a');
-        emailA.href = `mailto:${LINKS.email}`;
-        emailA.className = 'action-pill on-loud bg-lime text-ink border-transparent hover:bg-white px-6 py-3 text-sm font-display font-extrabold';
-        emailA.innerHTML = `${renderIcon('mail', 'w-4 h-4')}<span>Email Me</span>`;
-        container.appendChild(emailA);
-
-        const copyEmailBtn = document.createElement('button');
-        copyEmailBtn.type = 'button';
-        copyEmailBtn.className = 'glass-pill on-loud inline-flex items-center gap-2 rounded-full px-6 py-3 font-display font-bold text-sm text-white hover:border-lime hover:-translate-y-0.5 cursor-pointer';
-        copyEmailBtn.innerHTML = `${renderIcon('mail', 'w-4 h-4')}<span>Copy Email</span>`;
-        copyEmailBtn.addEventListener('click', () => {
-          copyTextToClipboard(LINKS.email, `Email copied: ${LINKS.email}`);
-        });
-        container.appendChild(copyEmailBtn);
       }
 
       function updateNavContrast() {
@@ -2135,14 +2168,11 @@
         const navMid = nav.getBoundingClientRect().top + nav.getBoundingClientRect().height / 2;
         const hero = document.getElementById('hero');
         const about = document.getElementById('about');
-        const contact = document.getElementById('contact');
         const onHero = hero ? (hero.getBoundingClientRect().top <= navMid && hero.getBoundingClientRect().bottom >= navMid) : false;
         const onAbout = about ? (about.getBoundingClientRect().top <= navMid && about.getBoundingClientRect().bottom >= navMid) : false;
-        const onContact = contact ? (contact.getBoundingClientRect().top <= navMid && contact.getBoundingClientRect().bottom >= navMid) : false;
-        const onLoud = onHero || onContact;
-        nav.classList.toggle('nav-on-loud', onLoud);
-        nav.classList.toggle('nav-on-lime', !onLoud && onAbout);
-        nav.classList.toggle('nav-on-light', !onLoud && !onAbout);
+        nav.classList.toggle('nav-on-loud', onHero);
+        nav.classList.toggle('nav-on-lime', !onHero && onAbout);
+        nav.classList.toggle('nav-on-light', !onHero && !onAbout);
       }
 
       function initScrollSpyAndMarkers() {
