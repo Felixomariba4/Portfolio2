@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Felix Nyakwara Omariba — Full-Stack Fintech &amp; AI Engineer and final-year BSc Information Technology student at Zetech University (Class of 2027) based in Ruiru / Nairobi, Kenya." />
   <meta name="theme-color" content="#F42902" />
-  <!-- Open Graph / Social Preview (update og:url or og:image to your Vercel domain once live if desired) -->
+  <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Felix Nyakwara Omariba" />
   <meta property="og:title" content="Felix Nyakwara Omariba — Full-Stack Fintech &amp; AI Engineer" />
@@ -21,7 +21,7 @@
   <meta name="twitter:description" content="Full-Stack Fintech &amp; AI Engineer in Ruiru / Nairobi, Kenya (Zetech Class of 2027). Building M-Pesa Daraja systems, multi-role PWAs, and Kenyan road AI." />
   <meta name="twitter:image" content="https://omariba.vercel.app/og-preview.png" />
   <title>Felix Nyakwara Omariba — Full-Stack Fintech &amp; AI Engineer</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F42902' stroke='%23111111' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial Black,sans-serif' font-size='28' font-weight='900' fill='%23C9FB06'%3EFN.%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F42902'/%3E%3Cpath d='M16 18h18v7H24v5h8v6h-8v10h-8V18zm22 0h8l8 16V18h7v28h-7l-9-17v17h-7V18z' fill='%23FFFFFF'/%3E%3Ccircle cx='50' cy='15' r='5' fill='%23C9FB06'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,8 +35,10 @@
           colors: {
             loud: '#F42902',
             snow: '#FDFDFF',
+            warm: '#F5F5F2',
             lime: '#C9FB06',
-            ink: '#111111'
+            ink: '#111111',
+            obsidian: '#0E0E10'
           },
           fontFamily: {
             display: ['"Mona Sans"', 'system-ui', 'sans-serif'],
@@ -52,10 +54,13 @@
     :root {
       --loud: #F42902;
       --snow: #FDFDFF;
+      --warm: #F5F5F2;
       --lime: #C9FB06;
       --ink: #111111;
-      --grid-line: rgba(255, 255, 255, 0.16);
-      --border-w: 2px;
+      --obsidian: #0E0E10;
+      --grid-line-loud: rgba(255, 255, 255, 0.13);
+      --grid-line-dark: rgba(255, 255, 255, 0.06);
+      --hairline: rgba(17, 17, 17, 0.08);
     }
 
     *, *::before, *::after {
@@ -78,88 +83,81 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Subtle white architectural grid on loud red-orange surfaces */
+    /* Signature architectural grid surfaces */
     .bg-loud-grid {
       background-color: var(--loud);
       background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 40px 40px;
+        linear-gradient(to right, var(--grid-line-loud) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line-loud) 1px, transparent 1px);
+      background-size: 56px 56px;
       background-position: center top;
     }
 
-    /* Neo-brutalist tactile surfaces */
-    .brutal-card {
-      border: var(--border-w) solid var(--ink);
-      box-shadow: 8px 8px 0px var(--ink);
-      border-radius: 22px;
-      transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    .bg-dark-grid {
+      background-color: var(--obsidian);
+      background-image:
+        linear-gradient(to right, var(--grid-line-dark) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line-dark) 1px, transparent 1px);
+      background-size: 56px 56px;
+      background-position: center top;
     }
 
-    .brutal-card-interactive:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 10px 10px 0px var(--ink);
+    /* Subtle hairline section dividers */
+    .section-divider {
+      border-bottom: 1px solid var(--hairline);
     }
 
-    .brutal-card-interactive:active {
-      transform: translate(3px, 3px);
-      box-shadow: 4px 4px 0px var(--ink);
+    /* Editorial light surfaces (replacing heavy comic shadows) */
+    .editorial-card {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(17, 17, 17, 0.09);
+      border-radius: 26px;
+      box-shadow: 0 14px 36px rgba(17, 17, 17, 0.06);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 220ms ease;
     }
 
-    .brutal-card-dark {
-      border: var(--border-w) solid var(--snow);
-      box-shadow: 8px 8px 0px var(--lime);
-      border-radius: 22px;
+    .editorial-card-interactive:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 48px rgba(17, 17, 17, 0.10);
+      border-color: rgba(244, 41, 2, 0.28);
     }
 
-    .brutal-btn {
-      border: var(--border-w) solid var(--ink);
-      box-shadow: 4px 4px 0px var(--ink);
-      border-radius: 9999px;
-      font-family: "Fredoka", system-ui, sans-serif;
-      font-weight: 600;
-      transition: transform 130ms ease, box-shadow 130ms ease, background-color 130ms ease, color 130ms ease;
-      cursor: pointer;
+    /* Dark glass cards for #process */
+    .dark-glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 16px 40px rgba(0, 0, 0, 0.28);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, background-color 220ms ease;
     }
 
-    .brutal-btn:hover {
-      transform: translate(-1.5px, -1.5px);
-      box-shadow: 6px 6px 0px var(--ink);
+    .dark-glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(201, 251, 6, 0.55);
+      background: rgba(255, 255, 255, 0.08);
     }
 
-    .brutal-btn:active {
-      transform: translate(2.5px, 2.5px);
-      box-shadow: 1.5px 1.5px 0px var(--ink);
-    }
-
-    .brutal-btn:focus-visible,
-    .glass-pill:focus-visible,
-    .shelf-card:focus-visible,
-    .portrait-trigger:focus-visible,
-    #toolbox-slider:focus-visible,
-    summary:focus-visible {
-      outline: 3px solid var(--ink);
-      outline-offset: 3px;
-    }
-
-    .on-loud:focus-visible {
-      outline-color: var(--lime);
-    }
-
-    /* 4-Layer Glass Pills: translucent tint, backdrop blur, bright border, pointer-follow radial glow */
+    /* Signature Frosted Glass Pills */
     .glass-pill {
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.10));
-      -webkit-backdrop-filter: blur(14px) saturate(165%);
-      backdrop-filter: blur(14px) saturate(165%);
-      border: 2px solid rgba(255, 255, 255, 0.68);
+      background: linear-gradient(150deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.08));
+      -webkit-backdrop-filter: blur(16px) saturate(165%);
+      backdrop-filter: blur(16px) saturate(165%);
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.78),
-        inset 0 -1px 0 rgba(17, 17, 17, 0.14),
-        0 8px 20px rgba(17, 17, 17, 0.20);
-      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+        inset 0 1px 0 rgba(255, 255, 255, 0.72),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.12),
+        0 14px 28px rgba(0, 0, 0, 0.16);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 220ms ease,
+                  background-color 220ms ease;
     }
 
     .glass-pill::before {
@@ -171,12 +169,12 @@
       z-index: 0;
       opacity: 0;
       background: radial-gradient(
-        130px circle at var(--mx, 50%) var(--my, 50%),
-        rgba(201, 251, 6, 0.58),
-        rgba(255, 255, 255, 0.24) 42%,
-        transparent 72%
+        140px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(201, 251, 6, 0.42),
+        rgba(255, 255, 255, 0.22) 45%,
+        transparent 75%
       );
-      transition: opacity 180ms ease;
+      transition: opacity 200ms ease;
     }
 
     .glass-pill:hover::before,
@@ -189,39 +187,124 @@
       z-index: 1;
     }
 
-    /* Sticky glass nav bar */
+    .glass-pill-cta {
+      background: linear-gradient(155deg, rgba(196, 26, 4, 0.80), rgba(145, 16, 2, 0.74));
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 16px 34px rgba(0, 0, 0, 0.26);
+    }
+
+    .glass-pill-cta:hover {
+      border-color: var(--lime);
+      transform: translate(-50%, -50%) scale(1.05);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.65),
+        0 18px 38px rgba(0, 0, 0, 0.30),
+        0 0 0 3px rgba(201, 251, 6, 0.28);
+    }
+
+    /* Sleek Editorial Action Buttons */
+    .action-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(17, 17, 17, 0.14);
+      font-family: "Fredoka", system-ui, sans-serif;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(17, 17, 17, 0.08);
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 180ms ease,
+                  background-color 180ms ease,
+                  color 180ms ease,
+                  border-color 180ms ease;
+      cursor: pointer;
+    }
+
+    .action-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(17, 17, 17, 0.13);
+    }
+
+    .action-pill:active {
+      transform: translateY(0px) scale(0.98);
+      box-shadow: 0 4px 10px rgba(17, 17, 17, 0.10);
+    }
+
+    .action-pill:focus-visible,
+    .glass-pill:focus-visible,
+    .shelf-card:focus-visible,
+    .portrait-trigger:focus-visible,
+    .orbit-poster:focus-visible,
+    #toolbox-slider:focus-visible,
+    summary:focus-visible,
+    #motion-toggle:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .on-loud:focus-visible {
+      outline-color: var(--lime);
+    }
+
+    /* Adaptive Sticky Frosted-Glass Navbar */
     .glass-nav {
-      background: rgba(253, 253, 255, 0.94);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      backdrop-filter: blur(20px) saturate(180%);
-      border: 2px solid var(--ink);
-      box-shadow: 0 6px 0px var(--ink), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      border-radius: 9999px;
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      backdrop-filter: blur(18px) saturate(170%);
+      transition: background-color 260ms ease, border-color 260ms ease, box-shadow 260ms ease;
+    }
+
+    .glass-nav.nav-on-loud {
+      background: rgba(188, 28, 4, 0.36);
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 14px 30px rgba(0, 0, 0, 0.16);
+    }
+
+    .glass-nav.nav-on-light {
+      background: rgba(17, 17, 17, 0.86);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 16px 36px rgba(17, 17, 17, 0.24);
     }
 
     .nav-link {
       font-family: "Fredoka", system-ui, sans-serif;
       font-weight: 600;
-      border: 2px solid transparent;
-      transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+      color: rgba(255, 255, 255, 0.94);
+      border: 1px solid transparent;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
     }
 
     .nav-link:hover {
-      background-color: rgba(201, 251, 6, 0.45);
+      background-color: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
     }
 
-    .nav-link[aria-current="true"] {
+    .nav-on-loud .nav-link[aria-current="true"] {
+      background-color: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.55);
+      color: #FFFFFF;
+    }
+
+    .nav-on-light .nav-link[aria-current="true"] {
       background-color: var(--lime);
+      border-color: var(--lime);
       color: var(--ink);
-      border-color: var(--ink);
     }
 
-    /* Pure CSS staggered word reveal (65ms delay per word) */
+    /* Staggered word reveal */
     .word-mask {
       display: inline-block;
       overflow: hidden;
       vertical-align: bottom;
-      padding-bottom: 0.08em;
-      margin-bottom: -0.08em;
+      padding-bottom: 0.06em;
+      margin-bottom: -0.06em;
     }
 
     .word-reveal {
@@ -229,7 +312,7 @@
       opacity: 0;
       transform: translateY(105%);
       animation: wordRise 640ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      animation-delay: calc(var(--i, 0) * 65ms + 80ms);
+      animation-delay: calc(var(--i, 0) * 75ms + 60ms);
     }
 
     @keyframes wordRise {
@@ -239,7 +322,7 @@
       }
     }
 
-    /* Self-drawing lime marker strokes */
+    /* Self-drawing lime accents (no black outlines) */
     .marker-path {
       fill: none;
       stroke: var(--lime);
@@ -251,7 +334,7 @@
     }
 
     .marker-draw-hero {
-      animation: markerDraw 920ms cubic-bezier(0.22, 1, 0.36, 1) 260ms forwards;
+      animation: markerDraw 920ms cubic-bezier(0.22, 1, 0.36, 1) 240ms forwards;
     }
 
     @keyframes markerDraw {
@@ -264,177 +347,166 @@
       stroke-dashoffset: 0;
     }
 
-    /* Orbit stage */
+    /* Floating tilted hero role pills */
+    .role-pill-float {
+      will-change: transform;
+      transform: rotate(var(--tilt, 0deg));
+    }
+
+    .role-pill-float:hover {
+      transform: rotate(0deg) translateY(-4px) scale(1.04);
+      border-color: var(--lime);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        0 20px 38px rgba(0, 0, 0, 0.24);
+    }
+
+    /* 3D Perspective Visual Poster Carousel */
     #orbit-stage {
       position: relative;
       width: 100%;
-      max-width: 960px;
-      height: 296px;
+      max-width: 680px;
+      height: 210px;
       margin: 0 auto;
     }
 
     @media (min-width: 640px) {
       #orbit-stage {
-        height: 430px;
+        height: 256px;
       }
     }
 
-    .orbit-item {
+    .orbit-poster {
       position: absolute;
       left: 50%;
       top: 50%;
+      width: 56px;
+      height: 76px;
+      padding: 0;
+      border-radius: 11px;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      overflow: hidden;
+      cursor: pointer;
       transform: translate(-50%, -50%);
       will-change: transform;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 7px;
-      border-radius: 9999px;
-      font-family: "Fredoka", system-ui, sans-serif;
-      font-size: 9.5px;
-      font-weight: 600;
-      line-height: 1.1;
-      white-space: nowrap;
-      text-decoration: none;
-      color: var(--ink);
-      background: linear-gradient(145deg, rgba(253, 253, 255, 0.94), rgba(253, 253, 255, 0.80));
-      border-width: 1.5px;
-      border-color: var(--ink);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        2px 2px 0px rgba(17, 17, 17, 0.95);
-      cursor: pointer;
-    }
-
-    .orbit-item.is-channel {
-      background: linear-gradient(145deg, rgba(17, 17, 17, 0.90), rgba(17, 17, 17, 0.78));
-      color: var(--snow);
-      border-color: rgba(255, 255, 255, 0.80);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.35),
-        2px 2px 0px var(--lime);
-    }
-
-    .orbit-item.is-soon {
-      border-style: dashed;
-      color: var(--lime);
-    }
-
-    .orbit-item:hover {
-      border-color: var(--lime);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.32);
+      background: #111111;
+      text-align: left;
+      transition: box-shadow 180ms ease, border-color 180ms ease;
     }
 
     @media (min-width: 640px) {
-      .orbit-item {
-        padding: 9px 14px;
-        font-size: 13px;
-        gap: 7px;
-        border-width: 2px;
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.95),
-          4px 4px 0px rgba(17, 17, 17, 0.95);
-      }
-
-      .orbit-item.is-channel {
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.35),
-          4px 4px 0px var(--lime);
+      .orbit-poster {
+        width: 82px;
+        height: 112px;
+        border-radius: 14px;
       }
     }
 
-    /* Project shelf horizontal scrollbar styling */
+    .orbit-poster:hover,
+    .orbit-poster:focus-visible {
+      border-color: var(--lime);
+      box-shadow: 0 20px 38px rgba(0, 0, 0, 0.44), 0 0 0 2px rgba(201, 251, 6, 0.55);
+    }
+
+    .orbit-ring-glow {
+      filter: drop-shadow(0 0 12px rgba(201, 251, 6, 0.55));
+    }
+
+    /* Project shelf horizontal scroll */
     .shelf-scroll {
       scrollbar-width: thin;
-      scrollbar-color: var(--ink) rgba(17, 17, 17, 0.08);
+      scrollbar-color: rgba(17, 17, 17, 0.28) rgba(17, 17, 17, 0.05);
     }
 
     .shelf-scroll::-webkit-scrollbar {
-      height: 10px;
+      height: 8px;
     }
 
     .shelf-scroll::-webkit-scrollbar-track {
-      background: rgba(17, 17, 17, 0.08);
-      border: 2px solid var(--ink);
+      background: rgba(17, 17, 17, 0.05);
       border-radius: 9999px;
     }
 
     .shelf-scroll::-webkit-scrollbar-thumb {
-      background: var(--lime);
-      border: 2px solid var(--ink);
+      background: rgba(17, 17, 17, 0.25);
       border-radius: 9999px;
     }
 
     .shelf-card {
-      border: 2px solid var(--ink);
-      box-shadow: 5px 5px 0px var(--ink);
-      border-radius: 18px;
-      background: var(--snow);
+      border: 1.5px solid rgba(17, 17, 17, 0.09);
+      border-radius: 22px;
+      background: #FFFFFF;
+      box-shadow: 0 10px 26px rgba(17, 17, 17, 0.05);
       cursor: pointer;
-      transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 200ms ease,
+                  border-color 200ms ease;
     }
 
     .shelf-card:hover {
-      transform: translate(-1.5px, -2px);
-      box-shadow: 7px 7px 0px var(--ink);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 34px rgba(17, 17, 17, 0.09);
+      border-color: rgba(17, 17, 17, 0.22);
     }
 
     .shelf-card[aria-selected="true"] {
-      background: var(--lime);
-      transform: translate(-2px, -3px);
-      box-shadow: 8px 8px 0px var(--ink);
+      border-color: var(--loud);
+      box-shadow: 0 0 0 3px rgba(244, 41, 2, 0.14), 0 18px 38px rgba(244, 41, 2, 0.12);
+      transform: translateY(-3px);
     }
 
-    /* Neo-brutalist range slider */
+    /* Sleek range slider */
     #toolbox-slider {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 16px;
+      height: 12px;
       border-radius: 9999px;
-      border: 2px solid var(--ink);
-      background: linear-gradient(to right, var(--lime) 0%, var(--lime) var(--fill, 0%), #E9ECEF var(--fill, 0%), #E9ECEF 100%);
-      box-shadow: 3px 3px 0px var(--ink);
+      border: 1px solid rgba(17, 17, 17, 0.10);
+      background: linear-gradient(to right, var(--lime) 0%, var(--lime) var(--fill, 0%), #E8E8E3 var(--fill, 0%), #E8E8E3 100%);
       cursor: pointer;
     }
 
     #toolbox-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 9999px;
       background: var(--loud);
-      border: 3px solid var(--ink);
-      box-shadow: 2px 2px 0px var(--ink);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 6px 16px rgba(244, 41, 2, 0.38);
       cursor: grab;
-      transition: transform 120ms ease;
+      transition: transform 140ms ease;
     }
 
     #toolbox-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.08);
+      transform: scale(1.1);
     }
 
     #toolbox-slider::-moz-range-thumb {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 9999px;
       background: var(--loud);
-      border: 3px solid var(--ink);
-      box-shadow: 2px 2px 0px var(--ink);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 6px 16px rgba(244, 41, 2, 0.38);
       cursor: grab;
     }
 
-    /* FAQ details accordion */
+    /* FAQ accordion */
     details.faq-item {
-      border: 2px solid var(--ink);
-      box-shadow: 6px 6px 0px var(--ink);
-      border-radius: 18px;
-      background: var(--snow);
-      transition: background-color 150ms ease;
+      border: 1.5px solid rgba(17, 17, 17, 0.09);
+      border-radius: 22px;
+      background: #FFFFFF;
+      box-shadow: 0 10px 26px rgba(17, 17, 17, 0.05);
+      transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
     }
 
     details.faq-item[open] {
-      background: #F6FFCC;
+      border-color: rgba(244, 41, 2, 0.28);
+      box-shadow: 0 16px 36px rgba(17, 17, 17, 0.08);
     }
 
     details.faq-item summary {
@@ -447,16 +519,17 @@
     }
 
     details.faq-item .faq-plus {
-      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, color 180ms ease;
     }
 
     details.faq-item[open] .faq-plus {
       transform: rotate(45deg);
       background-color: var(--loud);
-      color: var(--snow);
+      color: #FFFFFF;
+      border-color: var(--loud);
     }
 
-    /* Speech bubble pop animation */
+    /* Speech bubble pop */
     @keyframes bubblePop {
       0% { transform: scale(0.94) translateY(4px); }
       60% { transform: scale(1.03) translateY(-1px); }
@@ -471,7 +544,7 @@
     #toast-region {
       position: fixed;
       left: 50%;
-      bottom: 20px;
+      bottom: 22px;
       transform: translateX(-50%) translateY(20px);
       z-index: 60;
       opacity: 0;
@@ -485,7 +558,7 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Motion paused state & reduced motion preference */
+    /* Reduced motion / paused */
     html.motion-paused .word-reveal,
     html.motion-paused .marker-draw-hero,
     html.motion-paused .marker-path,
@@ -521,87 +594,103 @@
 </head>
 <body class="bg-snow text-ink font-body selection:bg-lime selection:text-ink">
 
-  <!-- Single Sticky Top Glass Nav -->
-  <header class="fixed top-3 left-0 right-0 z-50 px-3 sm:px-4 pointer-events-none">
-    <nav id="site-nav" aria-label="Primary navigation" class="glass-nav pointer-events-auto mx-auto flex w-fit max-w-full items-center gap-0.5 sm:gap-1.5 rounded-full px-1.5 py-1.5 sm:px-2">
-      <a href="#hero" data-nav="hero" aria-current="true" class="nav-link rounded-full px-2.5 sm:px-3.5 py-1.5 text-[13px] sm:text-sm font-bold tracking-tight whitespace-nowrap">FN.</a>
-      <a href="#work" data-nav="work" class="nav-link rounded-full px-2.5 sm:px-3.5 py-1.5 text-[13px] sm:text-sm whitespace-nowrap">Work</a>
-      <a href="#toolbox" data-nav="toolbox" class="nav-link rounded-full px-2.5 sm:px-3.5 py-1.5 text-[13px] sm:text-sm whitespace-nowrap">Toolbox</a>
-      <a href="#about" data-nav="about" class="nav-link rounded-full px-2.5 sm:px-3.5 py-1.5 text-[13px] sm:text-sm whitespace-nowrap">About</a>
-      <a href="#contact" data-nav="contact" class="nav-link rounded-full px-2.5 sm:px-3.5 py-1.5 text-[13px] sm:text-sm whitespace-nowrap">Contact</a>
+  <!-- Adaptive Sticky Frosted-Glass Capsule Navbar -->
+  <header class="fixed top-3.5 left-0 right-0 z-50 px-3 sm:px-4 pointer-events-none">
+    <nav id="site-nav" aria-label="Primary navigation" class="glass-nav nav-on-loud pointer-events-auto mx-auto flex w-fit max-w-full items-center gap-0.5 sm:gap-1.5 px-2 py-1.5 sm:px-3 sm:py-2">
+      <a href="#hero" data-nav="hero" aria-current="true" aria-label="Felix Omariba — Home" class="nav-link inline-flex items-center justify-center rounded-full px-2.5 sm:px-3 py-1.5 whitespace-nowrap">
+        <svg aria-hidden="true" class="w-6 h-5 sm:w-7 sm:h-5" viewBox="0 0 42 28" fill="none">
+          <path d="M2 3h16v5H9v4h7v5H9v8H2V3z" fill="currentColor"/>
+          <path d="M21 3h6.8L35 16.5V3h6v22h-6.6L27 11.2V25h-6V3z" fill="currentColor"/>
+        </svg>
+      </a>
+      <a href="#work" data-nav="work" class="nav-link rounded-full px-2.5 sm:px-3.5 py-1.5 text-[12px] sm:text-[14px] whitespace-nowrap">Work</a>
+      <a href="#toolbox" data-nav="toolbox" class="nav-link rounded-full px-2.5 sm:px-3.5 py-1.5 text-[12px] sm:text-[14px] whitespace-nowrap">Toolbox</a>
+      <a href="#process" data-nav="process" class="nav-link rounded-full px-2.5 sm:px-3.5 py-1.5 text-[12px] sm:text-[14px] whitespace-nowrap">Process</a>
+      <a href="#about" data-nav="about" class="nav-link rounded-full px-2.5 sm:px-3.5 py-1.5 text-[12px] sm:text-[14px] whitespace-nowrap">About</a>
+      <a href="#contact" data-nav="contact" class="nav-link rounded-full px-2.5 sm:px-3.5 py-1.5 text-[12px] sm:text-[14px] whitespace-nowrap">Contact</a>
     </nav>
   </header>
 
   <main>
-    <!-- 1. HERO -->
-    <section id="hero" class="bg-loud-grid relative min-h-[100svh] w-full overflow-x-clip border-b-[3px] border-ink pt-[74px] pb-7 sm:pt-28 sm:pb-16 flex flex-col justify-center">
-      <div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 relative">
+    <!-- 1. HERO (Exact Tipxah Glass & 3D Orbit Aesthetic) -->
+    <section id="hero" class="bg-loud-grid relative min-h-[100svh] w-full overflow-x-clip pt-24 pb-10 sm:pt-28 sm:pb-12 flex flex-col justify-center">
+      <div class="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-10 relative flex-1 flex flex-col justify-center">
 
-        <!-- Hero Headline & Bio -->
-        <div class="text-center max-w-3xl mx-auto relative">
+        <!-- Giant 2-Line Pure White Headline + Pure Lime Burst & Looping Arrow -->
+        <div class="text-center max-w-4xl mx-auto relative">
           <div class="relative inline-block">
-            <!-- Lime Spark SVG -->
-            <svg aria-hidden="true" class="hidden sm:block absolute -top-7 -left-11 w-10 h-10 text-lime" viewBox="0 0 48 48" fill="none">
-              <path d="M24 4L27.8 18.8L43 22L27.8 25.2L24 40L20.2 25.2L5 22L20.2 18.8L24 4Z" fill="#C9FB06" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" />
+            <!-- 3-Ray Lime Burst (Top-Left, no black outline) -->
+            <svg aria-hidden="true" class="absolute -top-3 -left-8 sm:-top-5 sm:-left-16 lg:-left-20 w-9 h-9 sm:w-14 sm:h-14 overflow-visible" viewBox="0 0 64 64" fill="none">
+              <path class="marker-path marker-draw-hero" style="--len:40" stroke-width="8" d="M24 38 L10 26" />
+              <path class="marker-path marker-draw-hero" style="--len:40" stroke-width="8" d="M36 30 L32 10" />
+              <path class="marker-path marker-draw-hero" style="--len:40" stroke-width="8" d="M46 38 L54 20" />
             </svg>
 
-            <h1 class="font-display font-black text-snow tracking-[-0.04em] leading-[0.95] text-[clamp(2.55rem,8.4vw,6rem)] drop-shadow-[4px_4px_0px_#111111]">
-              <span class="word-mask"><span class="word-reveal" style="--i:0">Felix</span></span>
-              <span class="word-mask"><span class="word-reveal" style="--i:1">Omariba.</span></span>
+            <h1 class="font-display font-black text-white tracking-[-0.045em] leading-[0.88] text-[clamp(3.3rem,11vw,7.6rem)]">
+              <span class="block"><span class="word-mask"><span class="word-reveal" style="--i:0">Felix</span></span></span>
+              <span class="block"><span class="word-mask"><span class="word-reveal" style="--i:1">Omariba.</span></span></span>
             </h1>
 
-            <!-- Self-drawing lime marker underline -->
-            <svg aria-hidden="true" class="w-[82%] mx-auto -mt-1 sm:-mt-2 h-4 sm:h-6 overflow-visible" viewBox="0 0 380 28" preserveAspectRatio="none">
-              <path class="marker-path marker-draw-hero" style="--len:420" stroke-width="8" d="M8 18 C92 5, 224 4, 372 15" />
-            </svg>
-
-            <!-- Curved lime arrow SVG pointing into the orbit ring -->
-            <svg aria-hidden="true" class="hidden md:block absolute -right-20 top-8 w-16 h-20 overflow-visible" viewBox="0 0 72 86">
-              <path class="marker-path marker-draw-hero" style="--len:140" stroke-width="5" d="M10 6 C50 10, 62 42, 42 74" />
-              <path class="marker-path marker-draw-hero" style="--len:55" stroke-width="5" d="M30 64 L42 75 L54 62" />
+            <!-- Looping Curved Lime Arrow (Right of Omariba., no black outline) -->
+            <svg aria-hidden="true" class="hidden sm:block absolute -right-16 md:-right-24 lg:-right-28 bottom-1 md:bottom-2 w-14 h-20 md:w-20 md:h-24 overflow-visible" viewBox="0 0 90 110">
+              <path class="marker-path marker-draw-hero" style="--len:210" stroke-width="7.5" d="M12 36 C32 6, 78 14, 72 52 C68 74, 48 90, 26 98" />
+              <path class="marker-path marker-draw-hero" style="--len:70" stroke-width="7.5" d="M18 76 L24 99 L47 94" />
             </svg>
           </div>
 
-          <p class="mt-3 sm:mt-5 mx-auto max-w-2xl text-[14px] sm:text-lg font-medium leading-relaxed text-snow">
-            Full-Stack Fintech &amp; AI Engineer in <strong class="font-bold text-snow underline decoration-lime decoration-[3px] underline-offset-4">Ruiru / Nairobi, Kenya</strong> — building M-Pesa Daraja payment engines, multi-role PWAs, and practical AI tooling. Final-year BSc IT at <strong class="font-bold text-snow">Zetech University (Class of 2027)</strong>.
+          <!-- Concise Crisp White 2-Line Subheadline -->
+          <p class="mt-5 sm:mt-6 mx-auto max-w-2xl text-[15px] sm:text-[18px] font-semibold leading-snug text-white/95">
+            I'm Felix Omariba, a Full-Stack Fintech &amp; AI Engineer in Nairobi. I build M-Pesa systems, multi-role PWAs and AI tools that work on real Kenyan phones.
           </p>
         </div>
 
-        <!-- Interactive Orbit Ring -->
-        <div id="orbit-stage" aria-label="Interactive orbit of projects and channels" class="mt-4 sm:mt-8">
-          <svg id="orbit-guide" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full">
-            <ellipse id="orbit-ellipse" cx="50%" cy="50%" rx="260" ry="130" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="2" stroke-dasharray="7 8" />
-          </svg>
+        <!-- Orbit Stage + Flanking Tilted Frosted-Glass Role Pills -->
+        <div class="relative mt-6 sm:mt-10 w-full">
+          <!-- Flanking Tilted Frosted-Glass Role Pills (Desktop lg+) -->
+          <button type="button" data-jump-project="mkulima" style="--tilt:-9deg" class="hidden lg:inline-flex glass-pill on-loud role-pill-float absolute left-2 xl:left-6 -top-6 z-30 items-center justify-center rounded-full px-9 py-3.5 font-display font-extrabold text-xl xl:text-2xl text-white cursor-pointer">
+            <span>Fintech</span>
+          </button>
 
-          <!-- Orbiting cards injected once from single PROJECTS + CHANNELS arrays -->
-          <div id="orbit-layer" class="absolute inset-0"></div>
+          <button type="button" data-jump-project="safisha-v2" style="--tilt:7deg" class="hidden lg:inline-flex glass-pill on-loud role-pill-float absolute left-8 xl:left-16 bottom-1 z-30 items-center justify-center rounded-full px-9 py-3.5 font-display font-extrabold text-xl xl:text-2xl text-white cursor-pointer">
+            <span>PWAs &amp; Apps</span>
+          </button>
 
-          <!-- Center Glass CTA Button -->
-          <a href="#work" id="orbit-center-btn" class="glass-pill on-loud absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 inline-flex items-center gap-1.5 sm:gap-2 rounded-full px-3.5 sm:px-7 py-2 sm:py-3.5 font-pill font-bold text-[11px] sm:text-base text-snow bg-ink/85 hover:bg-lime hover:text-ink border-snow hover:border-ink shadow-[4px_4px_0px_#111111] whitespace-nowrap">
-            <span>See the work</span>
-            <svg aria-hidden="true" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M10 4v12M5 11l5 5 5-5" />
+          <button type="button" data-jump-project="drivesync-kenya" style="--tilt:-7deg" class="hidden lg:inline-flex glass-pill on-loud role-pill-float absolute right-2 xl:right-8 top-1/2 -translate-y-1/2 z-30 items-center justify-center rounded-full px-9 py-3.5 font-display font-extrabold text-xl xl:text-2xl text-white cursor-pointer">
+            <span>AI Systems</span>
+          </button>
+
+          <!-- 3D Perspective Visual Poster Carousel + Glowing Lime Ellipse -->
+          <div id="orbit-stage" aria-label="Interactive 3D carousel of featured builds">
+            <svg id="orbit-guide" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full overflow-visible">
+              <ellipse id="orbit-ellipse" class="orbit-ring-glow" cx="50%" cy="50%" rx="220" ry="62" fill="none" stroke="#C9FB06" stroke-width="7" />
             </svg>
-          </a>
+
+            <!-- 9 Bespoke Mini Visual Poster Cards Injected via JS -->
+            <div id="orbit-layer" class="absolute inset-0"></div>
+
+            <!-- Center Frosted Crimson Glass CTA -->
+            <a href="#work" id="orbit-center-btn" class="glass-pill glass-pill-cta on-loud absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center rounded-full px-5 sm:px-7 py-2.5 sm:py-3 font-display font-bold text-xs sm:text-[15px] text-white whitespace-nowrap">
+              <span>See the work</span>
+            </a>
+          </div>
+
+          <!-- Responsive Role Pills Cluster (Mobile / Tablet < lg) -->
+          <div class="mt-6 flex lg:hidden flex-wrap items-center justify-center gap-3">
+            <button type="button" data-jump-project="mkulima" style="--tilt:-3deg" class="glass-pill on-loud role-pill-float rounded-full px-6 py-2.5 font-display font-extrabold text-sm sm:text-base text-white cursor-pointer">
+              <span>Fintech</span>
+            </button>
+            <button type="button" data-jump-project="safisha-v2" style="--tilt:2deg" class="glass-pill on-loud role-pill-float rounded-full px-6 py-2.5 font-display font-extrabold text-sm sm:text-base text-white cursor-pointer">
+              <span>PWAs &amp; Apps</span>
+            </button>
+            <button type="button" data-jump-project="drivesync-kenya" style="--tilt:-2deg" class="glass-pill on-loud role-pill-float rounded-full px-6 py-2.5 font-display font-extrabold text-sm sm:text-base text-white cursor-pointer">
+              <span>AI Systems</span>
+            </button>
+          </div>
         </div>
 
-        <!-- Single Responsive Row of 3 Role Pills -->
-        <div id="role-pills" class="mt-4 sm:mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-3.5">
-          <button type="button" data-jump-project="mkulima" class="glass-pill on-loud rounded-full px-3.5 sm:px-5 py-1.5 sm:py-2 font-pill font-semibold text-xs sm:text-sm text-snow hover:bg-lime hover:text-ink hover:border-ink cursor-pointer">
-            <span>Full-Stack Fintech</span>
-          </button>
-          <button type="button" data-jump-project="drivesync-kenya" class="glass-pill on-loud rounded-full px-3.5 sm:px-5 py-1.5 sm:py-2 font-pill font-semibold text-xs sm:text-sm text-snow hover:bg-lime hover:text-ink hover:border-ink cursor-pointer">
-            <span>AI Engineering</span>
-          </button>
-          <button type="button" data-jump-project="safisha-v2" class="glass-pill on-loud rounded-full px-3.5 sm:px-5 py-1.5 sm:py-2 font-pill font-semibold text-xs sm:text-sm text-snow hover:bg-lime hover:text-ink hover:border-ink cursor-pointer">
-            <span>M-Pesa &amp; PWAs</span>
-          </button>
-        </div>
-
-        <!-- Bottom-Right Pause Motion Toggle -->
-        <div class="mt-4 sm:mt-0 sm:absolute sm:bottom-0 sm:right-6 lg:right-8 flex justify-center sm:justify-end">
-          <button type="button" id="motion-toggle" aria-pressed="false" class="glass-pill on-loud inline-flex items-center gap-2 rounded-full px-4 py-1.5 sm:py-2 font-pill font-semibold text-xs sm:text-[13px] text-snow bg-ink/50 cursor-pointer">
-            <span id="motion-dot" class="w-2.5 h-2.5 rounded-full bg-lime border border-ink inline-block"></span>
+        <!-- Bottom-Right Minimalist Pause Motion Control -->
+        <div class="mt-7 sm:mt-0 sm:absolute sm:bottom-0 sm:right-6 lg:right-10 flex justify-center sm:justify-end">
+          <button type="button" id="motion-toggle" aria-pressed="false" class="on-loud inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 font-display font-bold text-xs sm:text-sm text-white/95 hover:bg-white/15 transition-colors cursor-pointer">
             <span id="motion-label">Pause motion</span>
           </button>
         </div>
@@ -609,98 +698,105 @@
     </section>
 
     <!-- 2. STRAIGHT OFF MY REPO -->
-    <section id="work" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b-[3px] border-ink">
+    <section id="work" class="bg-snow section-divider py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-6xl">
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-          <div>
-            <p class="font-pill font-semibold text-sm uppercase tracking-wider text-loud">Selected builds</p>
-            <h2 class="font-display font-black text-[clamp(2rem,5vw,3.4rem)] leading-[1.02] tracking-[-0.03em] mt-1">
-              Straight off my repo
-            </h2>
-            <svg aria-hidden="true" class="w-56 sm:w-72 h-4 mt-1 overflow-visible" viewBox="0 0 280 18" preserveAspectRatio="none">
+          <div class="relative">
+            <p class="inline-flex items-center gap-1.5 rounded-full bg-loud/10 text-loud px-3.5 py-1 font-pill font-semibold text-xs uppercase tracking-wider">Selected builds</p>
+            <div class="relative inline-block">
+              <h2 class="font-display font-black text-[clamp(2.2rem,5.4vw,3.8rem)] leading-[0.98] tracking-[-0.035em] mt-2">
+                Straight off my repo
+              </h2>
+              <svg aria-hidden="true" class="hidden sm:block absolute -top-2 -right-9 w-8 h-8 overflow-visible" viewBox="0 0 64 64" fill="none">
+                <path class="marker-path" style="--len:40" stroke-width="8" d="M20 42 L14 20" />
+                <path class="marker-path" style="--len:40" stroke-width="8" d="M36 36 L44 14" />
+                <path class="marker-path" style="--len:40" stroke-width="8" d="M44 46 L58 34" />
+              </svg>
+            </div>
+            <svg aria-hidden="true" class="w-56 sm:w-72 h-4 mt-1.5 overflow-visible" viewBox="0 0 280 18" preserveAspectRatio="none">
               <path class="marker-path" style="--len:300" stroke-width="7" d="M4 12 C88 4, 190 4, 276 11" />
             </svg>
           </div>
-          <p class="text-sm sm:text-base text-ink/75 max-w-xs font-medium">
-            Scroll the shelf and tap any build to read what it does and how I engineered it.
+          <p class="text-sm sm:text-base text-ink/65 max-w-xs font-medium">
+            Tap any build below to explore the architecture, live links, and engineering approach.
           </p>
         </div>
 
-        <!-- Horizontal Scrollable Shelf (4 Project Cards) -->
-        <div id="project-shelf" role="tablist" aria-label="Featured projects" class="shelf-scroll mt-8 flex gap-4 overflow-x-auto pb-5 pt-2 snap-x snap-mandatory"></div>
+        <!-- Horizontal / 4-Column Project Shelf With Mini Visual Banner Previews -->
+        <div id="project-shelf" role="tablist" aria-label="Featured projects" class="shelf-scroll mt-9 flex gap-4 overflow-x-auto pb-4 pt-1 snap-x snap-mandatory"></div>
 
         <!-- Active Project Story Card -->
-        <article id="project-story" role="tabpanel" aria-live="polite" class="brutal-card bg-snow mt-6 p-6 sm:p-9"></article>
+        <article id="project-story" role="tabpanel" aria-live="polite" class="editorial-card mt-7 p-6 sm:p-10"></article>
       </div>
     </section>
 
     <!-- 3. MY TOOLBOX -->
-    <section id="toolbox" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#F4F5F7] border-b-[3px] border-ink">
+    <section id="toolbox" class="bg-warm section-divider py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-6xl">
-        <p class="font-pill font-semibold text-sm uppercase tracking-wider text-loud">Workflow &amp; stack</p>
-        <h2 class="font-display font-black text-[clamp(2rem,5vw,3.4rem)] leading-[1.02] tracking-[-0.03em] mt-1">
+        <p class="inline-flex items-center rounded-full bg-loud/10 text-loud px-3.5 py-1 font-pill font-semibold text-xs uppercase tracking-wider">Workflow &amp; stack</p>
+        <h2 class="font-display font-black text-[clamp(2.2rem,5.4vw,3.8rem)] leading-[0.98] tracking-[-0.035em] mt-2">
           My toolbox
         </h2>
-        <svg aria-hidden="true" class="w-40 sm:w-52 h-4 mt-1 overflow-visible" viewBox="0 0 210 18" preserveAspectRatio="none">
+        <svg aria-hidden="true" class="w-40 sm:w-52 h-4 mt-1.5 overflow-visible" viewBox="0 0 210 18" preserveAspectRatio="none">
           <path class="marker-path" style="--len:230" stroke-width="7" d="M4 11 C68 15, 138 4, 206 11" />
         </svg>
 
-        <div class="brutal-card bg-snow mt-8 p-6 sm:p-9">
-          <!-- Clickable Stage Labels -->
+        <div class="editorial-card mt-9 p-6 sm:p-10">
+          <!-- Clickable Stage Pill Tabs -->
           <div id="toolbox-stages" class="flex flex-wrap gap-2 sm:gap-2.5" role="group" aria-label="Engineering stages"></div>
 
           <!-- Slider -->
-          <div class="mt-6">
+          <div class="mt-7">
             <label for="toolbox-slider" class="sr-only">Select workflow stage</label>
             <input id="toolbox-slider" type="range" min="0" max="4" step="1" value="0" />
           </div>
 
-          <!-- Active Stage Output -->
+          <!-- Harmonized 3-Panel Output -->
           <div id="toolbox-detail" class="mt-8 grid gap-5 md:grid-cols-3"></div>
         </div>
       </div>
     </section>
 
     <!-- 4. MY SERVICES -->
-    <section id="services" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b-[3px] border-ink">
+    <section id="services" class="bg-snow section-divider py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-6xl">
-        <p class="font-pill font-semibold text-sm uppercase tracking-wider text-loud">What I ship</p>
-        <h2 class="font-display font-black text-[clamp(2rem,5vw,3.4rem)] leading-[1.02] tracking-[-0.03em] mt-1">
+        <p class="inline-flex items-center rounded-full bg-loud/10 text-loud px-3.5 py-1 font-pill font-semibold text-xs uppercase tracking-wider">What I ship</p>
+        <h2 class="font-display font-black text-[clamp(2.2rem,5.4vw,3.8rem)] leading-[0.98] tracking-[-0.035em] mt-2">
           My services
         </h2>
-        <svg aria-hidden="true" class="w-44 sm:w-56 h-4 mt-1 overflow-visible" viewBox="0 0 220 18" preserveAspectRatio="none">
+        <svg aria-hidden="true" class="w-44 sm:w-56 h-4 mt-1.5 overflow-visible" viewBox="0 0 220 18" preserveAspectRatio="none">
           <path class="marker-path" style="--len:240" stroke-width="7" d="M4 13 C74 4, 152 4, 216 12" />
         </svg>
 
-        <div class="mt-9 grid gap-6 sm:grid-cols-2">
-          <div class="brutal-card brutal-card-interactive bg-snow p-6 sm:p-7 flex flex-col gap-3">
-            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-lime font-pill font-bold text-lg shadow-[3px_3px_0px_#111111]">01</span>
-            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.02em]">M-Pesa &amp; Fintech APIs</h3>
-            <p class="text-[15px] leading-relaxed text-ink/80">
-              Daraja STK Push, B2C payouts, idempotent callbacks, automatic reversal on failed transfers, and exact integer-KES or <code class="px-1.5 py-0.5 rounded bg-lime/40 border border-ink text-xs font-semibold">Decimal</code> ledgers.
+        <div class="mt-10 grid gap-6 sm:grid-cols-2">
+          <div class="editorial-card editorial-card-interactive p-7 sm:p-8 flex flex-col gap-3.5">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-lime text-ink font-display font-black text-lg">01</span>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.025em]">M-Pesa &amp; Fintech APIs</h3>
+            <p class="text-[15px] leading-relaxed text-ink/75">
+              Daraja STK Push, B2C payouts, idempotent callbacks, automatic reversal on failed transfers, and exact integer-KES or <code class="px-1.5 py-0.5 rounded-md bg-lime/40 text-ink text-xs font-semibold">Decimal</code> ledgers.
             </p>
           </div>
 
-          <div class="brutal-card brutal-card-interactive bg-snow p-6 sm:p-7 flex flex-col gap-3">
-            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-loud text-snow font-pill font-bold text-lg shadow-[3px_3px_0px_#111111]">02</span>
-            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.02em]">Multi-Role PWAs</h3>
-            <p class="text-[15px] leading-relaxed text-ink/80">
+          <div class="editorial-card editorial-card-interactive p-7 sm:p-8 flex flex-col gap-3.5">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-loud text-white font-display font-black text-lg">02</span>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.025em]">Multi-Role PWAs</h3>
+            <p class="text-[15px] leading-relaxed text-ink/75">
               Installable mobile-first web and Android-paired experiences with strict role separation — Customer, Shop, Driver, Clerk, Manager, and Admin portals synced cleanly.
             </p>
           </div>
 
-          <div class="brutal-card brutal-card-interactive bg-snow p-6 sm:p-7 flex flex-col gap-3">
-            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-ink text-lime font-pill font-bold text-lg shadow-[3px_3px_0px_#C9FB06]">03</span>
-            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.02em]">AI-Assisted Engineering</h3>
-            <p class="text-[15px] leading-relaxed text-ink/80">
+          <div class="editorial-card editorial-card-interactive p-7 sm:p-8 flex flex-col gap-3.5">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-obsidian text-lime font-display font-black text-lg">03</span>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.025em]">AI-Assisted Engineering</h3>
+            <p class="text-[15px] leading-relaxed text-ink/75">
               Model-assisted prototyping paired with strict human code review, API contracts, edge-case testing, and Python pipelines for Kenyan real-world perception data.
             </p>
           </div>
 
-          <div class="brutal-card brutal-card-interactive bg-snow p-6 sm:p-7 flex flex-col gap-3">
-            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-lime font-pill font-bold text-lg shadow-[3px_3px_0px_#111111]">04</span>
-            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.02em]">Delivery &amp; Maps Flows</h3>
-            <p class="text-[15px] leading-relaxed text-ink/80">
+          <div class="editorial-card editorial-card-interactive p-7 sm:p-8 flex flex-col gap-3.5">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-lime text-ink font-display font-black text-lg">04</span>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.025em]">Delivery &amp; Maps Flows</h3>
+            <p class="text-[15px] leading-relaxed text-ink/75">
               Keyless OpenStreetMap tracking, live rider dispatch matching, pickup vs. self drop-off pricing rules, and real-time handoff confirmation gates on low-end Android phones.
             </p>
           </div>
@@ -708,35 +804,43 @@
       </div>
     </section>
 
-    <!-- 5. MY PROCESS (Dark Strip) -->
-    <section id="process" class="bg-ink text-snow py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b-[3px] border-ink">
+    <!-- 5. MY PROCESS (Obsidian Architectural Grid Echoing Hero) -->
+    <section id="process" class="bg-dark-grid text-white py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-6xl">
-        <p class="font-pill font-semibold text-sm uppercase tracking-wider text-lime">How we work</p>
-        <h2 class="font-display font-black text-[clamp(2rem,5vw,3.4rem)] leading-[1.02] tracking-[-0.03em] mt-1">
-          My process
-        </h2>
+        <div class="relative inline-block">
+          <p class="inline-flex items-center rounded-full bg-white/10 text-lime px-3.5 py-1 font-pill font-semibold text-xs uppercase tracking-wider border border-white/15">How we work</p>
+          <div class="relative">
+            <h2 class="font-display font-black text-[clamp(2.2rem,5.4vw,3.8rem)] leading-[0.98] tracking-[-0.035em] mt-2 text-white">
+              My process
+            </h2>
+            <svg aria-hidden="true" class="hidden sm:block absolute -right-16 top-2 w-14 h-14 overflow-visible" viewBox="0 0 80 70">
+              <path class="marker-path" style="--len:110" stroke-width="6.5" d="M6 12 C34 8, 56 26, 62 56" />
+              <path class="marker-path" style="--len:45" stroke-width="6.5" d="M46 44 L62 58 L74 41" />
+            </svg>
+          </div>
+        </div>
 
-        <div class="mt-10 grid gap-6 md:grid-cols-3">
-          <div class="brutal-card-dark bg-[#1A1A1A] p-6 sm:p-7">
-            <p class="font-pill font-bold text-3xl text-lime">01</p>
-            <h3 class="font-display font-extrabold text-xl sm:text-2xl mt-3">Audit &amp; Contract</h3>
-            <p class="mt-3 text-[15px] leading-relaxed text-snow/80">
+        <div class="mt-11 grid gap-6 md:grid-cols-3">
+          <div class="dark-glass-card p-7 sm:p-8">
+            <p class="font-display font-black text-4xl text-lime leading-none">01</p>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl mt-4 text-white">Audit &amp; Contract</h3>
+            <p class="mt-3 text-[15px] leading-relaxed text-white/75">
               Lock down API payloads, roles, payment state machines, and edge cases before writing UI. No fuzzy math or surprise schema changes mid-sprint.
             </p>
           </div>
 
-          <div class="brutal-card-dark bg-[#1A1A1A] p-6 sm:p-7">
-            <p class="font-pill font-bold text-3xl text-lime">02</p>
-            <h3 class="font-display font-extrabold text-xl sm:text-2xl mt-3">Build in Rounds</h3>
-            <p class="mt-3 text-[15px] leading-relaxed text-snow/80">
+          <div class="dark-glass-card p-7 sm:p-8">
+            <p class="font-display font-black text-4xl text-lime leading-none">02</p>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl mt-4 text-white">Build in Rounds</h3>
+            <p class="mt-3 text-[15px] leading-relaxed text-white/75">
               Ship small, reviewable vertical slices from database to screen. Keep each round crisp, fast, and clickable so feedback lands early.
             </p>
           </div>
 
-          <div class="brutal-card-dark bg-[#1A1A1A] p-6 sm:p-7">
-            <p class="font-pill font-bold text-3xl text-lime">03</p>
-            <h3 class="font-display font-extrabold text-xl sm:text-2xl mt-3">Phone Test &amp; Ship</h3>
-            <p class="mt-3 text-[15px] leading-relaxed text-snow/80">
+          <div class="dark-glass-card p-7 sm:p-8">
+            <p class="font-display font-black text-4xl text-lime leading-none">03</p>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl mt-4 text-white">Phone Test &amp; Ship</h3>
+            <p class="mt-3 text-[15px] leading-relaxed text-white/75">
               Stress-test layouts, scroll ergonomics, and payment callbacks on real phones over Kenyan mobile networks, then deploy cleanly via <strong class="text-lime">GitHub → Vercel</strong>.
             </p>
           </div>
@@ -745,13 +849,13 @@
     </section>
 
     <!-- 6. ABOUT -->
-    <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b-[3px] border-ink">
-      <div class="mx-auto max-w-6xl grid gap-10 lg:grid-cols-12 items-center">
-        <!-- Lime Interactive Geared Portrait -->
+    <section id="about" class="bg-snow section-divider py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-6xl grid gap-12 lg:grid-cols-12 items-center">
+        <!-- Lime Interactive Geared Portrait Showcase -->
         <div class="lg:col-span-5 flex flex-col items-center">
-          <div class="brutal-card bg-lime w-full max-w-[400px] p-4 sm:p-5 relative">
+          <div class="w-full max-w-[400px] rounded-[28px] bg-lime p-5 sm:p-6 shadow-[0_24px_60px_rgba(17,17,17,0.12)] relative">
             <!-- Speech Bubble -->
-            <div id="portrait-bubble" class="relative z-10 mx-auto mb-2 w-fit max-w-[92%] rounded-2xl border-2 border-ink bg-snow px-4 py-2 text-center font-pill font-semibold text-sm text-ink shadow-[4px_4px_0px_#111111]">
+            <div id="portrait-bubble" class="relative z-10 mx-auto mb-3 w-fit max-w-[92%] rounded-2xl bg-white px-4 py-2 text-center font-pill font-semibold text-sm text-ink shadow-[0_8px_20px_rgba(17,17,17,0.10)]">
               Tap the gears — let's build something sharp!
             </div>
 
@@ -768,36 +872,27 @@
                     <circle r="73" />
                   </clipPath>
                   <g clip-path="url(#portrait-clip)">
-                    <!-- Accent backdrop inside portrait -->
                     <rect x="-80" y="-80" width="160" height="160" fill="#FFE7DC" />
                     <circle cx="0" cy="-22" r="50" fill="#F42902" opacity="0.14" />
-                    <!-- Shoulders / tee -->
                     <path d="M-54 80 C-48 44, -28 32, 0 32 C28 32, 48 44, 54 80 Z" fill="#F42902" stroke="#111111" stroke-width="3.5" />
                     <path d="M-16 32 Q0 46 16 32" fill="#FDFDFF" stroke="#111111" stroke-width="3" />
-                    <!-- Neck -->
                     <rect x="-12" y="12" width="24" height="24" rx="8" fill="#6F432A" stroke="#111111" stroke-width="3" />
-                    <!-- Ears -->
                     <circle cx="-31" cy="-8" r="7.5" fill="#6F432A" stroke="#111111" stroke-width="3" />
                     <circle cx="31" cy="-8" r="7.5" fill="#6F432A" stroke="#111111" stroke-width="3" />
-                    <!-- Head -->
                     <rect x="-30" y="-42" width="60" height="62" rx="27" fill="#7D4C30" stroke="#111111" stroke-width="3.5" />
-                    <!-- Fade haircut -->
                     <path d="M-31 -22 C-33 -49, -15 -56, 0 -56 C15 -56, 33 -49, 31 -22 C24 -32, 12 -35, 0 -35 C-12 -35, -24 -32, -31 -22 Z" fill="#111111" />
-                    <!-- Glasses -->
                     <rect x="-25" y="-17" width="21" height="14" rx="5" fill="#FDFDFF" fill-opacity="0.28" stroke="#111111" stroke-width="3.2" />
                     <rect x="4" y="-17" width="21" height="14" rx="5" fill="#FDFDFF" fill-opacity="0.28" stroke="#111111" stroke-width="3.2" />
                     <line x1="-4" y1="-11" x2="4" y2="-11" stroke="#111111" stroke-width="3.2" />
-                    <!-- Eyes -->
                     <circle cx="-14.5" cy="-10" r="2.7" fill="#111111" />
                     <circle cx="14.5" cy="-10" r="2.7" fill="#111111" />
-                    <!-- Smile -->
                     <path d="M-12 4 Q0 14 12 4" fill="none" stroke="#111111" stroke-width="3.2" stroke-linecap="round" />
                   </g>
                 </g>
               </svg>
             </button>
 
-            <p class="mt-2 text-center font-pill text-[11px] sm:text-xs font-semibold text-ink/85">
+            <p class="mt-2 text-center font-pill text-[11px] sm:text-xs font-semibold text-ink/75">
               36-tooth rim • 12-tooth • 9-tooth • Tap or scroll
             </p>
           </div>
@@ -805,70 +900,70 @@
 
         <!-- Bio & 4 Dynamic Copy Buttons -->
         <div class="lg:col-span-7">
-          <p class="font-pill font-semibold text-sm uppercase tracking-wider text-loud">About me</p>
-          <h2 class="font-display font-black text-[clamp(2rem,5vw,3.4rem)] leading-[1.02] tracking-[-0.03em] mt-1">
+          <p class="inline-flex items-center rounded-full bg-loud/10 text-loud px-3.5 py-1 font-pill font-semibold text-xs uppercase tracking-wider">About me</p>
+          <h2 class="font-display font-black text-[clamp(2.1rem,5vw,3.4rem)] leading-[1.0] tracking-[-0.035em] mt-2">
             Built in Nairobi, tested on real phones.
           </h2>
-          <svg aria-hidden="true" class="w-48 sm:w-64 h-4 mt-1 overflow-visible" viewBox="0 0 260 18" preserveAspectRatio="none">
+          <svg aria-hidden="true" class="w-48 sm:w-64 h-4 mt-1.5 overflow-visible" viewBox="0 0 260 18" preserveAspectRatio="none">
             <path class="marker-path" style="--len:280" stroke-width="7" d="M4 11 C90 4, 174 14, 256 9" />
           </svg>
 
           <p class="mt-5 text-base sm:text-lg leading-relaxed text-ink/85">
             I'm <strong>Felix Nyakwara Omariba</strong>, a Full-Stack Fintech &amp; AI Engineer and final-year BSc Information Technology student at <strong>Zetech University (Class of 2027)</strong>, based in Ruiru / Nairobi, Kenya.
           </p>
-          <p class="mt-3 text-[15px] sm:text-base leading-relaxed text-ink/80">
-            I build software that handles real Kenyan realities: M-Pesa STK Push and B2C reconciliation, low-bandwidth PWAs, bilingual USSD flows, automated cleaning and delivery ops, and open-source AI perception data for local roads. Every external link below pulls straight from one <code class="px-1.5 py-0.5 rounded bg-lime/50 border border-ink text-xs font-semibold">LINKS</code> object.
+          <p class="mt-3 text-[15px] sm:text-base leading-relaxed text-ink/75">
+            I build software that handles real Kenyan realities: M-Pesa STK Push and B2C reconciliation, low-bandwidth PWAs, bilingual USSD flows, automated cleaning and delivery ops, and open-source AI perception data for local roads. Every external link below pulls straight from one <code class="px-1.5 py-0.5 rounded-md bg-lime/50 text-ink text-xs font-semibold">LINKS</code> object.
           </p>
 
-          <div class="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-3" id="bio-copy-group">
-            <button type="button" data-copy-bio="linkedin" class="brutal-btn bg-lime text-ink px-4 py-3 text-sm text-center">Copy LinkedIn Bio</button>
-            <button type="button" data-copy-bio="github" class="brutal-btn bg-snow text-ink px-4 py-3 text-sm text-center">Copy GitHub README</button>
-            <button type="button" data-copy-bio="facebook" class="brutal-btn bg-snow text-ink px-4 py-3 text-sm text-center">Copy Facebook Bio</button>
-            <button type="button" data-copy-bio="telegram" class="brutal-btn bg-ink text-snow px-4 py-3 text-sm text-center">Copy Telegram Bio</button>
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3" id="bio-copy-group">
+            <button type="button" data-copy-bio="linkedin" class="action-pill bg-lime text-ink border-transparent px-5 py-3 text-sm">Copy LinkedIn Bio</button>
+            <button type="button" data-copy-bio="github" class="action-pill bg-white text-ink px-5 py-3 text-sm">Copy GitHub README</button>
+            <button type="button" data-copy-bio="facebook" class="action-pill bg-white text-ink px-5 py-3 text-sm">Copy Facebook Bio</button>
+            <button type="button" data-copy-bio="telegram" class="action-pill bg-obsidian text-white border-transparent px-5 py-3 text-sm">Copy Telegram Bio</button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 7. FAQ -->
-    <section id="faq" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#F4F5F7] border-b-[3px] border-ink">
+    <section id="faq" class="bg-warm py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-4xl">
-        <p class="font-pill font-semibold text-sm uppercase tracking-wider text-loud">Quick answers</p>
-        <h2 class="font-display font-black text-[clamp(2rem,5vw,3.4rem)] leading-[1.02] tracking-[-0.03em] mt-1">
+        <p class="inline-flex items-center rounded-full bg-loud/10 text-loud px-3.5 py-1 font-pill font-semibold text-xs uppercase tracking-wider">Quick answers</p>
+        <h2 class="font-display font-black text-[clamp(2.2rem,5.4vw,3.6rem)] leading-[0.98] tracking-[-0.035em] mt-2">
           FAQ
         </h2>
-        <svg aria-hidden="true" class="w-24 h-4 mt-1 overflow-visible" viewBox="0 0 110 18" preserveAspectRatio="none">
+        <svg aria-hidden="true" class="w-24 h-4 mt-1.5 overflow-visible" viewBox="0 0 110 18" preserveAspectRatio="none">
           <path class="marker-path" style="--len:130" stroke-width="7" d="M4 12 C38 4, 72 4, 106 11" />
         </svg>
 
-        <div class="mt-8 flex flex-col gap-4">
-          <details class="faq-item p-5 sm:p-6" open>
+        <div class="mt-9 flex flex-col gap-4">
+          <details class="faq-item p-6 sm:p-7" open>
             <summary class="flex items-center justify-between gap-4 font-display font-extrabold text-lg sm:text-xl">
               <span>Are you available for attachment, internships, or project work?</span>
-              <span class="faq-plus shrink-0 inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-lime font-pill text-xl leading-none" aria-hidden="true">+</span>
+              <span class="faq-plus shrink-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-lime text-ink font-pill text-xl leading-none" aria-hidden="true">+</span>
             </summary>
-            <p class="mt-3 pt-3 border-t-2 border-ink/15 text-[15px] leading-relaxed text-ink/80">
+            <p class="mt-4 pt-4 border-t border-ink/10 text-[15px] leading-relaxed text-ink/75">
               Yes — I'm a final-year BSc Information Technology student at Zetech University (Class of 2027) based in Ruiru / Nairobi, Kenya. I'm open to industrial attachment, software/fintech internships, AI evaluation collaborations, and scoped PWA or M-Pesa API builds.
             </p>
           </details>
 
-          <details class="faq-item p-5 sm:p-6">
+          <details class="faq-item p-6 sm:p-7">
             <summary class="flex items-center justify-between gap-4 font-display font-extrabold text-lg sm:text-xl">
               <span>What payment integrations have you built?</span>
-              <span class="faq-plus shrink-0 inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-lime font-pill text-xl leading-none" aria-hidden="true">+</span>
+              <span class="faq-plus shrink-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-lime text-ink font-pill text-xl leading-none" aria-hidden="true">+</span>
             </summary>
-            <p class="mt-3 pt-3 border-t-2 border-ink/15 text-[15px] leading-relaxed text-ink/80">
-              M-Pesa Daraja STK Push and B2C payout workflows with idempotent webhook callbacks, strict integer-KES escrow splits (Safisha v2), automatic wallet reversal on failed B2C transfers, and exact <code class="px-1.5 py-0.5 rounded bg-lime/50 border border-ink text-xs font-semibold">Decimal</code> SACCO waterfall ledgers (Mkulima).
+            <p class="mt-4 pt-4 border-t border-ink/10 text-[15px] leading-relaxed text-ink/75">
+              M-Pesa Daraja STK Push and B2C payout workflows with idempotent webhook callbacks, strict integer-KES escrow splits (Safisha v2), automatic wallet reversal on failed B2C transfers, and exact <code class="px-1.5 py-0.5 rounded-md bg-lime/50 text-ink text-xs font-semibold">Decimal</code> SACCO waterfall ledgers (Mkulima).
             </p>
           </details>
 
-          <details class="faq-item p-5 sm:p-6">
+          <details class="faq-item p-6 sm:p-7">
             <summary class="flex items-center justify-between gap-4 font-display font-extrabold text-lg sm:text-xl">
               <span>Why do LinkedIn &amp; Telegram show "Soon"?</span>
-              <span class="faq-plus shrink-0 inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-lime font-pill text-xl leading-none" aria-hidden="true">+</span>
+              <span class="faq-plus shrink-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-lime text-ink font-pill text-xl leading-none" aria-hidden="true">+</span>
             </summary>
-            <p class="mt-3 pt-3 border-t-2 border-ink/15 text-[15px] leading-relaxed text-ink/80">
-              My LinkedIn profile is temporarily restricted while recovery wraps up, and my public Telegram contact link is being finalized. Both are wired into the single <code class="px-1.5 py-0.5 rounded bg-lime/50 border border-ink text-xs font-semibold">LINKS</code> object so flipping them live is a one-line change. In the meantime, my Website, GitHub, and Facebook are live.
+            <p class="mt-4 pt-4 border-t border-ink/10 text-[15px] leading-relaxed text-ink/75">
+              My LinkedIn profile is temporarily restricted while recovery wraps up, and my public Telegram contact link is being finalized. Both are wired into the single <code class="px-1.5 py-0.5 rounded-md bg-lime/50 text-ink text-xs font-semibold">LINKS</code> object so flipping them live is a one-line change. In the meantime, my Website, GitHub, and Facebook are live.
             </p>
           </details>
         </div>
@@ -876,27 +971,40 @@
     </section>
   </main>
 
-  <!-- 8. CONTACT FOOTER -->
-  <footer id="contact" class="bg-loud-grid text-snow py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
-    <div class="mx-auto max-w-5xl text-center">
-      <p class="inline-block rounded-full border-2 border-ink bg-ink px-4 py-1 font-pill font-semibold text-xs sm:text-sm uppercase tracking-wider text-lime shadow-[3px_3px_0px_#111111]">Ready to ship together?</p>
-      <div class="relative inline-block mt-2">
-        <h2 class="font-display font-black text-[clamp(2.8rem,9vw,5.6rem)] leading-[0.96] tracking-[-0.04em] drop-shadow-[5px_5px_0px_#111111]">
+  <!-- 8. CONTACT FOOTER (Mirrors Hero Loud Grid 1:1) -->
+  <footer id="contact" class="bg-loud-grid text-white py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative overflow-x-clip">
+    <div class="mx-auto max-w-5xl text-center relative">
+      <p class="inline-flex items-center rounded-full glass-pill px-4 py-1.5 font-pill font-semibold text-xs sm:text-sm uppercase tracking-wider text-white">
+        <span>Ready to ship together?</span>
+      </p>
+
+      <div class="relative inline-block mt-4">
+        <!-- 3-Ray Lime Burst -->
+        <svg aria-hidden="true" class="hidden sm:block absolute -top-5 -left-14 w-12 h-12 overflow-visible" viewBox="0 0 64 64" fill="none">
+          <path class="marker-path" style="--len:40" stroke-width="8" d="M24 38 L10 26" />
+          <path class="marker-path" style="--len:40" stroke-width="8" d="M36 30 L32 10" />
+          <path class="marker-path" style="--len:40" stroke-width="8" d="M46 38 L54 20" />
+        </svg>
+
+        <h2 class="font-display font-black text-[clamp(3rem,10vw,6.4rem)] leading-[0.92] tracking-[-0.045em] text-white">
           Twende kazi!
         </h2>
-        <svg aria-hidden="true" class="w-48 sm:w-72 mx-auto h-5 mt-1 overflow-visible" viewBox="0 0 300 20" preserveAspectRatio="none">
-          <path class="marker-path" style="--len:320" stroke-width="8" d="M8 14 C96 4, 206 4, 292 12" />
+
+        <!-- Looping Curved Lime Arrow -->
+        <svg aria-hidden="true" class="hidden sm:block absolute -right-16 md:-right-20 top-0 w-14 h-20 overflow-visible" viewBox="0 0 90 110">
+          <path class="marker-path" style="--len:210" stroke-width="7.5" d="M12 36 C32 6, 78 14, 72 52 C68 74, 48 90, 26 98" />
+          <path class="marker-path" style="--len:70" stroke-width="7.5" d="M18 76 L24 99 L47 94" />
         </svg>
       </div>
 
-      <p class="mt-4 mx-auto max-w-xl text-[15px] sm:text-lg font-medium text-snow/95">
-        Pick a live channel below to check my code, follow builds, or reach out about fintech, PWAs, or AI engineering.
+      <p class="mt-5 mx-auto max-w-xl text-[15px] sm:text-lg font-semibold leading-snug text-white/95">
+        Pick a live channel below to inspect my code, follow builds, or reach out about fintech, PWAs, or AI engineering.
       </p>
 
-      <!-- Single Row of Channel Buttons Rendered Dynamically from LINKS -->
-      <div id="contact-channels" class="mt-8 flex flex-wrap items-center justify-center gap-3"></div>
+      <!-- Signature Frosted Glass Channel Pills Rendered Dynamically from LINKS -->
+      <div id="contact-channels" class="mt-9 flex flex-wrap items-center justify-center gap-3"></div>
 
-      <p class="mt-14 pt-6 border-t-2 border-snow/25 font-pill text-xs sm:text-sm font-medium text-snow/90">
+      <p class="mt-16 pt-6 border-t border-white/25 font-pill text-xs sm:text-sm font-medium text-white/90">
         © 2026 Felix Nyakwara Omariba • Built in Ruiru / Nairobi, Kenya • GitHub → Vercel
       </p>
     </div>
@@ -904,7 +1012,7 @@
 
   <!-- Accessible Toast Notification -->
   <div id="toast-region" role="status" aria-live="polite" class="pointer-events-none">
-    <div class="flex items-center gap-2.5 rounded-full border-2 border-lime bg-ink px-5 py-2.5 text-snow font-pill font-semibold text-sm shadow-[4px_4px_0px_#111111]">
+    <div class="flex items-center gap-2.5 rounded-full bg-obsidian border border-lime/60 px-5 py-2.5 text-white font-pill font-semibold text-sm shadow-[0_14px_34px_rgba(0,0,0,0.34)]">
       <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-lime"></span>
       <span id="toast-text">Copied!</span>
     </div>
@@ -982,12 +1090,187 @@
         }
       ];
 
+      /* =====================================================================
+         2. 9 BESPOKE MINI VISUAL POSTER CARDS FOR THE 3D ORBIT RING
+         ===================================================================== */
+      const ORBIT_POSTERS = [
+        {
+          id: 'safisha',
+          label: 'Safisha v2 — Cleaning & Delivery Platform',
+          targetType: 'project',
+          targetId: 'safisha-v2',
+          bg: 'linear-gradient(155deg, #1B8A5A 0%, #0A3826 100%)',
+          html: `
+            <div class="w-full h-full p-2 flex flex-col justify-between text-white">
+              <div class="flex items-center justify-between">
+                <span class="w-2 h-2 rounded-full bg-lime"></span>
+                <span class="text-[6px] sm:text-[7px] font-bold tracking-wider uppercase opacity-80">LIVE</span>
+              </div>
+              <div>
+                <svg class="w-6 h-6 sm:w-9 sm:h-9 mb-1" viewBox="0 0 36 36" fill="none">
+                  <rect x="4" y="6" width="28" height="24" rx="7" fill="rgba(255,255,255,0.16)"/>
+                  <path d="M18 10c4 4 6 8 6 11a6 6 0 1 1-12 0c0-3 2-7 6-11z" fill="#C9FB06"/>
+                </svg>
+                <div class="font-display font-black text-[9px] sm:text-[11px] leading-[0.95]">SAFISHA</div>
+                <div class="text-[6px] sm:text-[7px] text-lime font-bold mt-0.5">v2.0.8 APK</div>
+              </div>
+            </div>`
+        },
+        {
+          id: 'mpesa',
+          label: 'M-Pesa STK Push & Ledger Engine',
+          targetType: 'project',
+          targetId: 'mkulima',
+          bg: 'linear-gradient(160deg, #0C172A 0%, #072A1E 100%)',
+          html: `
+            <div class="w-full h-full p-2 flex flex-col justify-between text-white">
+              <div class="text-[6px] sm:text-[7px] font-bold tracking-widest uppercase text-[#34D399]">DARAJA API</div>
+              <div class="flex items-center justify-center my-0.5">
+                <svg class="w-7 h-7 sm:w-10 sm:h-10" viewBox="0 0 40 40" fill="none">
+                  <path d="M20 4l12 5v9c0 8.5-5.2 14.8-12 18-6.8-3.2-12-9.5-12-18V9l12-5z" fill="rgba(52,211,153,0.18)" stroke="#34D399" stroke-width="2"/>
+                  <path d="M14.5 20.5l3.8 3.8 7.5-8" stroke="#C9FB06" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <div class="font-display font-black text-[8px] sm:text-[10.5px] leading-none">M-PESA</div>
+                <div class="text-[6px] sm:text-[7px] text-white/75 font-semibold mt-0.5">KES LEDGER</div>
+              </div>
+            </div>`
+        },
+        {
+          id: 'umoja',
+          label: 'Umoja PWA — Community & Harambee',
+          targetType: 'project',
+          targetId: 'umoja-pwa',
+          bg: 'linear-gradient(155deg, #6D28D9 0%, #F43F5E 100%)',
+          html: `
+            <div class="w-full h-full p-2 flex flex-col justify-between text-white">
+              <span class="self-start rounded-full bg-white/25 px-1.5 py-0.5 text-[5px] sm:text-[6.5px] font-bold uppercase tracking-wider">PWA</span>
+              <div class="flex items-center justify-center">
+                <svg class="w-7 h-7 sm:w-10 sm:h-10" viewBox="0 0 40 40" fill="none">
+                  <circle cx="15" cy="18" r="7" fill="rgba(255,255,255,0.28)"/>
+                  <circle cx="25" cy="18" r="7" fill="rgba(201,251,6,0.85)"/>
+                  <path d="M8 31c2-5 6-7 12-7s10 2 12 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <div class="font-display font-black text-[9px] sm:text-[11px] leading-none">UMOJA</div>
+                <div class="text-[6px] sm:text-[7px] text-white/85 font-semibold mt-0.5">Harambee</div>
+              </div>
+            </div>`
+        },
+        {
+          id: 'drivesync',
+          label: 'DriveSync Kenya — Road Hazard AI',
+          targetType: 'project',
+          targetId: 'drivesync-kenya',
+          bg: 'linear-gradient(160deg, #0F172A 0%, #0284C7 100%)',
+          html: `
+            <div class="w-full h-full p-2 flex flex-col justify-between text-white">
+              <div class="text-[5.5px] sm:text-[7px] font-bold tracking-wider uppercase text-lime">YOLO • IMU</div>
+              <div class="relative h-8 sm:h-12 w-full rounded-md bg-black/30 border border-white/20 flex items-center justify-center">
+                <div class="w-6 h-5 sm:w-9 sm:h-7 border-2 border-lime rounded-sm relative">
+                  <span class="absolute -top-2 left-0 bg-lime text-ink text-[5px] sm:text-[6px] font-black px-0.5">MATATU</span>
+                </div>
+              </div>
+              <div class="font-display font-black text-[8px] sm:text-[10px] leading-none">DRIVESYNC</div>
+            </div>`
+        },
+        {
+          id: 'mkulima',
+          label: 'Mkulima — KTDA & Tea SACCO',
+          targetType: 'project',
+          targetId: 'mkulima',
+          bg: 'linear-gradient(160deg, #14532D 0%, #CA8A04 100%)',
+          html: `
+            <div class="w-full h-full p-2 flex flex-col justify-between text-white">
+              <span class="text-[6px] sm:text-[7px] font-bold tracking-wider text-lime">*384#</span>
+              <div class="font-display font-black text-[10px] sm:text-[14px] leading-[0.92]">KTDA<br/>USSD</div>
+              <div class="rounded bg-black/25 px-1.5 py-0.5 text-[5.5px] sm:text-[7px] font-bold uppercase tracking-wide">MKULIMA</div>
+            </div>`
+        },
+        {
+          id: 'fn-monogram',
+          label: 'Felix Omariba — About Me',
+          targetType: 'section',
+          targetId: 'about',
+          bg: '#0B0B0D',
+          html: `
+            <div class="w-full h-full p-2 flex flex-col items-center justify-center text-center">
+              <svg class="w-9 h-7 sm:w-14 sm:h-10" viewBox="0 0 42 28" fill="none">
+                <path d="M2 3h16v5H9v4h7v5H9v8H2V3z" fill="#C9FB06"/>
+                <path d="M21 3h6.8L35 16.5V3h6v22h-6.6L27 11.2V25h-6V3z" fill="#FFFFFF"/>
+              </svg>
+              <div class="mt-1.5 font-display font-black text-[7px] sm:text-[9px] tracking-[0.14em] text-white">OMARIBA</div>
+              <div class="text-[5px] sm:text-[6.5px] font-bold tracking-widest text-lime uppercase mt-0.5">NAIROBI</div>
+            </div>`
+        },
+        {
+          id: 'e2ee',
+          label: 'E2EE Inspection Chat — Safisha v2',
+          targetType: 'project',
+          targetId: 'safisha-v2',
+          bg: 'linear-gradient(155deg, #0F172A 0%, #0D9488 100%)',
+          html: `
+            <div class="w-full h-full p-2 flex flex-col justify-between text-white">
+              <div class="text-[5.5px] sm:text-[7px] font-bold uppercase text-[#5EEAD4]">P-256</div>
+              <div class="flex items-center justify-center">
+                <svg class="w-7 h-7 sm:w-10 sm:h-10" viewBox="0 0 40 40" fill="none">
+                  <rect x="10" y="18" width="20" height="15" rx="4" fill="#C9FB06"/>
+                  <path d="M14 18v-4a6 6 0 1 1 12 0v4" stroke="#5EEAD4" stroke-width="3"/>
+                  <circle cx="20" cy="25.5" r="2.2" fill="#0F172A"/>
+                </svg>
+              </div>
+              <div class="font-display font-black text-[8px] sm:text-[10.5px] leading-none">E2EE CHAT</div>
+            </div>`
+        },
+        {
+          id: 'livemaps',
+          label: 'Live OSM Rider Tracking — Safisha v2',
+          targetType: 'project',
+          targetId: 'safisha-v2',
+          bg: 'linear-gradient(160deg, #1E293B 0%, #111827 100%)',
+          html: `
+            <div class="w-full h-full p-2 flex flex-col justify-between text-white relative overflow-hidden">
+              <svg class="absolute inset-0 w-full h-full opacity-35" viewBox="0 0 80 110" fill="none">
+                <path d="M0 30h80M0 70h80M25 0v110M58 0v110" stroke="#94A3B8" stroke-width="1"/>
+                <path d="M12 88 C28 60, 44 62, 66 24" stroke="#C9FB06" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="66" cy="24" r="5" fill="#C9FB06"/>
+              </svg>
+              <span class="relative z-10 text-[5.5px] sm:text-[7px] font-bold uppercase text-lime">OSM LIVE</span>
+              <div class="relative z-10">
+                <div class="font-display font-black text-[8px] sm:text-[10px] leading-none">LIVE MAPS</div>
+                <div class="text-[5.5px] sm:text-[6.5px] text-white/75 mt-0.5">Bike Pin</div>
+              </div>
+            </div>`
+        },
+        {
+          id: 'vercel',
+          label: 'Deployed Live — Contact Felix',
+          targetType: 'section',
+          targetId: 'contact',
+          bg: 'linear-gradient(155deg, #052E16 0%, #09090B 65%, #16A34A 100%)',
+          html: `
+            <div class="w-full h-full p-2 flex flex-col justify-between text-white">
+              <span class="text-[5.5px] sm:text-[7px] font-bold uppercase text-lime">DEPLOY</span>
+              <div class="font-display font-black text-[14px] sm:text-[22px] leading-none text-lime">KE</div>
+              <div>
+                <div class="font-display font-black text-[8px] sm:text-[10px] leading-none">VERCEL</div>
+                <div class="text-[5.5px] sm:text-[6.5px] text-white/75 mt-0.5">Nairobi • Live</div>
+              </div>
+            </div>`
+        }
+      ];
+
       const PROJECTS = [
         {
           id: 'safisha-v2',
           name: 'Safisha v2',
           status: 'LIVE • VERCEL',
           badgeClass: 'bg-lime text-ink',
+          bannerBg: 'linear-gradient(135deg, #1B8A5A 0%, #0A3826 100%)',
+          bannerLabel: 'ANDROID v2.0.8 + VERCEL',
+          bannerGlyph: 'SAFISHA',
           headline: 'Feeds-first hygiene community & automated cleaning marketplace',
           whatItIs: 'A live multi-role platform (Android v2.0.8 + Vercel portal) connecting Kenyan households, verified cleaning shops, and delivery riders across 7 service categories — combining a public community feed with M-Pesa Daraja/cash payments, Self Drop-Off, keyless OpenStreetMap + Esri Satellite live moving motorbike tracking, Google Maps navigation, and E2EE inspection chat.',
           approach: 'Built around strict module isolation, Dark Mode by default, a single deterministic integer-KES checkout ledger, deduplicated shop/service directory cards, and 43/43 passing unit tests. Customers, shops, and drivers advance bookings manually in real time with zero fake timers.',
@@ -1007,6 +1290,9 @@
           name: 'Umoja PWA',
           status: 'LIVE • STAGING',
           badgeClass: 'bg-lime text-ink',
+          bannerBg: 'linear-gradient(135deg, #6D28D9 0%, #F43F5E 100%)',
+          bannerLabel: 'TYPESCRIPT • REACT 19',
+          bannerGlyph: 'UMOJA',
           headline: 'Community celebrations & harambee fundraising platform',
           whatItIs: 'A full-stack Kenyan community platform built for organizing celebrations, coordinating contributor pledges, and running transparent harambee fundraising campaigns from any smartphone browser.',
           approach: 'Shipped with a TypeScript monolith combining Express 5, PostgreSQL migrations, React 19, Vite, and Vitest verification suites — designed for mobile-first speed, clean API boundaries, and predictable deployments.',
@@ -1023,7 +1309,10 @@
           id: 'drivesync-kenya',
           name: 'DriveSync Kenya',
           status: 'OPEN-SOURCE AI',
-          badgeClass: 'bg-loud text-snow',
+          badgeClass: 'bg-loud text-white',
+          bannerBg: 'linear-gradient(135deg, #0F172A 0%, #0284C7 100%)',
+          bannerLabel: 'PYTHON • CV + GPS/IMU',
+          bannerGlyph: 'DRIVESYNC',
           headline: 'Kenyan road-hazard perception & multimodal telemetry pipeline',
           whatItIs: 'An open-source AI training framework tailored to real Kenyan traffic — detecting matatus, boda bodas, pedestrians, unmarked lanes, potholes, and speed bumps where Western highway datasets fall short.',
           approach: 'Started with a clear YAML class taxonomy and a modular Python ingestion pipeline synchronizing camera frames, GPS, and smartphone IMU telemetry so contributors can annotate and benchmark safely in passive logging mode.',
@@ -1040,7 +1329,10 @@
           id: 'mkulima',
           name: 'Mkulima',
           status: 'PUBLIC REPO',
-          badgeClass: 'bg-snow text-ink',
+          badgeClass: 'bg-obsidian text-lime',
+          bannerBg: 'linear-gradient(135deg, #14532D 0%, #CA8A04 100%)',
+          bannerLabel: 'FLASK • DARAJA + USSD',
+          bannerGlyph: 'MKULIMA',
           headline: 'KTDA & Tea SACCO platform — M-Pesa Daraja STK/B2C & bilingual USSD',
           whatItIs: 'Unified KTDA & Tea SACCO admin web application (Flask + SQLAlchemy) paired with a bilingual EN/SW USSD (*384*XXXX#) and single-page SMS gateway for smallholder tea farmers.',
           approach: 'Eliminated floating-point drift by using Python Decimal ROUND_HALF_UP across the full SACCO waterfall (cess, input credits, shares, loans, net wallet), with idempotent callbacks and automatic wallet reversal if any B2C transfer fails.',
@@ -1102,7 +1394,7 @@
       ];
 
       /* =====================================================================
-         2. ICON LIBRARY & SMALL UTILITIES
+         3. ICON LIBRARY & HELPERS
          ===================================================================== */
       const ICONS = {
         globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
@@ -1112,7 +1404,6 @@
         send: '<path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>',
         sparkles: '<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z"/>',
         heart: '<path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/>',
-        map: '<path d="M9 18l-6 3V6l6-3 6 3 6-3v15l-6 3-6-3zM9 3v15M15 6v15"/>',
         cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
         wallet: '<path d="M3 7a2 2 0 0 1 2-2h14v4H5a2 2 0 0 1-2-2zM3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5"/>',
         download: '<path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
@@ -1183,7 +1474,7 @@
       }
 
       /* =====================================================================
-         3. POINTER-FOLLOW RADIAL GLOW FOR 4-LAYER GLASS PILLS
+         4. POINTER-FOLLOW RADIAL GLOW FOR FROSTED GLASS PILLS
          ===================================================================== */
       function bindGlassGlow() {
         document.addEventListener('pointermove', (event) => {
@@ -1198,7 +1489,7 @@
       }
 
       /* =====================================================================
-         4. INTERACTIVE ORBIT RING (9 CARDS = 4 PROJECTS + 5 CHANNELS)
+         5. 3D PERSPECTIVE VISUAL POSTER CAROUSEL (9 CARDS + GLOWING LIME RING)
          ===================================================================== */
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const appState = {
@@ -1212,8 +1503,8 @@
       };
 
       const orbitNodes = [];
-      let orbitRx = 260;
-      let orbitRy = 130;
+      let orbitRx = 220;
+      let orbitRy = 62;
 
       function measureOrbitEllipse() {
         const stage = document.getElementById('orbit-stage');
@@ -1222,12 +1513,10 @@
         const w = stage.clientWidth;
         const h = stage.clientHeight;
         const isMobile = w < 640;
-        const padX = isMobile ? 42 : 88;
-        const padY = isMobile ? 24 : 44;
-        orbitRx = Math.max(106, Math.min(370, w / 2 - padX));
-        orbitRy = Math.max(114, Math.min(168, h / 2 - padY));
-        ellipse.setAttribute('rx', String(orbitRx));
-        ellipse.setAttribute('ry', String(orbitRy));
+        orbitRx = isMobile ? Math.max(115, w * 0.37) : Math.max(200, Math.min(265, w * 0.39));
+        orbitRy = isMobile ? Math.max(48, h * 0.24) : Math.max(58, Math.min(72, h * 0.27));
+        ellipse.setAttribute('rx', String(orbitRx.toFixed(1)));
+        ellipse.setAttribute('ry', String(orbitRy.toFixed(1)));
       }
 
       function createChannelElement(channel, className, contentHtml) {
@@ -1254,35 +1543,32 @@
         const stage = document.getElementById('orbit-stage');
         if (!layer || !stage) return;
 
-        const alternating = [];
-        const maxLen = Math.max(PROJECTS.length, CHANNEL_DEFS.length);
-        for (let i = 0; i < maxLen; i++) {
-          if (i < PROJECTS.length) alternating.push({ kind: 'project', data: PROJECTS[i] });
-          if (i < CHANNEL_DEFS.length) alternating.push({ kind: 'channel', data: CHANNEL_DEFS[i] });
-        }
+        ORBIT_POSTERS.forEach((poster, index) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'orbit-poster on-loud';
+          btn.setAttribute('aria-label', poster.label);
+          btn.style.background = poster.bg;
+          btn.innerHTML = poster.html;
 
-        alternating.forEach((entry, index) => {
-          let el;
-          if (entry.kind === 'project') {
-            el = document.createElement('button');
-            el.type = 'button';
-            el.className = 'glass-pill on-loud orbit-item';
-            el.innerHTML = `${renderIcon(entry.data.icon, 'hidden sm:block w-3.5 h-3.5 sm:w-4 sm:h-4')}<span>${entry.data.name}</span>`;
-            el.addEventListener('click', () => jumpToProject(entry.data.id));
-          } else {
-            const ch = entry.data;
-            const display = ch.ready && LINKS[ch.urlKey] ? ch.label : ch.soonLabel;
-            const cls = `glass-pill on-loud orbit-item is-channel${ch.ready && LINKS[ch.urlKey] ? '' : ' is-soon'}`;
-            el = createChannelElement(ch, cls, `${renderIcon(ch.icon, 'hidden sm:block w-3.5 h-3.5 sm:w-4 sm:h-4')}<span>${display}</span>`);
-          }
+          btn.addEventListener('click', () => {
+            if (poster.targetType === 'project') {
+              jumpToProject(poster.targetId);
+            } else {
+              const target = document.getElementById(poster.targetId);
+              if (target) {
+                target.scrollIntoView({ behavior: appState.motionPaused ? 'auto' : 'smooth', block: 'start' });
+              }
+            }
+          });
 
-          el.addEventListener('mouseenter', () => { appState.orbitHovered = true; });
-          el.addEventListener('mouseleave', () => { appState.orbitHovered = false; });
-          el.addEventListener('focus', () => { appState.orbitHovered = true; });
-          el.addEventListener('blur', () => { appState.orbitHovered = false; });
+          btn.addEventListener('mouseenter', () => { appState.orbitHovered = true; });
+          btn.addEventListener('mouseleave', () => { appState.orbitHovered = false; });
+          btn.addEventListener('focus', () => { appState.orbitHovered = true; });
+          btn.addEventListener('blur', () => { appState.orbitHovered = false; });
 
-          layer.appendChild(el);
-          orbitNodes.push({ el, index });
+          layer.appendChild(btn);
+          orbitNodes.push({ el: btn, index });
         });
 
         measureOrbitEllipse();
@@ -1303,23 +1589,24 @@
       }
 
       function positionOrbitNodes() {
-        const stage = document.getElementById('orbit-stage');
-        const isMobile = stage ? stage.clientWidth < 640 : false;
         const count = orbitNodes.length;
         for (let i = 0; i < count; i++) {
           const node = orbitNodes[i];
-          const theta = appState.orbitAngle + (i / count) * Math.PI * 2 - Math.PI / 2;
+          const theta = appState.orbitAngle + (i / count) * Math.PI * 2 + Math.PI / 2;
           const x = orbitRx * Math.cos(theta);
           const y = orbitRy * Math.sin(theta);
-          const depth = (Math.sin(theta) + 1) / 2;
-          const scale = isMobile ? 0.94 + depth * 0.08 : 0.88 + depth * 0.16;
-          node.el.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px)) scale(${scale.toFixed(3)})`;
-          node.el.style.zIndex = String(Math.round(5 + depth * 22));
+          const depth = (Math.sin(theta) + 1) / 2; // 0 = back, 1 = front
+          const scale = 0.72 + depth * 0.36;
+          const tiltDeg = Math.cos(theta) * (depth > 0.5 ? 7 : -6);
+          const opacity = 0.78 + depth * 0.22;
+          node.el.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px)) scale(${scale.toFixed(3)}) rotate(${tiltDeg.toFixed(1)}deg)`;
+          node.el.style.zIndex = String(depth > 0.48 ? Math.round(24 + depth * 12) : Math.round(2 + depth * 12));
+          node.el.style.opacity = opacity.toFixed(3);
         }
       }
 
       /* =====================================================================
-         5. PROJECT SHELF & ACTIVE STORY CARD
+         6. PROJECT SHELF & ACTIVE STORY CARD
          ===================================================================== */
       function renderProjectShelf() {
         const shelf = document.getElementById('project-shelf');
@@ -1333,15 +1620,21 @@
           card.id = `shelf-tab-${project.id}`;
           card.setAttribute('aria-selected', String(project.id === appState.activeProjectId));
           card.setAttribute('aria-controls', 'project-story');
-          card.className = 'shelf-card shrink-0 snap-start w-[238px] sm:w-[228px] lg:flex-1 lg:min-w-[198px] p-4 text-left flex flex-col gap-2.5';
+          card.className = 'shelf-card shrink-0 snap-start w-[248px] sm:w-[238px] lg:flex-1 lg:min-w-[205px] overflow-hidden text-left flex flex-col';
           card.innerHTML = `
-            <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg border-2 border-ink bg-snow text-ink">${renderIcon(project.icon, 'w-4 h-4')}</span>
-              <span class="rounded-full border border-ink px-2 py-0.5 font-pill text-[10px] font-bold tracking-wide ${project.badgeClass}">${project.status.split('•')[0].trim()}</span>
+            <div class="w-full h-20 px-4 py-3 flex flex-col justify-between text-white" style="background:${project.bannerBg}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-pill font-semibold tracking-wider uppercase text-white/85">${project.bannerLabel}</span>
+                <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-white/20 text-white">${renderIcon(project.icon, 'w-3.5 h-3.5')}</span>
+              </div>
+              <span class="font-display font-black text-base tracking-[-0.02em] leading-none">${project.bannerGlyph}</span>
             </div>
-            <div>
-              <h3 class="font-display font-extrabold text-lg leading-tight">${project.name}</h3>
-              <p class="mt-1 text-xs font-medium text-ink/70 line-clamp-2">${project.headline}</p>
+            <div class="p-4 flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-display font-extrabold text-lg leading-tight">${project.name}</h3>
+                <span class="rounded-full px-2.5 py-0.5 font-pill text-[10px] font-bold tracking-wide ${project.badgeClass}">${project.status.split('•')[0].trim()}</span>
+              </div>
+              <p class="text-xs font-medium text-ink/65 leading-snug">${project.headline}</p>
             </div>
           `;
           card.addEventListener('click', () => {
@@ -1357,12 +1650,12 @@
         const project = PROJECTS.find((p) => p.id === appState.activeProjectId) || PROJECTS[0];
 
         const tagsHtml = project.tags
-          .map((tag) => `<span class="rounded-full border-2 border-ink bg-snow px-3 py-1 font-pill text-xs font-semibold">${tag}</span>`)
+          .map((tag) => `<span class="rounded-full bg-warm border border-ink/10 px-3 py-1 font-pill text-xs font-semibold text-ink/85">${tag}</span>`)
           .join('');
 
         story.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <span class="inline-flex items-center gap-1.5 rounded-full border-2 border-ink px-3.5 py-1 font-pill text-xs font-bold tracking-wide ${project.badgeClass}">${project.status}</span>
+            <span class="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-pill text-xs font-bold tracking-wide ${project.badgeClass}">${project.status}</span>
             <div class="flex flex-wrap gap-2">${tagsHtml}</div>
           </div>
 
@@ -1370,14 +1663,14 @@
             ${project.name}: <span class="text-loud">${project.headline}</span>
           </h3>
 
-          <div class="mt-6 grid gap-5 md:grid-cols-2">
-            <div class="rounded-2xl border-2 border-ink bg-[#F7F8FA] p-5">
+          <div class="mt-7 grid gap-5 md:grid-cols-2">
+            <div class="rounded-2xl bg-warm p-6">
               <p class="font-pill font-bold text-xs uppercase tracking-wider text-loud">What it is</p>
-              <p class="mt-2 text-[15px] leading-relaxed text-ink/85">${project.whatItIs}</p>
+              <p class="mt-2.5 text-[15px] leading-relaxed text-ink/80">${project.whatItIs}</p>
             </div>
-            <div class="rounded-2xl border-2 border-ink bg-[#F6FFCC] p-5">
+            <div class="rounded-2xl bg-lime/70 p-6">
               <p class="font-pill font-bold text-xs uppercase tracking-wider text-ink">How I approached it</p>
-              <p class="mt-2 text-[15px] leading-relaxed text-ink/85">${project.approach}</p>
+              <p class="mt-2.5 text-[15px] leading-relaxed text-ink/85">${project.approach}</p>
             </div>
           </div>
 
@@ -1391,13 +1684,13 @@
           liveA.href = project.liveUrl;
           liveA.target = '_blank';
           liveA.rel = 'noopener noreferrer';
-          liveA.className = 'brutal-btn inline-flex items-center gap-2 bg-loud text-snow px-5 py-2.5 text-sm';
+          liveA.className = 'action-pill bg-loud text-white border-transparent px-5 py-2.5 text-sm';
           liveA.innerHTML = `${renderIcon('globe', 'w-4 h-4')}<span>Open Live</span>`;
           actions.appendChild(liveA);
         } else {
           const liveBtn = document.createElement('button');
           liveBtn.type = 'button';
-          liveBtn.className = 'brutal-btn inline-flex items-center gap-2 bg-[#E9ECEF] text-ink px-5 py-2.5 text-sm';
+          liveBtn.className = 'action-pill bg-warm text-ink/75 px-5 py-2.5 text-sm';
           liveBtn.innerHTML = `${renderIcon('globe', 'w-4 h-4')}<span>Open Live</span>`;
           liveBtn.addEventListener('click', () => showToast(project.liveToast));
           actions.appendChild(liveBtn);
@@ -1408,7 +1701,7 @@
           apkA.href = project.apkUrl;
           apkA.target = '_blank';
           apkA.rel = 'noopener noreferrer';
-          apkA.className = 'brutal-btn inline-flex items-center gap-2 bg-lime text-ink px-5 py-2.5 text-sm';
+          apkA.className = 'action-pill bg-lime text-ink border-transparent px-5 py-2.5 text-sm';
           apkA.innerHTML = `${renderIcon('download', 'w-4 h-4')}<span>${project.apkLabel || 'Download APK'}</span>`;
           actions.appendChild(apkA);
         }
@@ -1418,13 +1711,13 @@
           repoA.href = project.repoUrl;
           repoA.target = '_blank';
           repoA.rel = 'noopener noreferrer';
-          repoA.className = 'brutal-btn inline-flex items-center gap-2 bg-ink text-snow px-5 py-2.5 text-sm';
+          repoA.className = 'action-pill bg-obsidian text-white border-transparent px-5 py-2.5 text-sm';
           repoA.innerHTML = `${renderIcon('code', 'w-4 h-4')}<span>GitHub Repo</span>`;
           actions.appendChild(repoA);
         } else {
           const repoBtn = document.createElement('button');
           repoBtn.type = 'button';
-          repoBtn.className = 'brutal-btn inline-flex items-center gap-2 bg-snow text-ink border-dashed px-5 py-2.5 text-sm';
+          repoBtn.className = 'action-pill bg-white text-ink border-dashed border-ink/25 px-5 py-2.5 text-sm';
           repoBtn.innerHTML = `${renderIcon('code', 'w-4 h-4')}<span>GitHub Repo</span>`;
           repoBtn.addEventListener('click', () => showToast(project.repoToast));
           actions.appendChild(repoBtn);
@@ -1432,7 +1725,7 @@
 
         const blurbBtn = document.createElement('button');
         blurbBtn.type = 'button';
-        blurbBtn.className = 'brutal-btn inline-flex items-center gap-2 bg-lime text-ink px-5 py-2.5 text-sm';
+        blurbBtn.className = 'action-pill bg-white text-ink px-5 py-2.5 text-sm';
         blurbBtn.textContent = 'Copy Share Blurb';
         blurbBtn.addEventListener('click', () => {
           const primaryLink = project.liveReady && project.liveUrl
@@ -1468,7 +1761,7 @@
       }
 
       /* =====================================================================
-         6. TOOLBOX 5-STAGE INTERACTIVE SLIDER
+         7. TOOLBOX 5-STAGE INTERACTIVE SLIDER
          ===================================================================== */
       function renderToolboxControls() {
         const group = document.getElementById('toolbox-stages');
@@ -1479,7 +1772,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.dataset.stage = String(index);
-          btn.className = 'brutal-btn px-3.5 sm:px-4 py-2 text-xs sm:text-sm';
+          btn.className = 'action-pill px-4 py-2 text-xs sm:text-sm';
           btn.textContent = `${stage.code} ${stage.name}`;
           btn.addEventListener('click', () => updateToolboxStage(index));
           group.appendChild(btn);
@@ -1502,34 +1795,35 @@
           btn.setAttribute('aria-pressed', String(active));
           btn.classList.toggle('bg-lime', active);
           btn.classList.toggle('text-ink', active);
-          btn.classList.toggle('bg-snow', !active);
+          btn.classList.toggle('border-transparent', active);
+          btn.classList.toggle('bg-warm', !active);
         });
 
         const detail = document.getElementById('toolbox-detail');
         if (!detail) return;
         const toolChips = stage.tools
-          .map((tool) => `<span class="rounded-full border-2 border-ink bg-lime/65 px-3 py-1 font-pill text-xs font-semibold">${tool}</span>`)
+          .map((tool) => `<span class="rounded-full bg-white border border-ink/10 px-3 py-1 font-pill text-xs font-semibold text-ink">${tool}</span>`)
           .join('');
 
         detail.innerHTML = `
-          <div class="rounded-2xl border-2 border-ink bg-[#F7F8FA] p-5">
+          <div class="rounded-2xl bg-warm p-6">
             <p class="font-pill font-bold text-xs uppercase tracking-wider text-loud">Tools</p>
             <h3 class="mt-1 font-display font-extrabold text-xl">${stage.code} ${stage.name}</h3>
-            <div class="mt-3 flex flex-wrap gap-2">${toolChips}</div>
+            <div class="mt-3.5 flex flex-wrap gap-2">${toolChips}</div>
           </div>
-          <div class="rounded-2xl border-2 border-ink bg-ink text-snow p-5">
+          <div class="rounded-2xl bg-obsidian text-white p-6">
             <p class="font-pill font-bold text-xs uppercase tracking-wider text-lime">What AI does</p>
-            <p class="mt-2 text-[15px] leading-relaxed text-snow/90">${stage.aiDoes}</p>
+            <p class="mt-2.5 text-[15px] leading-relaxed text-white/85">${stage.aiDoes}</p>
           </div>
-          <div class="rounded-2xl border-2 border-ink bg-lime p-5">
+          <div class="rounded-2xl bg-lime text-ink p-6">
             <p class="font-pill font-bold text-xs uppercase tracking-wider text-ink">My call</p>
-            <p class="mt-2 text-[15px] font-medium leading-relaxed text-ink">${stage.myCall}</p>
+            <p class="mt-2.5 text-[15px] font-medium leading-relaxed text-ink">${stage.myCall}</p>
           </div>
         `;
       }
 
       /* =====================================================================
-         7. PROCEDURAL INTERLOCKING SVG GEARS (36, 12, 9 TEETH)
+         8. PROCEDURAL INTERLOCKING SVG GEARS (36, 12, 9 TEETH)
          ===================================================================== */
       function buildGearPath(teeth, outerR, innerR, holeR) {
         const step = (Math.PI * 2) / teeth;
@@ -1654,7 +1948,7 @@
       }
 
       /* =====================================================================
-         8. CONTACT CHANNEL ROW & NAVIGATION SCROLL SPY
+         9. CONTACT CHANNEL FROSTED-GLASS PILLS & ADAPTIVE NAVBAR SCROLL SPY
          ===================================================================== */
       function renderContactChannels() {
         const container = document.getElementById('contact-channels');
@@ -1665,21 +1959,21 @@
           const isLive = ch.ready && Boolean(LINKS[ch.urlKey]);
           const label = isLive ? ch.label : ch.soonLabel;
           const classes = isLive
-            ? 'brutal-btn inline-flex items-center gap-2 bg-snow text-ink hover:bg-lime px-5 py-2.5 text-sm'
-            : 'brutal-btn inline-flex items-center gap-2 bg-ink text-lime border-dashed px-5 py-2.5 text-sm';
+            ? 'glass-pill on-loud inline-flex items-center gap-2 rounded-full px-6 py-3 font-display font-bold text-sm text-white hover:border-lime hover:-translate-y-0.5 cursor-pointer'
+            : 'glass-pill on-loud inline-flex items-center gap-2 rounded-full px-6 py-3 font-display font-semibold text-sm text-white/80 border-dashed hover:border-lime cursor-pointer';
           const el = createChannelElement(ch, classes, `${renderIcon(ch.icon, 'w-4 h-4')}<span>${label}</span>`);
           container.appendChild(el);
         });
 
         const emailA = document.createElement('a');
         emailA.href = `mailto:${LINKS.email}`;
-        emailA.className = 'brutal-btn inline-flex items-center gap-2 bg-lime text-ink hover:bg-snow px-5 py-2.5 text-sm';
+        emailA.className = 'action-pill on-loud bg-lime text-ink border-transparent hover:bg-white px-6 py-3 text-sm font-display font-extrabold';
         emailA.innerHTML = `${renderIcon('mail', 'w-4 h-4')}<span>Email Me</span>`;
         container.appendChild(emailA);
 
         const copyEmailBtn = document.createElement('button');
         copyEmailBtn.type = 'button';
-        copyEmailBtn.className = 'brutal-btn inline-flex items-center gap-2 bg-ink text-snow hover:bg-lime hover:text-ink px-5 py-2.5 text-sm';
+        copyEmailBtn.className = 'glass-pill on-loud inline-flex items-center gap-2 rounded-full px-6 py-3 font-display font-bold text-sm text-white hover:border-lime hover:-translate-y-0.5 cursor-pointer';
         copyEmailBtn.innerHTML = `${renderIcon('mail', 'w-4 h-4')}<span>Copy Email</span>`;
         copyEmailBtn.addEventListener('click', () => {
           copyTextToClipboard(LINKS.email, `Email copied: ${LINKS.email}`);
@@ -1687,9 +1981,22 @@
         container.appendChild(copyEmailBtn);
       }
 
+      function updateNavContrast() {
+        const nav = document.getElementById('site-nav');
+        if (!nav) return;
+        const navMid = nav.getBoundingClientRect().top + nav.getBoundingClientRect().height / 2;
+        const hero = document.getElementById('hero');
+        const contact = document.getElementById('contact');
+        const onHero = hero ? (hero.getBoundingClientRect().top <= navMid && hero.getBoundingClientRect().bottom >= navMid) : false;
+        const onContact = contact ? (contact.getBoundingClientRect().top <= navMid && contact.getBoundingClientRect().bottom >= navMid) : false;
+        const onLoud = onHero || onContact;
+        nav.classList.toggle('nav-on-loud', onLoud);
+        nav.classList.toggle('nav-on-light', !onLoud);
+      }
+
       function initScrollSpyAndMarkers() {
         const navLinks = Array.from(document.querySelectorAll('#site-nav a[data-nav]'));
-        const sectionIds = ['hero', 'work', 'toolbox', 'about', 'contact'];
+        const sectionIds = ['hero', 'work', 'toolbox', 'process', 'about', 'contact'];
         const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
 
         if ('IntersectionObserver' in window) {
@@ -1712,26 +2019,25 @@
                 markerObserver.unobserve(entry.target);
               }
             });
-          }, { threshold: 0.2 });
+          }, { threshold: 0.18 });
 
           document.querySelectorAll('section, footer').forEach((sec) => markerObserver.observe(sec));
         } else {
           document.querySelectorAll('section, footer').forEach((sec) => sec.classList.add('in-view'));
         }
+
+        updateNavContrast();
       }
 
       /* =====================================================================
-         9. MOTION PAUSE TOGGLE & ANIMATION LOOP
+         10. MOTION PAUSE TOGGLE & ANIMATION LOOP
          ===================================================================== */
       function syncMotionUI() {
         const toggle = document.getElementById('motion-toggle');
         const label = document.getElementById('motion-label');
-        const dot = document.getElementById('motion-dot');
         document.documentElement.classList.toggle('motion-paused', appState.motionPaused);
         if (toggle) toggle.setAttribute('aria-pressed', String(appState.motionPaused));
         if (label) label.textContent = appState.motionPaused ? 'Resume motion' : 'Pause motion';
-        if (dot) dot.classList.toggle('bg-snow', appState.motionPaused);
-        if (dot) dot.classList.toggle('bg-lime', !appState.motionPaused);
       }
 
       let lastFrameTime = performance.now();
@@ -1739,14 +2045,14 @@
         const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
         lastFrameTime = now;
         if (!appState.motionPaused && !appState.orbitHovered) {
-          appState.orbitAngle += dt * 0.22;
+          appState.orbitAngle += dt * 0.28;
           positionOrbitNodes();
         }
         requestAnimationFrame(tick);
       }
 
       /* =====================================================================
-         10. INITIALIZE ONCE
+         11. BOOT
          ===================================================================== */
       function boot() {
         bindGlassGlow();
@@ -1760,7 +2066,7 @@
         initScrollSpyAndMarkers();
         syncMotionUI();
 
-        document.querySelectorAll('#role-pills button[data-jump-project]').forEach((btn) => {
+        document.querySelectorAll('[data-jump-project]').forEach((btn) => {
           btn.addEventListener('click', () => jumpToProject(btn.dataset.jumpProject));
         });
 
@@ -1786,10 +2092,13 @@
         }
 
         window.addEventListener('scroll', () => {
+          updateNavContrast();
           if (!appState.motionPaused) {
             applyGearTransforms(window.scrollY * 0.08 + appState.gearClickOffset);
           }
         }, { passive: true });
+
+        window.addEventListener('resize', updateNavContrast, { passive: true });
 
         requestAnimationFrame(tick);
       }
