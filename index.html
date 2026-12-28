@@ -1362,6 +1362,7 @@
         linkedinReady: false,
         telegram: 'https://t.me/telepulsef',
         telegramReady: true,
+        telepulseMiniApp: 'https://t.me/Sharpfelixbot?startapp=explore',
         safishaLive: 'https://safisha-africa.vercel.app',
         safishaApk: 'https://safisha-africa.vercel.app/Safisha-Africa.apk',
         umojaLive: 'https://umoja-staging.onrender.com/',
@@ -1548,13 +1549,32 @@
           approach: 'Clean role flows, integer-KES checkout, and real-time order updates built for Kenyan phones.',
           tags: ['Kotlin', 'Compose', 'M-Pesa', 'Vercel'],
           liveUrl: LINKS.safishaLive,
-          liveReady: true,
+          liveReady: false,
           apkUrl: LINKS.safishaApk,
           apkLabel: 'Download APK (v2.0.8)',
           repoUrl: '',
           repoReady: false,
-          repoToast: 'Private repo — tap Open Live or Download APK.',
+          repoToast: 'Private repo — tap Download APK.',
           icon: 'sparkles'
+        },
+        {
+          id: 'telepulse',
+          name: 'TelePulse',
+          status: 'LIVE • MINI APP',
+          bannerBg: 'linear-gradient(155deg, #0E131F 0%, #229ED9 100%)',
+          bannerGlyph: 'TELEPULSE',
+          bannerSub: 'TELEGRAM',
+          headline: 'Forex, Gold & Crypto updates & XAU/USD setups',
+          whatItIs: 'A live Telegram Mini App and channel publishing platform delivering real-time Forex, Gold & Crypto market updates and XAU/USD trade setups.',
+          approach: 'Serverless Vercel architecture, live market data feeds, multi-channel publishing, and a smooth in-Telegram Mini App experience.',
+          tags: ['Node.js', 'Telegram', 'XAU/USD', 'Vercel'],
+          liveUrl: LINKS.telepulseMiniApp,
+          liveReady: true,
+          liveLabel: 'Open Mini App',
+          liveIcon: 'send',
+          repoUrl: '',
+          repoReady: false,
+          icon: 'send'
         },
         {
           id: 'payments-expert',
@@ -1879,7 +1899,7 @@
           card.id = `shelf-tab-${project.id}`;
           card.setAttribute('aria-selected', String(project.id === appState.activeProjectId));
           card.setAttribute('aria-controls', 'project-story');
-          card.className = 'shelf-card shrink-0 snap-start w-[238px] sm:w-[228px] lg:flex-1 lg:min-w-[198px] overflow-hidden text-left flex flex-col';
+          card.className = 'shelf-card shrink-0 snap-start w-[238px] sm:w-[228px] lg:flex-1 lg:min-w-[172px] overflow-hidden text-left flex flex-col';
           const shortStatus = project.status.split('•')[0].trim();
           card.innerHTML = `
             <div class="w-full h-20 px-4 py-3 flex flex-col justify-between text-white" style="background:${project.bannerBg}">
@@ -1962,7 +1982,7 @@
           liveA.target = '_blank';
           liveA.rel = 'noopener noreferrer';
           liveA.className = 'action-pill bg-loud text-white border-transparent px-5 py-2.5 text-sm';
-          liveA.innerHTML = `${renderIcon('globe', 'w-4 h-4')}<span>Open Live</span>`;
+          liveA.innerHTML = `${renderIcon(project.liveIcon || 'globe', 'w-4 h-4')}<span>${project.liveLabel || 'Open Live'}</span>`;
           actions.appendChild(liveA);
         }
 
