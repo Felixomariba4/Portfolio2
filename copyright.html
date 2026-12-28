@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Copyright policy for Felix Nyakwara Omariba — source code, apps, APIs, private posts, photos, and portfolio rights." />
+  <meta name="theme-color" content="#F42902" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Felix Nyakwara Omariba" />
+  <meta property="og:title" content="Copyright — Felix Nyakwara Omariba" />
+  <meta property="og:description" content="Look all you like. Ask before you use it. Copyright protects Felix Omariba's source code, apps, private posts, and original builds." />
+  <meta property="og:url" content="https://omariba.vercel.app/copyright" />
+  <meta property="og:image" content="https://omariba.vercel.app/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Copyright — Felix Nyakwara Omariba" />
+  <meta name="twitter:description" content="Look all you like. Ask before you use it." />
+  <meta name="twitter:image" content="https://omariba.vercel.app/og-preview.png" />
+  <title>Copyright — Felix Nyakwara Omariba</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F42902'/%3E%3Cpath d='M16 18h18v7H24v5h8v6h-8v10h-8V18zm22 0h8l8 16V18h7v28h-7l-9-17v17h-7V18z' fill='%23FFFFFF'/%3E%3Ccircle cx='50' cy='15' r='5' fill='%23C9FB06'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fredoka:wght@500;600;700&family=Mona+Sans:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            loud: '#F42902',
+            snow: '#FDFDFF',
+            warm: '#F5F5F2',
+            lime: '#C9FB06',
+            ink: '#111111',
+            obsidian: '#0E0E10'
+          },
+          fontFamily: {
+            display: ['"Mona Sans"', 'system-ui', 'sans-serif'],
+            pill: ['"Fredoka"', 'system-ui', 'sans-serif'],
+            body: ['"Archivo"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --loud: #F42902;
+      --snow: #FDFDFF;
+      --lime: #C9FB06;
+      --ink: #111111;
+      --obsidian: #0E0E10;
+      --grid-line-loud: rgba(255, 255, 255, 0.13);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--snow);
+      color: var(--ink);
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Archivo", system-ui, -apple-system, sans-serif;
+      background-color: var(--snow);
+      color: var(--ink);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bg-loud-grid {
+      background-color: var(--loud);
+      background-image:
+        linear-gradient(to right, var(--grid-line-loud) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line-loud) 1px, transparent 1px);
+      background-size: 56px 56px;
+      background-position: center top;
+    }
+
+    .glass-nav {
+      border-radius: 9999px;
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      backdrop-filter: blur(18px) saturate(170%);
+      background: rgba(17, 17, 17, 0.86);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 16px 36px rgba(17, 17, 17, 0.24);
+    }
+
+    .nav-link {
+      font-family: "Fredoka", system-ui, sans-serif;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.94);
+      border: 1px solid transparent;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+
+    .nav-link:hover {
+      background-color: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+    }
+
+    .marker-path {
+      fill: none;
+      stroke: var(--lime);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: var(--len, 420);
+      stroke-dashoffset: var(--len, 420);
+      animation: markerDraw 920ms cubic-bezier(0.22, 1, 0.36, 1) 180ms forwards;
+    }
+
+    @keyframes markerDraw {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .on-loud:focus-visible {
+      outline: 3px solid var(--lime);
+      outline-offset: 3px;
+    }
+
+    #toast-region {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: calc(100vw - 32px);
+    }
+
+    #toast-region.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .marker-path { animation: none; stroke-dashoffset: 0; }
+    }
+  </style>
+</head>
+<body class="bg-snow text-ink font-body selection:bg-lime selection:text-ink">
+
+  <!-- Sticky Smoked-Glass Navbar -->
+  <header class="fixed top-3.5 left-0 right-0 z-50 px-3 sm:px-4 pointer-events-none">
+    <nav aria-label="Primary navigation" class="glass-nav pointer-events-auto mx-auto flex w-fit max-w-full items-center gap-0.5 sm:gap-1.5 px-2 py-1.5 sm:px-3 sm:py-2">
+      <a href="/" aria-label="Back to main portfolio" class="nav-link inline-flex items-center justify-center rounded-full px-2.5 sm:px-3 py-1.5 whitespace-nowrap">
+        <svg aria-hidden="true" class="w-6 h-5 sm:w-7 sm:h-5" viewBox="0 0 42 28" fill="none">
+          <path d="M2 3h16v5H9v4h7v5H9v8H2V3z" fill="currentColor"/>
+          <path d="M21 3h6.8L35 16.5V3h6v22h-6.6L27 11.2V25h-6V3z" fill="currentColor"/>
+        </svg>
+      </a>
+      <a href="/#work" class="nav-link rounded-full px-2.5 sm:px-3.5 py-1.5 text-[12px] sm:text-[14px] whitespace-nowrap">Work</a>
+      <a href="/#toolbox" class="nav-link rounded-full px-2.5 sm:px-3.5 py-1.5 text-[12px] sm:text-[14px] whitespace-nowrap">Toolbox</a>
+      <a href="/#process" class="nav-link rounded-full px-2.5 sm:px-3.5 py-1.5 text-[12px] sm:text-[14px] whitespace-nowrap">Process</a>
+      <a href="/#about" class="nav-link rounded-full px-2.5 sm:px-3.5 py-1.5 text-[12px] sm:text-[14px] whitespace-nowrap">About</a>
+      <a href="#contact" class="nav-link rounded-full px-2.5 sm:px-3.5 py-1.5 text-[12px] sm:text-[14px] whitespace-nowrap">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="bg-snow pt-32 pb-20 sm:pt-36 sm:pb-24 px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-5xl text-center">
+        <h1 class="font-display font-black text-loud tracking-[-0.04em] leading-[0.94] text-[clamp(2.4rem,6.8vw,4.9rem)]">
+          <span class="block">Look all you like. Ask</span>
+          <span class="block">before you <span class="relative inline-block">use it.<svg aria-hidden="true" class="w-full h-4 sm:h-5 -mt-1 overflow-visible" viewBox="0 0 220 24" preserveAspectRatio="none"><path class="marker-path" style="--len:240" stroke-width="6.5" d="M4 13 C68 6, 148 5, 216 10" /><path class="marker-path" style="--len:160" stroke-width="5.5" d="M42 20 C96 15, 162 14, 212 17" /></svg></span></span>
+        </h1>
+
+        <p class="mx-auto mt-7 max-w-xl text-[15px] sm:text-[17px] font-medium leading-relaxed text-[#111111]">
+          Copyright protects my work from the moment I build it. Share the link with anyone. For anything else you need my written yes first, and nobody may show my work as their own.
+        </p>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-2 text-center">
+          <!-- Left Card: Mine -->
+          <div class="rounded-[28px] bg-loud text-white px-7 py-9 sm:px-10 sm:py-11">
+            <h2 class="font-display font-black text-3xl sm:text-4xl tracking-[-0.03em]">Mine</h2>
+            <ul class="mt-6">
+              <li class="border-t border-white/85 py-5 font-display font-bold text-base sm:text-[17px] leading-snug">
+                My source code, apps, APIs, private repos, and the FN Omariba brand
+              </li>
+              <li class="border-t border-white/85 py-5 font-display font-bold text-base sm:text-[17px] leading-snug">
+                My private posts, project write-ups, photos, and the look of this website
+              </li>
+              <li class="border-t border-white/85 py-5 font-display font-bold text-base sm:text-[17px] leading-snug">
+                Safisha Africa, Umoja PWA, DriveSync Kenya, Mkulima, and every original build shown here
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right Card: Ask me first -->
+          <div class="rounded-[28px] bg-lime text-[#0B0B0D] px-7 py-9 sm:px-10 sm:py-11">
+            <h2 class="font-display font-black text-3xl sm:text-4xl tracking-[-0.03em]">Ask me first</h2>
+            <ul class="mt-6">
+              <li class="border-t border-[#0B0B0D]/80 py-5 font-medium text-base sm:text-[17px] leading-snug">
+                To copy this website, my code, or any part of it
+              </li>
+              <li class="border-t border-[#0B0B0D]/80 py-5 font-medium text-base sm:text-[17px] leading-snug">
+                To repost, redistribute, sell, or modify my code and private posts
+              </li>
+              <li class="border-t border-[#0B0B0D]/80 py-5 font-medium text-base sm:text-[17px] leading-snug">
+                To reuse my photos, architecture, or project showcases anywhere else
+              </li>
+              <li class="border-t border-[#0B0B0D]/80 py-5 font-medium text-base sm:text-[17px] leading-snug">
+                To train AI on any of it
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="mx-auto mt-12 max-w-xl text-[15px] sm:text-[17px] font-medium leading-relaxed text-[#111111]">
+          Do you want to use something? Have you seen my work under another name? Tell me what it is and where.
+        </p>
+
+        <a href="#contact" id="write-to-me-btn" class="mt-6 inline-flex items-center justify-center rounded-full bg-loud text-white hover:bg-[#0B0B0D] px-9 py-4 font-display font-extrabold text-base sm:text-lg shadow-[0_12px_28px_rgba(244,41,2,0.26)] transition-all hover:-translate-y-0.5">
+          Write to me
+        </a>
+
+        <p class="mt-8 text-xs sm:text-sm font-medium text-[#111111]/75">
+          Last changed on 28 December 2026
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Matching Loud-Grid Contact Footer -->
+  <footer id="contact" class="bg-loud-grid text-white py-24 sm:py-28 px-4 sm:px-6 lg:px-8 relative overflow-x-clip">
+    <div class="mx-auto max-w-5xl text-center relative">
+      <div class="relative inline-block">
+        <h2 class="font-display font-black text-white tracking-[-0.045em] leading-[0.90] text-[clamp(3rem,9.8vw,6.8rem)]">
+          <span class="block">Got something</span>
+          <span class="block">worth</span>
+          <span class="block">building?</span>
+        </h2>
+
+        <svg aria-hidden="true" class="hidden md:block absolute -right-24 lg:-right-32 -bottom-4 w-24 h-28 lg:w-28 lg:h-32 overflow-visible" viewBox="0 0 110 120">
+          <path class="marker-path" style="--len:240" stroke-width="8.5" d="M12 52 C28 10, 96 6, 94 54 C92 84, 68 102, 42 108" />
+          <path class="marker-path" style="--len:80" stroke-width="8.5" d="M52 80 L40 109 L70 110" />
+        </svg>
+      </div>
+
+      <p class="mt-6 sm:mt-7 mx-auto max-w-xl text-[15px] sm:text-[18px] font-semibold leading-snug text-white/95">
+        I'm open to internships, attachments, and fintech or AI projects. Tell me what you're building and when you need it.
+      </p>
+
+      <div class="mt-10 sm:mt-12">
+        <a href="mailto:felixomariba026@gmail.com" class="inline-block font-display font-black text-[clamp(1.15rem,4.7vw,3.75rem)] tracking-[-0.03em] leading-none text-white border-b-[4px] sm:border-b-[5px] border-white pb-1.5 hover:text-lime hover:border-lime transition-colors break-all sm:break-normal on-loud">
+          felixomariba026@gmail.com
+        </a>
+      </div>
+
+      <div class="mt-9 sm:mt-10 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
+        <button type="button" id="copy-email-btn" class="on-loud rounded-full bg-white text-[#0B0B0D] hover:bg-lime px-8 sm:px-10 py-3.5 sm:py-4 font-display font-extrabold text-sm sm:text-base shadow-[0_12px_28px_rgba(0,0,0,0.16)] transition-all hover:-translate-y-0.5 cursor-pointer">
+          Copy email
+        </button>
+        <a href="https://wa.me/254187229847" target="_blank" rel="noopener noreferrer" class="on-loud inline-flex items-center justify-center rounded-full bg-lime text-[#0B0B0D] hover:bg-white px-8 sm:px-10 py-3.5 sm:py-4 font-display font-extrabold text-sm sm:text-base shadow-[0_12px_28px_rgba(0,0,0,0.16)] transition-all hover:-translate-y-0.5">
+          Message me on WhatsApp
+        </a>
+        <a href="https://github.com/Felixomariba4" target="_blank" rel="noopener noreferrer" class="on-loud inline-flex items-center justify-center rounded-full bg-white text-[#0B0B0D] hover:bg-lime px-8 sm:px-10 py-3.5 sm:py-4 font-display font-extrabold text-sm sm:text-base shadow-[0_12px_28px_rgba(0,0,0,0.16)] transition-all hover:-translate-y-0.5">
+          Explore GitHub
+        </a>
+      </div>
+
+      <div class="mt-16 sm:mt-20 pt-6 border-t border-white/25 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs sm:text-sm font-display font-bold text-white/95">
+        <a href="/" aria-label="Return to main portfolio" class="inline-flex items-center text-white hover:text-lime transition-colors on-loud">
+          <svg aria-hidden="true" class="w-8 h-6" viewBox="0 0 42 28" fill="none">
+            <path d="M2 3h16v5H9v4h7v5H9v8H2V3z" fill="currentColor"/>
+            <path d="M21 3h6.8L35 16.5V3h6v22h-6.6L27 11.2V25h-6V3z" fill="currentColor"/>
+          </svg>
+        </a>
+        <span>© 2026 Felix Nyakwara Omariba, Nairobi, Kenya. All rights reserved.</span>
+        <a href="https://safisha-africa.vercel.app" target="_blank" rel="noopener noreferrer" class="underline decoration-2 underline-offset-4 hover:text-lime transition-colors on-loud">Safisha Africa</a>
+        <a href="/" class="underline decoration-2 underline-offset-4 hover:text-lime transition-colors on-loud">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Toast Notification -->
+  <div id="toast-region" role="status" aria-live="polite" class="pointer-events-none">
+    <div class="flex items-center gap-2.5 rounded-full bg-obsidian border border-lime/60 px-5 py-2.5 text-white font-pill font-semibold text-sm shadow-[0_14px_34px_rgba(0,0,0,0.34)]">
+      <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-lime"></span>
+      <span id="toast-text">Copied!</span>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const EMAIL = 'felixomariba026@gmail.com';
+      let toastTimer = null;
+
+      function showToast(message) {
+        const region = document.getElementById('toast-region');
+        const text = document.getElementById('toast-text');
+        if (!region || !text) return;
+        text.textContent = message;
+        region.classList.add('is-visible');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          region.classList.remove('is-visible');
+        }, 3000);
+      }
+
+      const copyBtn = document.getElementById('copy-email-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(EMAIL);
+            } else {
+              throw new Error('Clipboard unavailable');
+            }
+          } catch {
+            const temp = document.createElement('textarea');
+            temp.value = EMAIL;
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            temp.remove();
+          }
+          showToast(`Email copied: ${EMAIL}`);
+        });
+      }
+
+      const writeBtn = document.getElementById('write-to-me-btn');
+      if (writeBtn) {
+        writeBtn.addEventListener('click', (event) => {
+          event.preventDefault();
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({
+            top: document.documentElement.scrollHeight,
+            behavior: reduced ? 'auto' : 'smooth'
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
