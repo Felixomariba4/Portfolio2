@@ -614,6 +614,32 @@
       transform: rotate(180deg);
     }
 
+    /* Journey AI slow-rhythm dance frames & equalizer bars */
+    .journey-dance-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      opacity: 0;
+      transition: opacity 1.3s ease-in-out;
+      will-change: opacity, transform;
+      pointer-events: none;
+    }
+
+    .journey-dance-frame.is-active {
+      opacity: 1;
+    }
+
+    .eq-bar {
+      width: 3px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #C9FB06;
+      transition: height 160ms ease;
+    }
+
     /* Speech bubble pop */
     @keyframes bubblePop {
       0% { transform: scale(0.94) translateY(4px); }
@@ -952,93 +978,97 @@
           The journey behind the code.
         </h2>
         <p class="mt-3 text-sm sm:text-base font-medium text-white/65">
-          How an IT student built payment rails, apps &amp; AI — told by Felix.
+          Nairobi to the world — Felix's story, in his own voice.
         </p>
 
-        <!-- Cinema Frame (Ready for Felix's AI Voiceover Film) -->
-        <div class="relative mx-auto mt-10 max-w-4xl aspect-video rounded-[28px] overflow-hidden border border-white/12 shadow-[0_24px_60px_rgba(0,0,0,0.55)] bg-gradient-to-b from-[#171720] to-[#0D0D12]">
-          <video id="journey-video" class="hidden w-full h-full object-cover bg-black" playsinline controls preload="metadata"></video>
+        <!-- 16:9 Slow-Rhythm AI Dance & Voiceover Cinema Player -->
+        <div class="relative mx-auto mt-10 max-w-4xl aspect-video rounded-[28px] overflow-hidden border border-white/12 shadow-[0_24px_60px_rgba(0,0,0,0.55)] bg-[#0B0B10]">
+          <audio id="journey-audio" src="journey-audio.mp4" preload="metadata"></audio>
 
-          <!-- Editorial Stage Poster (Shown Until Voiceover Video Is Attached) -->
-          <div id="journey-poster" class="relative w-full h-full flex items-center justify-center overflow-hidden select-none">
-            <!-- Split Headline -->
-            <div class="absolute inset-x-0 top-[14%] sm:top-[16%] flex items-center justify-between px-5 sm:px-12 font-display font-black text-[clamp(1.05rem,3.3vw,2.5rem)] tracking-[-0.035em] leading-none pointer-events-none z-10">
-              <span class="text-white">built to run</span>
-              <span class="text-[#5C9BFF]">at any scale</span>
+          <!-- 3 Cohesive AI Likeness Studio Dance Frames -->
+          <div id="journey-dance-stage" class="absolute inset-0 overflow-hidden will-change-transform">
+            <img src="felix-dance-1.jpg" alt="Felix Omariba studio portrait groove pose 1" class="journey-dance-frame is-active" data-dance-idx="0" />
+            <img src="felix-dance-2.jpg" alt="Felix Omariba studio portrait groove pose 2" class="journey-dance-frame" data-dance-idx="1" />
+            <img src="felix-dance-3.jpg" alt="Felix Omariba studio portrait groove pose 3" class="journey-dance-frame" data-dance-idx="2" />
+          </div>
+
+          <!-- Subtle Blue/Lime Studio Rim Glow + Bottom Readability Vignette -->
+          <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_50%,rgba(21,101,255,0.22),transparent_42%),radial-gradient(circle_at_88%_50%,rgba(201,251,6,0.14),transparent_40%),linear-gradient(to_top,rgba(5,5,8,0.88)_0%,rgba(5,5,8,0.18)_38%,transparent_72%)]"></div>
+
+          <!-- Live Synced Caption Line -->
+          <p id="journey-caption" class="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-20 sm:bottom-24 w-[90%] max-w-xl text-center font-display font-bold text-xs sm:text-[15px] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] transition-opacity duration-300 opacity-0">
+            Mambo! They call me Omariba — listen to my journey.
+          </p>
+
+          <!-- Center Acid-Lime Play CTA (Shown While Paused) -->
+          <button type="button" id="journey-play-btn" class="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2.5 rounded-full bg-lime text-[#0B0B0D] hover:bg-loud hover:text-white px-6 sm:px-8 py-3 sm:py-3.5 font-display font-extrabold text-sm sm:text-base shadow-[0_14px_34px_rgba(0,0,0,0.45)] transition-all hover:scale-105 cursor-pointer whitespace-nowrap">
+            <svg aria-hidden="true" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+            <span>Play it with sound</span>
+            <span class="rounded-full bg-[#0B0B0D]/15 px-2 py-0.5 text-[11px] font-bold">1:27</span>
+          </button>
+
+          <!-- Compact Playing Controls Bar (Reveals While Playing) -->
+          <div id="journey-controls" class="hidden absolute inset-x-3 sm:inset-x-5 bottom-3 sm:bottom-4 z-20 flex items-center gap-3 rounded-full bg-[#0B0B0F]/82 backdrop-blur-md border border-white/15 px-3.5 py-2 shadow-[0_12px_30px_rgba(0,0,0,0.5)]">
+            <button type="button" id="journey-toggle-btn" aria-label="Pause voiceover" class="shrink-0 inline-flex h-8 w-8 items-center justify-center rounded-full bg-lime text-[#0B0B0D] hover:bg-loud hover:text-white transition-colors cursor-pointer">
+              <svg id="journey-icon-pause" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7V5zm6 0h4v14h-4V5z"/></svg>
+              <svg id="journey-icon-play" class="hidden w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+            </button>
+
+            <div class="hidden sm:flex items-end gap-[3px] h-5 shrink-0" aria-hidden="true">
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
             </div>
 
-            <!-- Left Floating Mini Showcase Cards -->
-            <div aria-hidden="true" class="hidden sm:flex flex-col gap-3 absolute left-[6%] bottom-[16%] z-10">
-              <div class="w-16 h-20 rounded-xl bg-loud text-white p-2 flex flex-col justify-between shadow-lg -rotate-6">
-                <span class="w-4 h-4 rounded-full bg-lime self-end"></span>
-                <span class="font-display font-black text-[9px] leading-none text-left">SAFISHA</span>
-              </div>
-              <div class="w-20 h-14 rounded-xl bg-[#0B0B0D] border border-white/15 text-lime p-2 flex items-end shadow-lg rotate-3 translate-x-6">
-                <span class="font-display font-black text-[9px] leading-none">PAYMENTS</span>
-              </div>
-            </div>
+            <input type="range" id="journey-scrub" min="0" max="100" step="0.1" value="0" aria-label="Seek voiceover" class="flex-1 h-1.5 accent-[#C9FB06] cursor-pointer" />
 
-            <!-- Right Floating Mini Showcase Cards -->
-            <div aria-hidden="true" class="hidden sm:flex flex-col gap-3 absolute right-[6%] bottom-[16%] z-10">
-              <div class="w-20 h-14 rounded-xl bg-[#1B8A5A] text-white p-2 flex items-end shadow-lg -rotate-3 -translate-x-5">
-                <span class="font-display font-black text-[9px] leading-none">UMOJA</span>
-              </div>
-              <div class="w-16 h-20 rounded-xl bg-[#14532D] text-lime p-2 flex flex-col justify-between shadow-lg rotate-6 self-end">
-                <span class="text-[8px] font-bold">*384#</span>
-                <span class="font-display font-black text-[9px] leading-none text-left">MKULIMA</span>
-              </div>
-            </div>
+            <span id="journey-time" class="shrink-0 font-display font-bold text-[11px] sm:text-xs text-white/90 tabular-nums">0:00 / 1:27</span>
 
-            <!-- Center Portrait Frame -->
-            <div class="relative z-10 w-[34%] sm:w-[27%] aspect-square rounded-full border-[4px] sm:border-[6px] border-white/90 shadow-[0_20px_50px_rgba(0,0,0,0.45)] overflow-hidden bg-[#1D1D26] -translate-y-3 sm:-translate-y-4">
-              <img src="felix-portrait.jpg" alt="Felix Nyakwara Omariba" class="w-full h-full object-cover object-top" />
-            </div>
-
-            <!-- Bottom-Center Lime Play Button -->
-            <button type="button" id="journey-play-btn" class="absolute bottom-5 sm:bottom-8 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2.5 rounded-full bg-lime text-[#0B0B0D] hover:bg-loud hover:text-white px-6 sm:px-8 py-3 sm:py-3.5 font-display font-extrabold text-sm sm:text-base shadow-[0_14px_34px_rgba(0,0,0,0.40)] transition-all hover:scale-105 cursor-pointer whitespace-nowrap">
-              <svg aria-hidden="true" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
-              <span>Play it with sound</span>
-              <span class="rounded-full bg-[#0B0B0D]/15 px-2 py-0.5 text-[11px] font-bold">Voiceover soon</span>
+            <button type="button" id="journey-mute-btn" aria-label="Mute audio" class="shrink-0 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors cursor-pointer">
+              <svg id="journey-icon-vol" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg>
+              <svg id="journey-icon-muted" class="hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg>
             </button>
           </div>
         </div>
 
-        <!-- 4-Milestone Horizontal Timeline Row -->
+        <!-- 4-Milestone Horizontal Timeline Row (Matched to Voiceover) -->
         <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
           <button type="button" data-story-chapter="story-zetech" class="group border-t-2 border-white/15 hover:border-loud pt-5 flex items-start gap-3.5 bg-transparent cursor-pointer transition-colors text-left">
-            <span class="shrink-0 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-card border border-white/15 font-display font-black text-xs text-white group-hover:bg-lime group-hover:text-[#0B0B0D] transition-colors">ZU</span>
+            <span class="shrink-0 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-card border border-white/15 font-display font-black text-xs text-white group-hover:bg-lime group-hover:text-[#0B0B0D] transition-colors">22</span>
             <span>
-              <span class="block font-display font-extrabold text-base text-white leading-snug">Zetech University</span>
-              <span class="mt-1 block text-xs sm:text-sm font-medium text-white/60 leading-snug">BSc IT, Class of 2027</span>
+              <span class="block font-display font-extrabold text-base text-white leading-snug">Zetech (2022)</span>
+              <span class="mt-1 block text-xs sm:text-sm font-medium text-white/60 leading-snug">Where the journey started</span>
             </span>
           </button>
 
-          <button type="button" data-story-chapter="story-payments" class="group border-t-2 border-white/15 hover:border-loud pt-5 flex items-start gap-3.5 bg-transparent cursor-pointer transition-colors text-left">
-            <span class="shrink-0 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0C172A] border border-white/15 font-display font-black text-xs text-lime">PAY</span>
-            <span>
-              <span class="block font-display font-extrabold text-base text-white leading-snug">Payment Systems</span>
-              <span class="mt-1 block text-xs sm:text-sm font-medium text-white/60 leading-snug">M-Pesa, Paystack, Flutterwave &amp; Stripe</span>
-            </span>
-          </button>
-
-          <button type="button" data-story-chapter="story-builds" class="group border-t-2 border-white/15 hover:border-loud pt-5 flex items-start gap-3.5 bg-transparent cursor-pointer transition-colors text-left">
+          <button type="button" data-story-chapter="story-ai" class="group border-t-2 border-white/15 hover:border-loud pt-5 flex items-start gap-3.5 bg-transparent cursor-pointer transition-colors text-left">
             <span class="shrink-0 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-loud font-display font-black text-xs text-white">AI</span>
             <span>
-              <span class="block font-display font-extrabold text-base text-white leading-snug">Open-Source &amp; PWAs</span>
-              <span class="mt-1 block text-xs sm:text-sm font-medium text-white/60 leading-snug">Umoja, DriveSync AI &amp; Mkulima</span>
+              <span class="block font-display font-extrabold text-base text-white leading-snug">AI &amp; Remote Gigs</span>
+              <span class="mt-1 block text-xs sm:text-sm font-medium text-white/60 leading-snug">Pivoted, learned &amp; adapted</span>
             </span>
           </button>
 
-          <button type="button" data-story-chapter="story-safisha" class="group border-t-2 border-white/15 hover:border-loud pt-5 flex items-start gap-3.5 bg-transparent cursor-pointer transition-colors text-left">
-            <span class="shrink-0 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#1B8A5A] font-display font-black text-xs text-lime">SA</span>
+          <button type="button" data-story-chapter="story-fullstack" class="group border-t-2 border-white/15 hover:border-loud pt-5 flex items-start gap-3.5 bg-transparent cursor-pointer transition-colors text-left">
+            <span class="shrink-0 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0C172A] border border-white/15 font-display font-black text-xs text-lime">PAY</span>
             <span>
-              <span class="block font-display font-extrabold text-base text-white leading-snug">Safisha Africa</span>
-              <span class="mt-1 block text-xs sm:text-sm font-medium text-white/60 leading-snug">Founder &amp; Lead, Today</span>
+              <span class="block font-display font-extrabold text-base text-white leading-snug">Full-Stack &amp; Payments</span>
+              <span class="mt-1 block text-xs sm:text-sm font-medium text-white/60 leading-snug">Web dev, apps &amp; all payment rails</span>
+            </span>
+          </button>
+
+          <button type="button" data-story-chapter="story-global" class="group border-t-2 border-white/15 hover:border-loud pt-5 flex items-start gap-3.5 bg-transparent cursor-pointer transition-colors text-left">
+            <span class="shrink-0 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#1B8A5A] font-display font-black text-xs text-lime">KE</span>
+            <span>
+              <span class="block font-display font-extrabold text-base text-white leading-snug">Nairobi to the World</span>
+              <span class="mt-1 block text-xs sm:text-sm font-medium text-white/60 leading-snug">Precision in code, global stage</span>
             </span>
           </button>
         </div>
 
-        <!-- Expandable Read The Story Summary -->
+        <!-- Expandable Read The Story Summary (Summarized Directly From Voiceover) -->
         <details id="journey-story-details" class="mx-auto mt-10 max-w-2xl text-center">
           <summary class="inline-flex items-center gap-2 font-display font-extrabold text-base sm:text-lg text-white border-b-2 border-lime pb-0.5 hover:text-lime transition-colors">
             <span>Read the story</span>
@@ -1046,33 +1076,29 @@
           </summary>
 
           <div class="mt-8 space-y-6 text-[15px] sm:text-base leading-relaxed text-white/80">
-            <p>
-              Yo! I'm Felix Omariba. Kila engineer huanza mahali. <span class="text-white/50">(Every engineer starts somewhere.)</span>
+            <p class="font-semibold text-white">
+              Mambo! I'm Felix Omariba. Every journey starts from the ground floor up.
             </p>
 
             <div id="story-zetech">
-              <h3 class="font-display font-extrabold text-lg text-white">Zetech University</h3>
-              <p class="mt-1">Started with IT fundamentals — learning how systems, databases, and networks actually work.</p>
+              <h3 class="font-display font-extrabold text-lg text-white">Zetech (2022)</h3>
+              <p class="mt-1">Started at Zetech in 2022. The road wasn't smooth, but it taught me to pivot and adapt.</p>
             </div>
 
-            <div id="story-payments">
-              <h3 class="font-display font-extrabold text-lg text-white">Payment Systems</h3>
-              <p class="mt-1">Mastered real money rails: M-Pesa Daraja, Paystack, Flutterwave, Stripe, cards, and USSD with exact math.</p>
+            <div id="story-ai">
+              <h3 class="font-display font-extrabold text-lg text-white">AI &amp; Remote Gigs</h3>
+              <p class="mt-1">Moved into AI training, remote gigs, and early ideas before locking in on software engineering.</p>
             </div>
 
-            <div id="story-builds">
-              <h3 class="font-display font-extrabold text-lg text-white">Open-Source &amp; PWAs</h3>
-              <p class="mt-1">Shipped Umoja PWA, Mkulima, and DriveSync Kenya to solve real local problems on real phones.</p>
+            <div id="story-fullstack">
+              <h3 class="font-display font-extrabold text-lg text-white">Full-Stack &amp; Payments</h3>
+              <p class="mt-1">Building websites, apps, and payment integrations from scratch — resilience in my blood, precision in my code.</p>
             </div>
 
-            <div id="story-safisha">
-              <h3 class="font-display font-extrabold text-lg text-white">Safisha Africa</h3>
-              <p class="mt-1">And sasa hivi? <span class="text-white/50">(Right now?)</span> Leading Safisha Africa — connecting households, shops, and riders seamlessly.</p>
+            <div id="story-global">
+              <h3 class="font-display font-extrabold text-lg text-white">Nairobi to the World</h3>
+              <p class="mt-1">Every challenge is a lesson, every failure is fuel. Still building, never stopping — Nairobi to the world. Peace.</p>
             </div>
-
-            <p class="pt-2 font-semibold text-white">
-              Still building. Still shipping. So… twende kazi! <span class="text-white/50 font-normal">(Let's get to work!)</span>
-            </p>
           </div>
         </details>
       </div>
@@ -2362,26 +2388,205 @@
           });
         }
 
-        const journeyPlayBtn = document.getElementById('journey-play-btn');
-        const journeyVideo = document.getElementById('journey-video');
-        const journeyPoster = document.getElementById('journey-poster');
-        const journeyDetails = document.getElementById('journey-story-details');
-        if (journeyPlayBtn) {
-          journeyPlayBtn.addEventListener('click', () => {
-            if (journeyVideo && journeyVideo.getAttribute('src')) {
-              if (journeyPoster) journeyPoster.classList.add('hidden');
-              journeyVideo.classList.remove('hidden');
-              journeyVideo.play().catch(() => {});
-            } else {
-              if (journeyDetails) {
-                journeyDetails.open = true;
-                journeyDetails.scrollIntoView({ behavior: appState.motionPaused ? 'auto' : 'smooth', block: 'center' });
-              }
-              showToast('Voiceover video coming soon — story opened below!');
-            }
-          });
-        }
+        const initJourneyPlayer = () => {
+          const audio = document.getElementById('journey-audio');
+          const stage = document.getElementById('journey-dance-stage');
+          const frames = Array.from(document.querySelectorAll('.journey-dance-frame'));
+          const playBtn = document.getElementById('journey-play-btn');
+          const controls = document.getElementById('journey-controls');
+          const toggleBtn = document.getElementById('journey-toggle-btn');
+          const iconPause = document.getElementById('journey-icon-pause');
+          const iconPlay = document.getElementById('journey-icon-play');
+          const scrub = document.getElementById('journey-scrub');
+          const timeEl = document.getElementById('journey-time');
+          const muteBtn = document.getElementById('journey-mute-btn');
+          const iconVol = document.getElementById('journey-icon-vol');
+          const iconMuted = document.getElementById('journey-icon-muted');
+          const captionEl = document.getElementById('journey-caption');
+          const eqBars = Array.from(document.querySelectorAll('.eq-bar'));
+          if (!audio || !stage || frames.length === 0) return;
 
+          const CAPTIONS = [
+            { t: 0, text: 'Mambo! They call me Omariba — listen to my journey.' },
+            { t: 10, text: 'Started at Zetech in 2022 — the road wasn\'t smooth.' },
+            { t: 18, text: 'Pivoted into AI training, remote gigs, and web development.' },
+            { t: 28, text: 'Always on the grind, eyes on the clock.' },
+            { t: 40, text: 'Building websites from scratch, learning every stack.' },
+            { t: 52, text: 'Nairobi tech scene is where I make my mark.' },
+            { t: 62, text: 'Resilience in my blood, precision in my code.' },
+            { t: 74, text: 'Keep building, keep coding — big things coming soon.' },
+            { t: 80, text: 'Nairobi to the world. Peace.' }
+          ];
+
+          const fmt = (sec) => {
+            const s = Math.max(0, Math.floor(sec || 0));
+            return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+          };
+
+          let audioCtx = null;
+          let analyser = null;
+          let freqData = null;
+          let rafId = null;
+          let poseTimer = null;
+          let activePose = 0;
+
+          const setupAnalyser = () => {
+            if (analyser) return;
+            try {
+              const Ctx = window.AudioContext || window.webkitAudioContext;
+              if (!Ctx) return;
+              audioCtx = new Ctx();
+              const src = audioCtx.createMediaElementSource(audio);
+              analyser = audioCtx.createAnalyser();
+              analyser.fftSize = 64;
+              analyser.smoothingTimeConstant = 0.88;
+              src.connect(analyser);
+              analyser.connect(audioCtx.destination);
+              freqData = new Uint8Array(analyser.frequencyBinCount);
+            } catch {
+              analyser = null;
+            }
+          };
+
+          const setActivePose = (idx) => {
+            activePose = idx % frames.length;
+            frames.forEach((f, i) => f.classList.toggle('is-active', i === activePose));
+          };
+
+          const startPoseCycle = () => {
+            if (poseTimer) return;
+            // Intentionally slow, relaxed 2.8s rhythm with 1.3s silky crossfade
+            poseTimer = setInterval(() => {
+              if (!audio.paused && !appState.motionPaused) {
+                setActivePose(activePose + 1);
+              }
+            }, 2800);
+          };
+
+          const stopPoseCycle = () => {
+            if (poseTimer) {
+              clearInterval(poseTimer);
+              poseTimer = null;
+            }
+          };
+
+          const updateCaptionAndTime = () => {
+            const cur = audio.currentTime || 0;
+            const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 87;
+            if (scrub) scrub.value = String((cur / dur) * 100);
+            if (timeEl) timeEl.textContent = `${fmt(cur)} / ${fmt(dur)}`;
+            if (captionEl) {
+              let line = CAPTIONS[0].text;
+              for (let i = 0; i < CAPTIONS.length; i++) {
+                if (cur >= CAPTIONS[i].t) line = CAPTIONS[i].text;
+              }
+              if (captionEl.textContent !== line) captionEl.textContent = line;
+            }
+          };
+
+          const animateGroove = (now) => {
+            if (audio.paused) {
+              stage.style.transform = 'translate3d(0,0,0) scale(1)';
+              eqBars.forEach((b) => { b.style.height = '5px'; });
+              rafId = null;
+              return;
+            }
+
+            let bass = 0;
+            if (analyser && freqData) {
+              analyser.getByteFrequencyData(freqData);
+              bass = (freqData[0] + freqData[1] + freqData[2] + freqData[3]) / (4 * 255);
+            }
+
+            if (!appState.motionPaused) {
+              const t = now * 0.001;
+              // Slow, smooth 0.38 Hz sway + gentle clamped bass bounce
+              const swayX = Math.sin(t * 2.38) * (4.5 + bass * 3.5);
+              const bounceY = Math.abs(Math.sin(t * 1.19)) * (-2.5 - bass * 4.5);
+              const scale = 1.02 + Math.sin(t * 2.38) * 0.008 + bass * 0.022;
+              const rot = Math.sin(t * 1.19) * 0.65;
+              stage.style.transform = `translate3d(${swayX.toFixed(2)}px, ${bounceY.toFixed(2)}px, 0) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(2)}deg)`;
+            } else {
+              stage.style.transform = 'translate3d(0,0,0) scale(1)';
+            }
+
+            eqBars.forEach((bar, i) => {
+              const raw = analyser && freqData ? freqData[i * 2 + 1] / 255 : (0.35 + 0.3 * Math.sin(now * 0.006 + i));
+              bar.style.height = `${Math.max(4, Math.min(18, Math.round(raw * 18)))}px`;
+            });
+
+            updateCaptionAndTime();
+            rafId = requestAnimationFrame(animateGroove);
+          };
+
+          const syncPlayerUI = (playing) => {
+            if (playBtn) playBtn.classList.toggle('hidden', playing);
+            if (controls) controls.classList.toggle('hidden', !playing);
+            if (iconPause) iconPause.classList.toggle('hidden', !playing);
+            if (iconPlay) iconPlay.classList.toggle('hidden', playing);
+            if (captionEl) captionEl.classList.toggle('opacity-0', !playing);
+          };
+
+          const startPlayback = async () => {
+            setupAnalyser();
+            try {
+              if (audioCtx && audioCtx.state === 'suspended') await audioCtx.resume();
+            } catch {}
+            try {
+              await audio.play();
+              syncPlayerUI(true);
+              startPoseCycle();
+              if (!rafId) rafId = requestAnimationFrame(animateGroove);
+            } catch {
+              showToast('Tap play again to allow audio playback.');
+            }
+          };
+
+          const pausePlayback = () => {
+            audio.pause();
+            stopPoseCycle();
+            if (iconPause) iconPause.classList.add('hidden');
+            if (iconPlay) iconPlay.classList.remove('hidden');
+          };
+
+          if (playBtn) playBtn.addEventListener('click', startPlayback);
+          if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+              if (audio.paused) startPlayback();
+              else pausePlayback();
+            });
+          }
+
+          if (scrub) {
+            scrub.addEventListener('input', () => {
+              const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 87;
+              audio.currentTime = (Number(scrub.value) / 100) * dur;
+              updateCaptionAndTime();
+            });
+          }
+
+          if (muteBtn) {
+            muteBtn.addEventListener('click', () => {
+              audio.muted = !audio.muted;
+              if (iconVol) iconVol.classList.toggle('hidden', audio.muted);
+              if (iconMuted) iconMuted.classList.toggle('hidden', !audio.muted);
+            });
+          }
+
+          audio.addEventListener('ended', () => {
+            stopPoseCycle();
+            setActivePose(0);
+            syncPlayerUI(false);
+            audio.currentTime = 0;
+            updateCaptionAndTime();
+          });
+
+          audio.addEventListener('loadedmetadata', updateCaptionAndTime);
+        };
+
+        initJourneyPlayer();
+
+        const journeyDetails = document.getElementById('journey-story-details');
         document.querySelectorAll('[data-story-chapter]').forEach((btn) => {
           btn.addEventListener('click', () => {
             if (journeyDetails) journeyDetails.open = true;
