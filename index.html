@@ -10,7 +10,8 @@
   <meta property="og:site_name" content="Felix Nyakwara Omariba" />
   <meta property="og:title" content="Felix Nyakwara Omariba — Full-Stack Fintech &amp; AI Engineer" />
   <meta property="og:description" content="Full-Stack Fintech &amp; AI Engineer in Ruiru / Nairobi, Kenya (Zetech Class of 2027). Building M-Pesa Daraja systems, multi-role PWAs, and Kenyan road AI." />
-  <meta property="og:image" content="https://raw.githubusercontent.com/Felixomariba4/Portfolio2/main/og-preview.png" />
+  <meta property="og:url" content="https://felix-omariba.vercel.app" />
+  <meta property="og:image" content="https://felix-omariba.vercel.app/og-preview.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/png" />
@@ -18,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Felix Nyakwara Omariba — Full-Stack Fintech &amp; AI Engineer" />
   <meta name="twitter:description" content="Full-Stack Fintech &amp; AI Engineer in Ruiru / Nairobi, Kenya (Zetech Class of 2027). Building M-Pesa Daraja systems, multi-role PWAs, and Kenyan road AI." />
-  <meta name="twitter:image" content="https://raw.githubusercontent.com/Felixomariba4/Portfolio2/main/og-preview.png" />
+  <meta name="twitter:image" content="https://felix-omariba.vercel.app/og-preview.png" />
   <title>Felix Nyakwara Omariba — Full-Stack Fintech &amp; AI Engineer</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F42902' stroke='%23111111' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial Black,sans-serif' font-size='28' font-weight='900' fill='%23C9FB06'%3EFN.%3C/text%3E%3C/svg%3E" />
 
@@ -917,14 +918,16 @@
          1. SINGLE SOURCE OF TRUTH FOR ALL LINKS
          ===================================================================== */
       const LINKS = {
-        website: 'https://fello-pdq0.netlify.app',
+        website: 'https://felix-omariba.vercel.app',
         github: 'https://github.com/Felixomariba4',
         facebook: 'https://www.facebook.com/felix.omariba.647184',
+        email: 'felixomariba026@gmail.com',
         linkedin: '',
         linkedinReady: false,
         telegram: '',
         telegramReady: false,
         safishaLive: 'https://safisha-africa.vercel.app',
+        safishaApk: 'https://safisha-africa.vercel.app/Safisha-Africa.apk',
         umojaLive: 'https://umoja-staging.onrender.com/',
         umojaRepo: 'https://github.com/Felixomariba4/Umoja',
         drivesyncRepo: 'https://github.com/Felixomariba4/drivesync-kenya-traffic-ai',
@@ -986,15 +989,17 @@
           status: 'LIVE • VERCEL',
           badgeClass: 'bg-lime text-ink',
           headline: 'Feeds-first hygiene community & automated cleaning marketplace',
-          whatItIs: 'A multi-role platform connecting Kenyan households, verified cleaning shops, and delivery riders across 7 service categories — combining a public community feed with M-Pesa Daraja escrow, live OpenStreetMap tracking, and E2EE inspection chat.',
-          approach: 'Structured around strict module isolation and a single deterministic integer-KES checkout ledger. Customers choose pickup delivery or self drop-off, pay via M-Pesa or cash, and advance bookings manually across synced Customer, Shop, and Driver views with zero timer hacks.',
+          whatItIs: 'A live multi-role platform (Android v2.0.8 + Vercel portal) connecting Kenyan households, verified cleaning shops, and delivery riders across 7 service categories — combining a public community feed with M-Pesa Daraja/cash payments, Self Drop-Off, keyless OpenStreetMap + Esri Satellite live moving motorbike tracking, Google Maps navigation, and E2EE inspection chat.',
+          approach: 'Built around strict module isolation, Dark Mode by default, a single deterministic integer-KES checkout ledger, deduplicated shop/service directory cards, and 43/43 passing unit tests. Customers, shops, and drivers advance bookings manually in real time with zero fake timers.',
           tags: ['Kotlin', 'Compose', 'M-Pesa Daraja', 'E2EE Chat', 'Vercel', 'OpenStreetMap'],
           liveUrl: LINKS.safishaLive,
           liveReady: true,
           liveToast: '',
+          apkUrl: LINKS.safishaApk,
+          apkLabel: 'Download APK (v2.0.8)',
           repoUrl: '',
           repoReady: false,
-          repoToast: 'Safisha v2 source repo is private — tap Open Live to preview the Vercel portal.',
+          repoToast: 'Safisha v2 source repo is private — tap Open Live or Download APK to test v2.0.8.',
           icon: 'sparkles'
         },
         {
@@ -1109,7 +1114,9 @@
         heart: '<path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/>',
         map: '<path d="M9 18l-6 3V6l6-3 6 3 6-3v15l-6 3-6-3zM9 3v15M15 6v15"/>',
         cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
-        wallet: '<path d="M3 7a2 2 0 0 1 2-2h14v4H5a2 2 0 0 1-2-2zM3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5"/>'
+        wallet: '<path d="M3 7a2 2 0 0 1 2-2h14v4H5a2 2 0 0 1-2-2zM3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5"/>',
+        download: '<path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
+        mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'
       };
 
       function renderIcon(name, sizeClass = 'w-4 h-4') {
@@ -1157,19 +1164,19 @@
         const map = {
           linkedin: {
             label: 'LinkedIn Bio copied!',
-            text: `Felix Nyakwara Omariba — Full-Stack Fintech & AI Engineer | Final-year BSc IT @ Zetech University ('27) | Ruiru / Nairobi, Kenya.\n\nI build M-Pesa Daraja payment engines (STK Push, B2C, idempotent ledgers), multi-role PWAs, and practical AI tooling for Kenyan roads and communities.\n\nPortfolio: ${LINKS.website}\nGitHub: ${LINKS.github}\nFacebook: ${LINKS.facebook}\nTelegram: ${liveStatus(LINKS.telegramReady, LINKS.telegram)}`
+            text: `Felix Nyakwara Omariba — Full-Stack Fintech & AI Engineer | Final-year BSc IT @ Zetech University ('27) | Ruiru / Nairobi, Kenya.\n\nI build M-Pesa Daraja payment engines (STK Push, B2C, idempotent ledgers), multi-role PWAs, and practical AI tooling for Kenyan roads and communities.\n\nPortfolio: ${LINKS.website}\nGitHub: ${LINKS.github}\nFacebook: ${LINKS.facebook}\nEmail: ${LINKS.email}\nTelegram: ${liveStatus(LINKS.telegramReady, LINKS.telegram)}`
           },
           github: {
             label: 'GitHub README bio copied!',
-            text: `# Hi, I'm Felix Nyakwara Omariba\n\nFull-Stack Fintech & AI Engineer • BSc IT @ Zetech University (Class of 2027) • Ruiru / Nairobi, Kenya\n\n- Building **M-Pesa Daraja** APIs, **multi-role PWAs**, and **open-source Kenyan traffic AI**\n- Featured: Safisha v2 (${LINKS.safishaLive}) • Umoja (${LINKS.umojaRepo}) • DriveSync Kenya (${LINKS.drivesyncRepo}) • Mkulima (${LINKS.mkulimaRepo})\n- Website: ${LINKS.website}\n- LinkedIn: ${liveStatus(LINKS.linkedinReady, LINKS.linkedin)}`
+            text: `# Hi, I'm Felix Nyakwara Omariba\n\nFull-Stack Fintech & AI Engineer • BSc IT @ Zetech University (Class of 2027) • Ruiru / Nairobi, Kenya\n\n- Building **M-Pesa Daraja** APIs, **multi-role PWAs**, and **open-source Kenyan traffic AI**\n- Featured: Safisha v2 (${LINKS.safishaLive} • APK: ${LINKS.safishaApk}) • Umoja (${LINKS.umojaRepo}) • DriveSync Kenya (${LINKS.drivesyncRepo}) • Mkulima (${LINKS.mkulimaRepo})\n- Website: ${LINKS.website}\n- Email: ${LINKS.email}\n- LinkedIn: ${liveStatus(LINKS.linkedinReady, LINKS.linkedin)}`
           },
           facebook: {
             label: 'Facebook Bio copied!',
-            text: `Felix Nyakwara Omariba • Full-Stack Fintech & AI Engineer in Ruiru / Nairobi, Kenya. Zetech University BSc IT ('27). Shipping M-Pesa Daraja apps, PWAs & AI tools. Live site: ${LINKS.website} | Code: ${LINKS.github}`
+            text: `Felix Nyakwara Omariba • Full-Stack Fintech & AI Engineer in Ruiru / Nairobi, Kenya. Zetech University BSc IT ('27). Shipping M-Pesa Daraja apps, PWAs & AI tools. Live site: ${LINKS.website} | Code: ${LINKS.github} | Email: ${LINKS.email}`
           },
           telegram: {
             label: 'Telegram Bio copied!',
-            text: `Felix Omariba | Full-Stack Fintech & AI Engineer (Nairobi, KE) • Zetech '27 • M-Pesa Daraja, PWAs & AI • ${LINKS.website} • ${LINKS.github}`
+            text: `Felix Omariba | Full-Stack Fintech & AI Engineer (Nairobi, KE) • Zetech '27 • M-Pesa Daraja, PWAs & AI • ${LINKS.website} • ${LINKS.github} • ${LINKS.email}`
           }
         };
         return map[kind] || map.github;
@@ -1394,6 +1401,16 @@
           liveBtn.innerHTML = `${renderIcon('globe', 'w-4 h-4')}<span>Open Live</span>`;
           liveBtn.addEventListener('click', () => showToast(project.liveToast));
           actions.appendChild(liveBtn);
+        }
+
+        if (project.apkUrl) {
+          const apkA = document.createElement('a');
+          apkA.href = project.apkUrl;
+          apkA.target = '_blank';
+          apkA.rel = 'noopener noreferrer';
+          apkA.className = 'brutal-btn inline-flex items-center gap-2 bg-lime text-ink px-5 py-2.5 text-sm';
+          apkA.innerHTML = `${renderIcon('download', 'w-4 h-4')}<span>${project.apkLabel || 'Download APK'}</span>`;
+          actions.appendChild(apkA);
         }
 
         if (project.repoReady && project.repoUrl) {
@@ -1653,6 +1670,21 @@
           const el = createChannelElement(ch, classes, `${renderIcon(ch.icon, 'w-4 h-4')}<span>${label}</span>`);
           container.appendChild(el);
         });
+
+        const emailA = document.createElement('a');
+        emailA.href = `mailto:${LINKS.email}`;
+        emailA.className = 'brutal-btn inline-flex items-center gap-2 bg-lime text-ink hover:bg-snow px-5 py-2.5 text-sm';
+        emailA.innerHTML = `${renderIcon('mail', 'w-4 h-4')}<span>Email Me</span>`;
+        container.appendChild(emailA);
+
+        const copyEmailBtn = document.createElement('button');
+        copyEmailBtn.type = 'button';
+        copyEmailBtn.className = 'brutal-btn inline-flex items-center gap-2 bg-ink text-snow hover:bg-lime hover:text-ink px-5 py-2.5 text-sm';
+        copyEmailBtn.innerHTML = `${renderIcon('mail', 'w-4 h-4')}<span>Copy Email</span>`;
+        copyEmailBtn.addEventListener('click', () => {
+          copyTextToClipboard(LINKS.email, `Email copied: ${LINKS.email}`);
+        });
+        container.appendChild(copyEmailBtn);
       }
 
       function initScrollSpyAndMarkers() {
