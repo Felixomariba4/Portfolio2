@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Felix Nyakwara Omariba — Full-Stack Fintech &amp; AI Engineer and final-year BSc Information Technology student at Zetech University (Class of 2027) based in Ruiru / Nairobi, Kenya." />
+  <meta name="theme-color" content="#F42902" />
+  <title>Felix Nyakwara Omariba — Full-Stack Fintech &amp; AI Engineer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F42902' stroke='%23111111' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial Black,sans-serif' font-size='28' font-weight='900' fill='%23C9FB06'%3EFN.%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fredoka:wght@500;600;700&family=Mona+Sans:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            loud: '#F42902',
+            snow: '#FDFDFF',
+            lime: '#C9FB06',
+            ink: '#111111'
+          },
+          fontFamily: {
+            display: ['"Mona Sans"', 'system-ui', 'sans-serif'],
+            pill: ['"Fredoka"', 'system-ui', 'sans-serif'],
+            body: ['"Archivo"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --loud: #F42902;
+      --snow: #FDFDFF;
+      --lime: #C9FB06;
+      --ink: #111111;
+      --grid-line: rgba(255, 255, 255, 0.16);
+      --border-w: 2px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--snow);
+      color: var(--ink);
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Archivo", system-ui, -apple-system, sans-serif;
+      background-color: var(--snow);
+      color: var(--ink);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle white architectural grid on loud red-orange surfaces */
+    .bg-loud-grid {
+      background-color: var(--loud);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 40px 40px;
+      background-position: center top;
+    }
+
+    /* Neo-brutalist tactile surfaces */
+    .brutal-card {
+      border: var(--border-w) solid var(--ink);
+      box-shadow: 8px 8px 0px var(--ink);
+      border-radius: 22px;
+      transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .brutal-card-interactive:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 10px 10px 0px var(--ink);
+    }
+
+    .brutal-card-interactive:active {
+      transform: translate(3px, 3px);
+      box-shadow: 4px 4px 0px var(--ink);
+    }
+
+    .brutal-card-dark {
+      border: var(--border-w) solid var(--snow);
+      box-shadow: 8px 8px 0px var(--lime);
+      border-radius: 22px;
+    }
+
+    .brutal-btn {
+      border: var(--border-w) solid var(--ink);
+      box-shadow: 4px 4px 0px var(--ink);
+      border-radius: 9999px;
+      font-family: "Fredoka", system-ui, sans-serif;
+      font-weight: 600;
+      transition: transform 130ms ease, box-shadow 130ms ease, background-color 130ms ease, color 130ms ease;
+      cursor: pointer;
+    }
+
+    .brutal-btn:hover {
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 6px 6px 0px var(--ink);
+    }
+
+    .brutal-btn:active {
+      transform: translate(2.5px, 2.5px);
+      box-shadow: 1.5px 1.5px 0px var(--ink);
+    }
+
+    .brutal-btn:focus-visible,
+    .glass-pill:focus-visible,
+    .shelf-card:focus-visible,
+    .portrait-trigger:focus-visible,
+    #toolbox-slider:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .on-loud:focus-visible {
+      outline-color: var(--lime);
+    }
+
+    /* 4-Layer Glass Pills: translucent tint, backdrop blur, bright border, pointer-follow radial glow */
+    .glass-pill {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.10));
+      -webkit-backdrop-filter: blur(14px) saturate(165%);
+      backdrop-filter: blur(14px) saturate(165%);
+      border: 2px solid rgba(255, 255, 255, 0.68);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.78),
+        inset 0 -1px 0 rgba(17, 17, 17, 0.14),
+        0 8px 20px rgba(17, 17, 17, 0.20);
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+
+    .glass-pill::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      background: radial-gradient(
+        130px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(201, 251, 6, 0.58),
+        rgba(255, 255, 255, 0.24) 42%,
+        transparent 72%
+      );
+      transition: opacity 180ms ease;
+    }
+
+    .glass-pill:hover::before,
+    .glass-pill:focus-visible::before {
+      opacity: 1;
+    }
+
+    .glass-pill > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Sticky glass nav bar */
+    .glass-nav {
+      background: rgba(253, 253, 255, 0.94);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
+      border: 2px solid var(--ink);
+      box-shadow: 0 6px 0px var(--ink), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .nav-link {
+      font-family: "Fredoka", system-ui, sans-serif;
+      font-weight: 600;
+      border: 2px solid transparent;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+    }
+
+    .nav-link:hover {
+      background-color: rgba(201, 251, 6, 0.45);
+    }
+
+    .nav-link[aria-current="true"] {
+      background-color: var(--lime);
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    /* Pure CSS staggered word reveal (65ms delay per word) */
+    .word-mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      padding-bottom: 0.08em;
+      margin-bottom: -0.08em;
+    }
+
+    .word-reveal {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(105%);
+      animation: wordRise 640ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: calc(var(--i, 0) * 65ms + 80ms);
+    }
+
+    @keyframes wordRise {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Self-drawing lime marker strokes */
+    .marker-path {
+      fill: none;
+      stroke: var(--lime);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: var(--len, 420);
+      stroke-dashoffset: var(--len, 420);
+      transition: stroke-dashoffset 880ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .marker-draw-hero {
+      animation: markerDraw 920ms cubic-bezier(0.22, 1, 0.36, 1) 260ms forwards;
+    }
+
+    @keyframes markerDraw {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .in-view .marker-path {
+      stroke-dashoffset: 0;
+    }
+
+    /* Orbit stage */
+    #orbit-stage {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      height: 296px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 640px) {
+      #orbit-stage {
+        height: 430px;
+      }
+    }
+
+    .orbit-item {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      will-change: transform;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 7px;
+      border-radius: 9999px;
+      font-family: "Fredoka", system-ui, sans-serif;
+      font-size: 9.5px;
+      font-weight: 600;
+      line-height: 1.1;
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--ink);
+      background: linear-gradient(145deg, rgba(253, 253, 255, 0.94), rgba(253, 253, 255, 0.80));
+      border-width: 1.5px;
+      border-color: var(--ink);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        2px 2px 0px rgba(17, 17, 17, 0.95);
+      cursor: pointer;
+    }
+
+    .orbit-item.is-channel {
+      background: linear-gradient(145deg, rgba(17, 17, 17, 0.90), rgba(17, 17, 17, 0.78));
+      color: var(--snow);
+      border-color: rgba(255, 255, 255, 0.80);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        2px 2px 0px var(--lime);
+    }
+
+    .orbit-item.is-soon {
+      border-style: dashed;
+      color: var(--lime);
+    }
+
+    .orbit-item:hover {
+      border-color: var(--lime);
+    }
+
+    @media (min-width: 640px) {
+      .orbit-item {
+        padding: 9px 14px;
+        font-size: 13px;
+        gap: 7px;
+        border-width: 2px;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.95),
+          4px 4px 0px rgba(17, 17, 17, 0.95);
+      }
+
+      .orbit-item.is-channel {
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.35),
+          4px 4px 0px var(--lime);
+      }
+    }
+
+    /* Project shelf horizontal scrollbar styling */
+    .shelf-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: var(--ink) rgba(17, 17, 17, 0.08);
+    }
+
+    .shelf-scroll::-webkit-scrollbar {
+      height: 10px;
+    }
+
+    .shelf-scroll::-webkit-scrollbar-track {
+      background: rgba(17, 17, 17, 0.08);
+      border: 2px solid var(--ink);
+      border-radius: 9999px;
+    }
+
+    .shelf-scroll::-webkit-scrollbar-thumb {
+      background: var(--lime);
+      border: 2px solid var(--ink);
+      border-radius: 9999px;
+    }
+
+    .shelf-card {
+      border: 2px solid var(--ink);
+      box-shadow: 5px 5px 0px var(--ink);
+      border-radius: 18px;
+      background: var(--snow);
+      cursor: pointer;
+      transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+    }
+
+    .shelf-card:hover {
+      transform: translate(-1.5px, -2px);
+      box-shadow: 7px 7px 0px var(--ink);
+    }
+
+    .shelf-card[aria-selected="true"] {
+      background: var(--lime);
+      transform: translate(-2px, -3px);
+      box-shadow: 8px 8px 0px var(--ink);
+    }
+
+    /* Neo-brutalist range slider */
+    #toolbox-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 16px;
+      border-radius: 9999px;
+      border: 2px solid var(--ink);
+      background: linear-gradient(to right, var(--lime) 0%, var(--lime) var(--fill, 0%), #E9ECEF var(--fill, 0%), #E9ECEF 100%);
+      box-shadow: 3px 3px 0px var(--ink);
+      cursor: pointer;
+    }
+
+    #toolbox-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      background: var(--loud);
+      border: 3px solid var(--ink);
+      box-shadow: 2px 2px 0px var(--ink);
+      cursor: grab;
+      transition: transform 120ms ease;
+    }
+
+    #toolbox-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.08);
+    }
+
+    #toolbox-slider::-moz-range-thumb {
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      background: var(--loud);
+      border: 3px solid var(--ink);
+      box-shadow: 2px 2px 0px var(--ink);
+      cursor: grab;
+    }
+
+    /* FAQ details accordion */
+    details.faq-item {
+      border: 2px solid var(--ink);
+      box-shadow: 6px 6px 0px var(--ink);
+      border-radius: 18px;
+      background: var(--snow);
+      transition: background-color 150ms ease;
+    }
+
+    details.faq-item[open] {
+      background: #F6FFCC;
+    }
+
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item .faq-plus {
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease;
+    }
+
+    details.faq-item[open] .faq-plus {
+      transform: rotate(45deg);
+      background-color: var(--loud);
+      color: var(--snow);
+    }
+
+    /* Speech bubble pop animation */
+    @keyframes bubblePop {
+      0% { transform: scale(0.94) translateY(4px); }
+      60% { transform: scale(1.03) translateY(-1px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    .bubble-pop {
+      animation: bubblePop 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Toast */
+    #toast-region {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: calc(100vw - 32px);
+    }
+
+    #toast-region.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Motion paused state & reduced motion preference */
+    html.motion-paused .word-reveal,
+    html.motion-paused .marker-draw-hero,
+    html.motion-paused .marker-path,
+    html.motion-paused .bubble-pop {
+      animation: none !important;
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      stroke-dashoffset: 0 !important;
+    }
+
+    html.motion-paused {
+      scroll-behavior: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .word-reveal,
+      .marker-draw-hero,
+      .marker-path,
+      .bubble-pop {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-snow text-ink font-body selection:bg-lime selection:text-ink">
+
+  <!-- Single Sticky Top Glass Nav -->
+  <header class="fixed top-3 left-0 right-0 z-50 px-3 sm:px-4 pointer-events-none">
+    <nav id="site-nav" aria-label="Primary navigation" class="glass-nav pointer-events-auto mx-auto flex w-fit max-w-full items-center gap-0.5 sm:gap-1.5 rounded-full px-1.5 py-1.5 sm:px-2">
+      <a href="#hero" data-nav="hero" aria-current="true" class="nav-link rounded-full px-2.5 sm:px-3.5 py-1.5 text-[13px] sm:text-sm font-bold tracking-tight whitespace-nowrap">FN.</a>
+      <a href="#work" data-nav="work" class="nav-link rounded-full px-2.5 sm:px-3.5 py-1.5 text-[13px] sm:text-sm whitespace-nowrap">Work</a>
+      <a href="#toolbox" data-nav="toolbox" class="nav-link rounded-full px-2.5 sm:px-3.5 py-1.5 text-[13px] sm:text-sm whitespace-nowrap">Toolbox</a>
+      <a href="#about" data-nav="about" class="nav-link rounded-full px-2.5 sm:px-3.5 py-1.5 text-[13px] sm:text-sm whitespace-nowrap">About</a>
+      <a href="#contact" data-nav="contact" class="nav-link rounded-full px-2.5 sm:px-3.5 py-1.5 text-[13px] sm:text-sm whitespace-nowrap">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. HERO -->
+    <section id="hero" class="bg-loud-grid relative min-h-[100svh] w-full overflow-x-clip border-b-[3px] border-ink pt-[74px] pb-7 sm:pt-28 sm:pb-16 flex flex-col justify-center">
+      <div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 relative">
+
+        <!-- Hero Headline & Bio -->
+        <div class="text-center max-w-3xl mx-auto relative">
+          <div class="relative inline-block">
+            <!-- Lime Spark SVG -->
+            <svg aria-hidden="true" class="hidden sm:block absolute -top-7 -left-11 w-10 h-10 text-lime" viewBox="0 0 48 48" fill="none">
+              <path d="M24 4L27.8 18.8L43 22L27.8 25.2L24 40L20.2 25.2L5 22L20.2 18.8L24 4Z" fill="#C9FB06" stroke="#111111" stroke-width="2.5" stroke-linejoin="round" />
+            </svg>
+
+            <h1 class="font-display font-black text-snow tracking-[-0.04em] leading-[0.95] text-[clamp(2.55rem,8.4vw,6rem)] drop-shadow-[4px_4px_0px_#111111]">
+              <span class="word-mask"><span class="word-reveal" style="--i:0">Felix</span></span>
+              <span class="word-mask"><span class="word-reveal" style="--i:1">Omariba.</span></span>
+            </h1>
+
+            <!-- Self-drawing lime marker underline -->
+            <svg aria-hidden="true" class="w-[82%] mx-auto -mt-1 sm:-mt-2 h-4 sm:h-6 overflow-visible" viewBox="0 0 380 28" preserveAspectRatio="none">
+              <path class="marker-path marker-draw-hero" style="--len:420" stroke-width="8" d="M8 18 C92 5, 224 4, 372 15" />
+            </svg>
+
+            <!-- Curved lime arrow SVG pointing into the orbit ring -->
+            <svg aria-hidden="true" class="hidden md:block absolute -right-20 top-8 w-16 h-20 overflow-visible" viewBox="0 0 72 86">
+              <path class="marker-path marker-draw-hero" style="--len:140" stroke-width="5" d="M10 6 C50 10, 62 42, 42 74" />
+              <path class="marker-path marker-draw-hero" style="--len:55" stroke-width="5" d="M30 64 L42 75 L54 62" />
+            </svg>
+          </div>
+
+          <p class="mt-3 sm:mt-5 mx-auto max-w-2xl text-[14px] sm:text-lg font-medium leading-relaxed text-snow">
+            Full-Stack Fintech &amp; AI Engineer in <strong class="font-bold text-snow underline decoration-lime decoration-[3px] underline-offset-4">Ruiru / Nairobi, Kenya</strong> — building M-Pesa Daraja payment engines, multi-role PWAs, and practical AI tooling. Final-year BSc IT at <strong class="font-bold text-snow">Zetech University (Class of 2027)</strong>.
+          </p>
+        </div>
+
+        <!-- Interactive Orbit Ring -->
+        <div id="orbit-stage" aria-label="Interactive orbit of projects and channels" class="mt-4 sm:mt-8">
+          <svg id="orbit-guide" aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full">
+            <ellipse id="orbit-ellipse" cx="50%" cy="50%" rx="260" ry="130" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="2" stroke-dasharray="7 8" />
+          </svg>
+
+          <!-- Orbiting cards injected once from single PROJECTS + CHANNELS arrays -->
+          <div id="orbit-layer" class="absolute inset-0"></div>
+
+          <!-- Center Glass CTA Button -->
+          <a href="#work" id="orbit-center-btn" class="glass-pill on-loud absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 inline-flex items-center gap-1.5 sm:gap-2 rounded-full px-3.5 sm:px-7 py-2 sm:py-3.5 font-pill font-bold text-[11px] sm:text-base text-snow bg-ink/85 hover:bg-lime hover:text-ink border-snow hover:border-ink shadow-[4px_4px_0px_#111111] whitespace-nowrap">
+            <span>See the work</span>
+            <svg aria-hidden="true" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 4v12M5 11l5 5 5-5" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Single Responsive Row of 3 Role Pills -->
+        <div id="role-pills" class="mt-4 sm:mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-3.5">
+          <button type="button" data-jump-project="daraja-api" class="glass-pill on-loud rounded-full px-3.5 sm:px-5 py-1.5 sm:py-2 font-pill font-semibold text-xs sm:text-sm text-snow hover:bg-lime hover:text-ink hover:border-ink cursor-pointer">
+            <span>Full-Stack Fintech</span>
+          </button>
+          <button type="button" data-jump-project="nairide" class="glass-pill on-loud rounded-full px-3.5 sm:px-5 py-1.5 sm:py-2 font-pill font-semibold text-xs sm:text-sm text-snow hover:bg-lime hover:text-ink hover:border-ink cursor-pointer">
+            <span>AI Engineering</span>
+          </button>
+          <button type="button" data-jump-project="safisha-v2" class="glass-pill on-loud rounded-full px-3.5 sm:px-5 py-1.5 sm:py-2 font-pill font-semibold text-xs sm:text-sm text-snow hover:bg-lime hover:text-ink hover:border-ink cursor-pointer">
+            <span>M-Pesa &amp; PWAs</span>
+          </button>
+        </div>
+
+        <!-- Bottom-Right Pause Motion Toggle -->
+        <div class="mt-4 sm:mt-0 sm:absolute sm:bottom-0 sm:right-6 lg:right-8 flex justify-center sm:justify-end">
+          <button type="button" id="motion-toggle" aria-pressed="false" class="glass-pill on-loud inline-flex items-center gap-2 rounded-full px-4 py-1.5 sm:py-2 font-pill font-semibold text-xs sm:text-[13px] text-snow bg-ink/50 cursor-pointer">
+            <span id="motion-dot" class="w-2.5 h-2.5 rounded-full bg-lime border border-ink inline-block"></span>
+            <span id="motion-label">Pause motion</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. STRAIGHT OFF MY REPO -->
+    <section id="work" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b-[3px] border-ink">
+      <div class="mx-auto max-w-6xl">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+          <div>
+            <p class="font-pill font-semibold text-sm uppercase tracking-wider text-loud">Selected builds</p>
+            <h2 class="font-display font-black text-[clamp(2rem,5vw,3.4rem)] leading-[1.02] tracking-[-0.03em] mt-1">
+              Straight off my repo
+            </h2>
+            <svg aria-hidden="true" class="w-56 sm:w-72 h-4 mt-1 overflow-visible" viewBox="0 0 280 18" preserveAspectRatio="none">
+              <path class="marker-path" style="--len:300" stroke-width="7" d="M4 12 C88 4, 190 4, 276 11" />
+            </svg>
+          </div>
+          <p class="text-sm sm:text-base text-ink/75 max-w-xs font-medium">
+            Scroll the shelf and tap any build to read what it does and how I engineered it.
+          </p>
+        </div>
+
+        <!-- Horizontal Scrollable Shelf (5 Project Cards) -->
+        <div id="project-shelf" role="tablist" aria-label="Featured projects" class="shelf-scroll mt-8 flex gap-4 overflow-x-auto pb-5 pt-2 snap-x snap-mandatory"></div>
+
+        <!-- Active Project Story Card -->
+        <article id="project-story" role="tabpanel" aria-live="polite" class="brutal-card bg-snow mt-6 p-6 sm:p-9"></article>
+      </div>
+    </section>
+
+    <!-- 3. MY TOOLBOX -->
+    <section id="toolbox" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#F4F5F7] border-b-[3px] border-ink">
+      <div class="mx-auto max-w-6xl">
+        <p class="font-pill font-semibold text-sm uppercase tracking-wider text-loud">Workflow &amp; stack</p>
+        <h2 class="font-display font-black text-[clamp(2rem,5vw,3.4rem)] leading-[1.02] tracking-[-0.03em] mt-1">
+          My toolbox
+        </h2>
+        <svg aria-hidden="true" class="w-40 sm:w-52 h-4 mt-1 overflow-visible" viewBox="0 0 210 18" preserveAspectRatio="none">
+          <path class="marker-path" style="--len:230" stroke-width="7" d="M4 11 C68 15, 138 4, 206 11" />
+        </svg>
+
+        <div class="brutal-card bg-snow mt-8 p-6 sm:p-9">
+          <!-- Clickable Stage Labels -->
+          <div id="toolbox-stages" class="flex flex-wrap gap-2 sm:gap-2.5" role="group" aria-label="Engineering stages"></div>
+
+          <!-- Slider -->
+          <div class="mt-6">
+            <label for="toolbox-slider" class="sr-only">Select workflow stage</label>
+            <input id="toolbox-slider" type="range" min="0" max="4" step="1" value="0" />
+          </div>
+
+          <!-- Active Stage Output -->
+          <div id="toolbox-detail" class="mt-8 grid gap-5 md:grid-cols-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MY SERVICES -->
+    <section id="services" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b-[3px] border-ink">
+      <div class="mx-auto max-w-6xl">
+        <p class="font-pill font-semibold text-sm uppercase tracking-wider text-loud">What I ship</p>
+        <h2 class="font-display font-black text-[clamp(2rem,5vw,3.4rem)] leading-[1.02] tracking-[-0.03em] mt-1">
+          My services
+        </h2>
+        <svg aria-hidden="true" class="w-44 sm:w-56 h-4 mt-1 overflow-visible" viewBox="0 0 220 18" preserveAspectRatio="none">
+          <path class="marker-path" style="--len:240" stroke-width="7" d="M4 13 C74 4, 152 4, 216 12" />
+        </svg>
+
+        <div class="mt-9 grid gap-6 sm:grid-cols-2">
+          <div class="brutal-card brutal-card-interactive bg-snow p-6 sm:p-7 flex flex-col gap-3">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-lime font-pill font-bold text-lg shadow-[3px_3px_0px_#111111]">01</span>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.02em]">M-Pesa &amp; Fintech APIs</h3>
+            <p class="text-[15px] leading-relaxed text-ink/80">
+              Daraja STK Push, B2C payouts, idempotent callbacks, automatic reversal on failed transfers, and exact integer-KES or <code class="px-1.5 py-0.5 rounded bg-lime/40 border border-ink text-xs font-semibold">Decimal</code> ledgers.
+            </p>
+          </div>
+
+          <div class="brutal-card brutal-card-interactive bg-snow p-6 sm:p-7 flex flex-col gap-3">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-loud text-snow font-pill font-bold text-lg shadow-[3px_3px_0px_#111111]">02</span>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.02em]">Multi-Role PWAs</h3>
+            <p class="text-[15px] leading-relaxed text-ink/80">
+              Installable mobile-first web and Android-paired experiences with strict role separation — Customer, Shop, Driver, Clerk, Manager, and Admin portals synced cleanly.
+            </p>
+          </div>
+
+          <div class="brutal-card brutal-card-interactive bg-snow p-6 sm:p-7 flex flex-col gap-3">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-ink text-lime font-pill font-bold text-lg shadow-[3px_3px_0px_#C9FB06]">03</span>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.02em]">AI-Assisted Engineering</h3>
+            <p class="text-[15px] leading-relaxed text-ink/80">
+              Model-assisted prototyping paired with strict human code review, API contracts, edge-case testing, and Python pipelines for Kenyan real-world perception data.
+            </p>
+          </div>
+
+          <div class="brutal-card brutal-card-interactive bg-snow p-6 sm:p-7 flex flex-col gap-3">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl border-2 border-ink bg-lime font-pill font-bold text-lg shadow-[3px_3px_0px_#111111]">04</span>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-[-0.02em]">Delivery &amp; Maps Flows</h3>
+            <p class="text-[15px] leading-relaxed text-ink/80">
+              Keyless OpenStreetMap tracking, live rider dispatch matching, pickup vs. self drop-off pricing rules, and real-time handoff confirmation gates on low-end Android phones.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MY PROCESS (Dark Strip) -->
+    <section id="process" class="bg-ink text-snow py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b-[3px] border-ink">
+      <div class="mx-auto max-w-6xl">
+        <p class="font-pill font-semibold text-sm uppercase tracking-wider text-lime">How we work</p>
+        <h2 class="font-display font-black text-[clamp(2rem,5vw,3.4rem)] leading-[1.02] tracking-[-0.03em] mt-1">
+          My process
+        </h2>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          <div class="brutal-card-dark bg-[#1A1A1A] p-6 sm:p-7">
+            <p class="font-pill font-bold text-3xl text-lime">01</p>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl mt-3">Audit &amp; Contract</h3>
+            <p class="mt-3 text-[15px] leading-relaxed text-snow/80">
+              Lock down API payloads, roles, payment state machines, and edge cases before writing UI. No fuzzy math or surprise schema changes mid-sprint.
+            </p>
+          </div>
+
+          <div class="brutal-card-dark bg-[#1A1A1A] p-6 sm:p-7">
+            <p class="font-pill font-bold text-3xl text-lime">02</p>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl mt-3">Build in Rounds</h3>
+            <p class="mt-3 text-[15px] leading-relaxed text-snow/80">
+              Ship small, reviewable vertical slices from database to screen. Keep each round crisp, fast, and clickable so feedback lands early.
+            </p>
+          </div>
+
+          <div class="brutal-card-dark bg-[#1A1A1A] p-6 sm:p-7">
+            <p class="font-pill font-bold text-3xl text-lime">03</p>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl mt-3">Phone Test &amp; Ship</h3>
+            <p class="mt-3 text-[15px] leading-relaxed text-snow/80">
+              Stress-test layouts, scroll ergonomics, and payment callbacks on real phones over Kenyan mobile networks, then deploy cleanly via <strong class="text-lime">GitHub → Vercel</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ABOUT -->
+    <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b-[3px] border-ink">
+      <div class="mx-auto max-w-6xl grid gap-10 lg:grid-cols-12 items-center">
+        <!-- Lime Interactive Geared Portrait -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="brutal-card bg-lime w-full max-w-[400px] p-4 sm:p-5 relative">
+            <!-- Speech Bubble -->
+            <div id="portrait-bubble" class="relative z-10 mx-auto mb-2 w-fit max-w-[92%] rounded-2xl border-2 border-ink bg-snow px-4 py-2 text-center font-pill font-semibold text-sm text-ink shadow-[4px_4px_0px_#111111]">
+              Tap the gears — let's build something sharp!
+            </div>
+
+            <button type="button" id="geared-portrait-card" class="portrait-trigger block w-full rounded-2xl bg-transparent border-0 p-0 cursor-pointer" aria-label="Interactive geared portrait of Felix Omariba. Click to spin gears and cycle quotes.">
+              <svg id="gear-scene" viewBox="0 0 420 420" class="w-full h-auto block select-none" role="img" aria-label="Procedurally generated interlocking 36-tooth center rim gear, 12-tooth red gear, and 9-tooth black gear framing a stylized portrait of Felix Omariba">
+                <g id="gear-rim-36"></g>
+                <g id="gear-red-12"></g>
+                <g id="gear-ink-9"></g>
+
+                <!-- Static upright stylized portrait inside the 36-tooth rim gear -->
+                <g transform="translate(206 222)">
+                  <circle r="76" fill="#FDFDFF" stroke="#111111" stroke-width="4" />
+                  <clipPath id="portrait-clip">
+                    <circle r="73" />
+                  </clipPath>
+                  <g clip-path="url(#portrait-clip)">
+                    <!-- Accent backdrop inside portrait -->
+                    <rect x="-80" y="-80" width="160" height="160" fill="#FFE7DC" />
+                    <circle cx="0" cy="-22" r="50" fill="#F42902" opacity="0.14" />
+                    <!-- Shoulders / tee -->
+                    <path d="M-54 80 C-48 44, -28 32, 0 32 C28 32, 48 44, 54 80 Z" fill="#F42902" stroke="#111111" stroke-width="3.5" />
+                    <path d="M-16 32 Q0 46 16 32" fill="#FDFDFF" stroke="#111111" stroke-width="3" />
+                    <!-- Neck -->
+                    <rect x="-12" y="12" width="24" height="24" rx="8" fill="#6F432A" stroke="#111111" stroke-width="3" />
+                    <!-- Ears -->
+                    <circle cx="-31" cy="-8" r="7.5" fill="#6F432A" stroke="#111111" stroke-width="3" />
+                    <circle cx="31" cy="-8" r="7.5" fill="#6F432A" stroke="#111111" stroke-width="3" />
+                    <!-- Head -->
+                    <rect x="-30" y="-42" width="60" height="62" rx="27" fill="#7D4C30" stroke="#111111" stroke-width="3.5" />
+                    <!-- Fade haircut -->
+                    <path d="M-31 -22 C-33 -49, -15 -56, 0 -56 C15 -56, 33 -49, 31 -22 C24 -32, 12 -35, 0 -35 C-12 -35, -24 -32, -31 -22 Z" fill="#111111" />
+                    <!-- Glasses -->
+                    <rect x="-25" y="-17" width="21" height="14" rx="5" fill="#FDFDFF" fill-opacity="0.28" stroke="#111111" stroke-width="3.2" />
+                    <rect x="4" y="-17" width="21" height="14" rx="5" fill="#FDFDFF" fill-opacity="0.28" stroke="#111111" stroke-width="3.2" />
+                    <line x1="-4" y1="-11" x2="4" y2="-11" stroke="#111111" stroke-width="3.2" />
+                    <!-- Eyes -->
+                    <circle cx="-14.5" cy="-10" r="2.7" fill="#111111" />
+                    <circle cx="14.5" cy="-10" r="2.7" fill="#111111" />
+                    <!-- Smile -->
+                    <path d="M-12 4 Q0 14 12 4" fill="none" stroke="#111111" stroke-width="3.2" stroke-linecap="round" />
+                  </g>
+                </g>
+              </svg>
+            </button>
+
+            <p class="mt-2 text-center font-pill text-[11px] sm:text-xs font-semibold text-ink/85">
+              36-tooth rim • 12-tooth • 9-tooth • Tap or scroll
+            </p>
+          </div>
+        </div>
+
+        <!-- Bio & 4 Dynamic Copy Buttons -->
+        <div class="lg:col-span-7">
+          <p class="font-pill font-semibold text-sm uppercase tracking-wider text-loud">About me</p>
+          <h2 class="font-display font-black text-[clamp(2rem,5vw,3.4rem)] leading-[1.02] tracking-[-0.03em] mt-1">
+            Built in Nairobi, tested on real phones.
+          </h2>
+          <svg aria-hidden="true" class="w-48 sm:w-64 h-4 mt-1 overflow-visible" viewBox="0 0 260 18" preserveAspectRatio="none">
+            <path class="marker-path" style="--len:280" stroke-width="7" d="M4 11 C90 4, 174 14, 256 9" />
+          </svg>
+
+          <p class="mt-5 text-base sm:text-lg leading-relaxed text-ink/85">
+            I'm <strong>Felix Nyakwara Omariba</strong>, a Full-Stack Fintech &amp; AI Engineer and final-year BSc Information Technology student at <strong>Zetech University (Class of 2027)</strong>, based in Ruiru / Nairobi, Kenya.
+          </p>
+          <p class="mt-3 text-[15px] sm:text-base leading-relaxed text-ink/80">
+            I build software that handles real Kenyan realities: M-Pesa STK Push and B2C reconciliation, low-bandwidth PWAs, bilingual USSD flows, automated cleaning and delivery ops, and open-source AI perception data for local roads. Every external link below pulls straight from one <code class="px-1.5 py-0.5 rounded bg-lime/50 border border-ink text-xs font-semibold">LINKS</code> object.
+          </p>
+
+          <div class="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-3" id="bio-copy-group">
+            <button type="button" data-copy-bio="linkedin" class="brutal-btn bg-lime text-ink px-4 py-3 text-sm text-center">Copy LinkedIn Bio</button>
+            <button type="button" data-copy-bio="github" class="brutal-btn bg-snow text-ink px-4 py-3 text-sm text-center">Copy GitHub README</button>
+            <button type="button" data-copy-bio="facebook" class="brutal-btn bg-snow text-ink px-4 py-3 text-sm text-center">Copy Facebook Bio</button>
+            <button type="button" data-copy-bio="telegram" class="brutal-btn bg-ink text-snow px-4 py-3 text-sm text-center">Copy Telegram Bio</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section id="faq" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#F4F5F7] border-b-[3px] border-ink">
+      <div class="mx-auto max-w-4xl">
+        <p class="font-pill font-semibold text-sm uppercase tracking-wider text-loud">Quick answers</p>
+        <h2 class="font-display font-black text-[clamp(2rem,5vw,3.4rem)] leading-[1.02] tracking-[-0.03em] mt-1">
+          FAQ
+        </h2>
+        <svg aria-hidden="true" class="w-24 h-4 mt-1 overflow-visible" viewBox="0 0 110 18" preserveAspectRatio="none">
+          <path class="marker-path" style="--len:130" stroke-width="7" d="M4 12 C38 4, 72 4, 106 11" />
+        </svg>
+
+        <div class="mt-8 flex flex-col gap-4">
+          <details class="faq-item p-5 sm:p-6" open>
+            <summary class="flex items-center justify-between gap-4 font-display font-extrabold text-lg sm:text-xl">
+              <span>Are you available for attachment, internships, or project work?</span>
+              <span class="faq-plus shrink-0 inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-lime font-pill text-xl leading-none" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 pt-3 border-t-2 border-ink/15 text-[15px] leading-relaxed text-ink/80">
+              Yes — I'm a final-year BSc Information Technology student at Zetech University (Class of 2027) based in Ruiru / Nairobi, Kenya. I'm open to industrial attachment, software/fintech internships, AI evaluation collaborations, and scoped PWA or M-Pesa API builds.
+            </p>
+          </details>
+
+          <details class="faq-item p-5 sm:p-6">
+            <summary class="flex items-center justify-between gap-4 font-display font-extrabold text-lg sm:text-xl">
+              <span>What payment integrations have you built?</span>
+              <span class="faq-plus shrink-0 inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-lime font-pill text-xl leading-none" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 pt-3 border-t-2 border-ink/15 text-[15px] leading-relaxed text-ink/80">
+              M-Pesa Daraja STK Push and B2C payout workflows with idempotent webhook callbacks, strict integer-KES escrow splits (Safisha v2), automatic wallet reversal on failed B2C transfers, and exact <code class="px-1.5 py-0.5 rounded bg-lime/50 border border-ink text-xs font-semibold">Decimal</code> SACCO waterfall ledgers (Mkulima / Daraja API).
+            </p>
+          </details>
+
+          <details class="faq-item p-5 sm:p-6">
+            <summary class="flex items-center justify-between gap-4 font-display font-extrabold text-lg sm:text-xl">
+              <span>Why do LinkedIn &amp; Telegram show "Soon"?</span>
+              <span class="faq-plus shrink-0 inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-lime font-pill text-xl leading-none" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 pt-3 border-t-2 border-ink/15 text-[15px] leading-relaxed text-ink/80">
+              My LinkedIn profile is temporarily restricted while recovery wraps up, and my public Telegram contact link is being finalized. Both are wired into the single <code class="px-1.5 py-0.5 rounded bg-lime/50 border border-ink text-xs font-semibold">LINKS</code> object so flipping them live is a one-line change. In the meantime, my Website, GitHub, and Facebook are live.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. CONTACT FOOTER -->
+  <footer id="contact" class="bg-loud-grid text-snow py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-5xl text-center">
+      <p class="inline-block rounded-full border-2 border-ink bg-ink px-4 py-1 font-pill font-semibold text-xs sm:text-sm uppercase tracking-wider text-lime shadow-[3px_3px_0px_#111111]">Ready to ship together?</p>
+      <div class="relative inline-block mt-2">
+        <h2 class="font-display font-black text-[clamp(2.8rem,9vw,5.6rem)] leading-[0.96] tracking-[-0.04em] drop-shadow-[5px_5px_0px_#111111]">
+          Twende kazi!
+        </h2>
+        <svg aria-hidden="true" class="w-48 sm:w-72 mx-auto h-5 mt-1 overflow-visible" viewBox="0 0 300 20" preserveAspectRatio="none">
+          <path class="marker-path" style="--len:320" stroke-width="8" d="M8 14 C96 4, 206 4, 292 12" />
+        </svg>
+      </div>
+
+      <p class="mt-4 mx-auto max-w-xl text-[15px] sm:text-lg font-medium text-snow/95">
+        Pick a live channel below to check my code, follow builds, or reach out about fintech, PWAs, or AI engineering.
+      </p>
+
+      <!-- Single Row of Channel Buttons Rendered Dynamically from LINKS -->
+      <div id="contact-channels" class="mt-8 flex flex-wrap items-center justify-center gap-3"></div>
+
+      <p class="mt-14 pt-6 border-t-2 border-snow/25 font-pill text-xs sm:text-sm font-medium text-snow/90">
+        © 2026 Felix Nyakwara Omariba • Built in Ruiru / Nairobi, Kenya • GitHub → Vercel
+      </p>
+    </div>
+  </footer>
+
+  <!-- Accessible Toast Notification -->
+  <div id="toast-region" role="status" aria-live="polite" class="pointer-events-none">
+    <div class="flex items-center gap-2.5 rounded-full border-2 border-lime bg-ink px-5 py-2.5 text-snow font-pill font-semibold text-sm shadow-[4px_4px_0px_#111111]">
+      <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-lime"></span>
+      <span id="toast-text">Copied!</span>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =====================================================================
+         1. SINGLE SOURCE OF TRUTH FOR ALL LINKS
+         ===================================================================== */
+      const LINKS = {
+        website: 'https://fello-pdq0.netlify.app',
+        github: 'https://github.com/Felixomariba4',
+        facebook: 'https://www.facebook.com/felix.omariba.647184',
+        linkedin: '',
+        linkedinReady: false,
+        telegram: '',
+        telegramReady: false,
+        safishaLive: 'https://safisha-africa.vercel.app',
+        umojaLive: 'https://umoja-staging.onrender.com/',
+        umojaRepo: 'https://github.com/Felixomariba4/Umoja',
+        drivesyncRepo: 'https://github.com/Felixomariba4/drivesync-kenya-traffic-ai',
+        mkulimaRepo: 'https://github.com/Felixomariba4/Mkulima'
+      };
+
+      const CHANNEL_DEFS = [
+        {
+          id: 'website',
+          label: 'Website',
+          soonLabel: 'Website (Soon)',
+          urlKey: 'website',
+          ready: true,
+          toastMsg: 'Current personal site coming online soon.',
+          icon: 'globe'
+        },
+        {
+          id: 'github',
+          label: 'GitHub',
+          soonLabel: 'GitHub (Soon)',
+          urlKey: 'github',
+          ready: true,
+          toastMsg: 'GitHub link coming soon.',
+          icon: 'code'
+        },
+        {
+          id: 'facebook',
+          label: 'Facebook',
+          soonLabel: 'Facebook (Soon)',
+          urlKey: 'facebook',
+          ready: true,
+          toastMsg: 'Facebook link coming soon.',
+          icon: 'users'
+        },
+        {
+          id: 'linkedin',
+          label: 'LinkedIn',
+          soonLabel: 'LinkedIn (Soon)',
+          urlKey: 'linkedin',
+          ready: LINKS.linkedinReady,
+          toastMsg: 'LinkedIn is temporarily restricted during recovery — use Website, GitHub, or Facebook for now.',
+          icon: 'briefcase'
+        },
+        {
+          id: 'telegram',
+          label: 'Telegram',
+          soonLabel: 'Telegram (Soon)',
+          urlKey: 'telegram',
+          ready: LINKS.telegramReady,
+          toastMsg: 'Telegram link is being added soon — check Website, GitHub, or Facebook in the meantime.',
+          icon: 'send'
+        }
+      ];
+
+      const PROJECTS = [
+        {
+          id: 'safisha-v2',
+          name: 'Safisha v2',
+          status: 'LIVE • VERCEL',
+          badgeClass: 'bg-lime text-ink',
+          headline: 'Feeds-first hygiene community & automated cleaning marketplace',
+          whatItIs: 'A multi-role platform connecting Kenyan households, verified cleaning shops, and delivery riders across 7 service categories — combining a public community feed with M-Pesa Daraja escrow, live OpenStreetMap tracking, and E2EE inspection chat.',
+          approach: 'Structured around strict module isolation and a single deterministic integer-KES checkout ledger. Customers choose pickup delivery or self drop-off, pay via M-Pesa or cash, and advance bookings manually across synced Customer, Shop, and Driver views with zero timer hacks.',
+          tags: ['Kotlin', 'Compose', 'M-Pesa Daraja', 'E2EE Chat', 'Vercel', 'OpenStreetMap'],
+          liveUrl: LINKS.safishaLive,
+          liveReady: true,
+          liveToast: '',
+          repoUrl: '',
+          repoReady: false,
+          repoToast: 'Safisha v2 source repo is private — tap Open Live to preview the Vercel portal.',
+          icon: 'sparkles'
+        },
+        {
+          id: 'umoja-pwa',
+          name: 'Umoja PWA',
+          status: 'LIVE • STAGING',
+          badgeClass: 'bg-lime text-ink',
+          headline: 'Community celebrations & harambee fundraising platform',
+          whatItIs: 'A full-stack Kenyan community platform built for organizing celebrations, coordinating contributor pledges, and running transparent harambee fundraising campaigns from any smartphone browser.',
+          approach: 'Shipped with a TypeScript monolith combining Express 5, PostgreSQL migrations, React 19, Vite, and Vitest verification suites — designed for mobile-first speed, clean API boundaries, and predictable deployments.',
+          tags: ['TypeScript', 'React 19', 'Express 5', 'PostgreSQL', 'Vite', 'Vitest'],
+          liveUrl: LINKS.umojaLive,
+          liveReady: true,
+          liveToast: '',
+          repoUrl: LINKS.umojaRepo,
+          repoReady: true,
+          repoToast: '',
+          icon: 'heart'
+        },
+        {
+          id: 'pedikonect',
+          name: 'PediKonect',
+          status: 'BUILDING • VERCEL NEXT',
+          badgeClass: 'bg-ink text-lime',
+          headline: 'Hyper-local rider dispatch & booking experience',
+          whatItIs: 'A lightweight, mobile-first local delivery and dispatch web app designed for quick Ruiru / Nairobi bookings, rider handoffs, and straightforward pickup-to-door status tracking.',
+          approach: 'Keeping the frontend lean with zero heavy bundles so orders load fast over Kenyan cellular data, backed by clean state transitions, distance-aware delivery fees, and a one-screen booking checkout ready for M-Pesa STK.',
+          tags: ['HTML/CSS/JS', 'PWA', 'Maps & Dispatch', 'M-Pesa STK', 'Mobile-First'],
+          liveUrl: '',
+          liveReady: false,
+          liveToast: 'PediKonect live preview is shipping to Vercel next — stay tuned!',
+          repoUrl: '',
+          repoReady: false,
+          repoToast: 'PediKonect repo is being prepared for public release.',
+          icon: 'map'
+        },
+        {
+          id: 'nairide',
+          name: 'NaiRide',
+          status: 'OPEN-SOURCE AI',
+          badgeClass: 'bg-loud text-snow',
+          headline: 'Kenyan road-hazard perception & multimodal telemetry pipeline',
+          whatItIs: 'An open-source AI training framework (DriveSync Kenya) tailored to real Kenyan traffic — detecting matatus, boda bodas, pedestrians, unmarked lanes, potholes, and speed bumps where Western highway datasets fall short.',
+          approach: 'Started with a clear YAML class taxonomy and a modular Python ingestion pipeline synchronizing camera frames, GPS, and smartphone IMU telemetry so contributors can annotate and benchmark safely in passive logging mode.',
+          tags: ['Python', 'Computer Vision', 'Sensor Fusion', 'GPS/IMU', 'Open Data'],
+          liveUrl: '',
+          liveReady: false,
+          liveToast: 'NaiRide / DriveSync Kenya is an open-source Python training pipeline — open GitHub Repo to inspect.',
+          repoUrl: LINKS.drivesyncRepo,
+          repoReady: true,
+          repoToast: '',
+          icon: 'cpu'
+        },
+        {
+          id: 'daraja-api',
+          name: 'Daraja API',
+          status: 'PUBLIC REPO',
+          badgeClass: 'bg-snow text-ink',
+          headline: 'Exact-Decimal M-Pesa STK Push, B2C & USSD ledger engine',
+          whatItIs: 'Production-minded fintech engine powering Mkulima KTDA & Tea SACCO operations — pairing RBAC staff consoles with bilingual EN/SW USSD (*384*XXXX#), single-page SMS slips, and automated M-Pesa Daraja payouts.',
+          approach: 'Eliminated floating-point drift by using Python Decimal ROUND_HALF_UP across the full SACCO waterfall (cess, input credits, shares, loans, net wallet), with idempotent callbacks and automatic wallet reversal if any B2C transfer fails.',
+          tags: ['Python', 'Flask', 'M-Pesa Daraja', 'B2C & STK Push', 'USSD/SMS', 'Decimal'],
+          liveUrl: '',
+          liveReady: false,
+          liveToast: 'Daraja API runs as a Flask + SQLAlchemy sandbox service — open GitHub Repo for local setup & tests.',
+          repoUrl: LINKS.mkulimaRepo,
+          repoReady: true,
+          repoToast: '',
+          icon: 'wallet'
+        }
+      ];
+
+      const TOOLBOX_STAGES = [
+        {
+          code: '01',
+          name: 'Discover',
+          tools: ['Field Interviews', 'User Flows', 'M-Pesa Edge Cases', 'GitHub Issues'],
+          aiDoes: 'Summarizes user notes, lists failure states across poor network coverage, and drafts competing flow comparisons fast.',
+          myCall: 'I validate what actually matters on Kenyan phones — payment trust, cash vs. M-Pesa fallbacks, and zero wasted taps.'
+        },
+        {
+          code: '02',
+          name: 'Plan',
+          tools: ['API Contracts', 'SQL Schemas', 'State Machines', 'Pricing Matrices'],
+          aiDoes: 'Scaffolds DTO tables, drafts OpenAPI-style endpoint specs, and flags missing idempotency keys before coding begins.',
+          myCall: 'I lock integer-KES math, role permissions, and milestone transitions in writing so frontend and backend stay honest.'
+        },
+        {
+          code: '03',
+          name: 'Build',
+          tools: ['HTML/CSS/JS', 'TypeScript', 'Python & Flask', 'Kotlin Compose'],
+          aiDoes: 'Accelerates boilerplate, generates repetitive adapters, and helps compare clean layout or algorithm alternatives.',
+          myCall: 'I own architecture, security boundaries, state sync, and every line handling money or user identity.'
+        },
+        {
+          code: '04',
+          name: 'Test',
+          tools: ['Vitest', 'Python E2E Scripts', 'Real Android Phones', 'Browser DevTools'],
+          aiDoes: 'Proposes boundary test cases, spots duplicate selectors or overflow risks, and audits race conditions.',
+          myCall: 'I verify manually on narrow mobile viewports, simulate failed callbacks, and refuse to ship broken console logs.'
+        },
+        {
+          code: '05',
+          name: 'Ship',
+          tools: ['Git & GitHub', 'Vercel', 'Render', 'Build Stamping'],
+          aiDoes: 'Reviews diffs for stray secrets, polishes deployment configs, and tightens release notes.',
+          myCall: 'I push clean commits to main, verify live URLs after deploy, and keep one source of truth for every public link.'
+        }
+      ];
+
+      const PORTRAIT_QUOTES = [
+        "Tap the gears — let's build something sharp!",
+        'Integer KES or exact Decimal — never float math for money.',
+        'Zetech BSc IT Class of 2027, shipping from Ruiru & Nairobi.',
+        'Fast on 3G, crisp on 375px phones, clean on desktop.',
+        'Zero fake timers. Real sync. GitHub → Vercel.'
+      ];
+
+      /* =====================================================================
+         2. ICON LIBRARY & SMALL UTILITIES
+         ===================================================================== */
+      const ICONS = {
+        globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+        code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+        users: '<path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3"/><path d="M22 20v-2a4 4 0 0 0-3-3.87M16 3.13a3 3 0 0 1 0 5.75"/>',
+        briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/>',
+        send: '<path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>',
+        sparkles: '<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z"/>',
+        heart: '<path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/>',
+        map: '<path d="M9 18l-6 3V6l6-3 6 3 6-3v15l-6 3-6-3zM9 3v15M15 6v15"/>',
+        cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+        wallet: '<path d="M3 7a2 2 0 0 1 2-2h14v4H5a2 2 0 0 1-2-2zM3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5"/>'
+      };
+
+      function renderIcon(name, sizeClass = 'w-4 h-4') {
+        const body = ICONS[name] || ICONS.sparkles;
+        return `<svg aria-hidden="true" class="${sizeClass} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+      }
+
+      let toastTimer = null;
+      function showToast(message) {
+        const region = document.getElementById('toast-region');
+        const text = document.getElementById('toast-text');
+        if (!region || !text) return;
+        text.textContent = message;
+        region.classList.add('is-visible');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          region.classList.remove('is-visible');
+        }, 3000);
+      }
+
+      async function copyTextToClipboard(value, successMessage) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(value);
+          } else {
+            throw new Error('Clipboard API unavailable');
+          }
+          showToast(successMessage);
+        } catch {
+          const temp = document.createElement('textarea');
+          temp.value = value;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          temp.remove();
+          showToast(successMessage);
+        }
+      }
+
+      function buildBioPayload(kind) {
+        const liveStatus = (flag, url) => (flag && url ? url : 'Coming soon');
+        const map = {
+          linkedin: {
+            label: 'LinkedIn Bio copied!',
+            text: `Felix Nyakwara Omariba — Full-Stack Fintech & AI Engineer | Final-year BSc IT @ Zetech University ('27) | Ruiru / Nairobi, Kenya.\n\nI build M-Pesa Daraja payment engines (STK Push, B2C, idempotent ledgers), multi-role PWAs, and practical AI tooling for Kenyan roads and communities.\n\nPortfolio: ${LINKS.website}\nGitHub: ${LINKS.github}\nFacebook: ${LINKS.facebook}\nTelegram: ${liveStatus(LINKS.telegramReady, LINKS.telegram)}`
+          },
+          github: {
+            label: 'GitHub README bio copied!',
+            text: `# Hi, I'm Felix Nyakwara Omariba\n\nFull-Stack Fintech & AI Engineer • BSc IT @ Zetech University (Class of 2027) • Ruiru / Nairobi, Kenya\n\n- Building **M-Pesa Daraja** APIs, **multi-role PWAs**, and **open-source Kenyan traffic AI**\n- Featured: Safisha v2 (${LINKS.safishaLive}) • Umoja (${LINKS.umojaRepo}) • DriveSync Kenya (${LINKS.drivesyncRepo}) • Mkulima (${LINKS.mkulimaRepo})\n- Website: ${LINKS.website}\n- LinkedIn: ${liveStatus(LINKS.linkedinReady, LINKS.linkedin)}`
+          },
+          facebook: {
+            label: 'Facebook Bio copied!',
+            text: `Felix Nyakwara Omariba • Full-Stack Fintech & AI Engineer in Ruiru / Nairobi, Kenya. Zetech University BSc IT ('27). Shipping M-Pesa Daraja apps, PWAs & AI tools. Live site: ${LINKS.website} | Code: ${LINKS.github}`
+          },
+          telegram: {
+            label: 'Telegram Bio copied!',
+            text: `Felix Omariba | Full-Stack Fintech & AI Engineer (Nairobi, KE) • Zetech '27 • M-Pesa Daraja, PWAs & AI • ${LINKS.website} • ${LINKS.github}`
+          }
+        };
+        return map[kind] || map.github;
+      }
+
+      /* =====================================================================
+         3. POINTER-FOLLOW RADIAL GLOW FOR 4-LAYER GLASS PILLS
+         ===================================================================== */
+      function bindGlassGlow() {
+        document.addEventListener('pointermove', (event) => {
+          const pill = event.target.closest('.glass-pill');
+          if (!pill) return;
+          const rect = pill.getBoundingClientRect();
+          const x = ((event.clientX - rect.left) / rect.width) * 100;
+          const y = ((event.clientY - rect.top) / rect.height) * 100;
+          pill.style.setProperty('--mx', `${x.toFixed(1)}%`);
+          pill.style.setProperty('--my', `${y.toFixed(1)}%`);
+        }, { passive: true });
+      }
+
+      /* =====================================================================
+         4. INTERACTIVE ORBIT RING (10 CARDS = 5 PROJECTS + 5 CHANNELS)
+         ===================================================================== */
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const appState = {
+        motionPaused: prefersReduced,
+        orbitHovered: false,
+        orbitAngle: 0,
+        activeProjectId: PROJECTS[0].id,
+        activeStageIndex: 0,
+        quoteIndex: 0,
+        gearClickOffset: 0
+      };
+
+      const orbitNodes = [];
+      let orbitRx = 260;
+      let orbitRy = 130;
+
+      function measureOrbitEllipse() {
+        const stage = document.getElementById('orbit-stage');
+        const ellipse = document.getElementById('orbit-ellipse');
+        if (!stage || !ellipse) return;
+        const w = stage.clientWidth;
+        const h = stage.clientHeight;
+        const isMobile = w < 640;
+        const padX = isMobile ? 42 : 88;
+        const padY = isMobile ? 24 : 44;
+        orbitRx = Math.max(106, Math.min(370, w / 2 - padX));
+        orbitRy = Math.max(114, Math.min(168, h / 2 - padY));
+        ellipse.setAttribute('rx', String(orbitRx));
+        ellipse.setAttribute('ry', String(orbitRy));
+      }
+
+      function createChannelElement(channel, className, contentHtml) {
+        const url = LINKS[channel.urlKey];
+        if (channel.ready && url) {
+          const anchor = document.createElement('a');
+          anchor.href = url;
+          anchor.target = '_blank';
+          anchor.rel = 'noopener noreferrer';
+          anchor.className = className;
+          anchor.innerHTML = contentHtml;
+          return anchor;
+        }
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = className;
+        btn.innerHTML = contentHtml;
+        btn.addEventListener('click', () => showToast(channel.toastMsg));
+        return btn;
+      }
+
+      function buildOrbitRing() {
+        const layer = document.getElementById('orbit-layer');
+        const stage = document.getElementById('orbit-stage');
+        if (!layer || !stage) return;
+
+        const alternating = [];
+        for (let i = 0; i < 5; i++) {
+          alternating.push({ kind: 'project', data: PROJECTS[i] });
+          alternating.push({ kind: 'channel', data: CHANNEL_DEFS[i] });
+        }
+
+        alternating.forEach((entry, index) => {
+          let el;
+          if (entry.kind === 'project') {
+            el = document.createElement('button');
+            el.type = 'button';
+            el.className = 'glass-pill on-loud orbit-item';
+            el.innerHTML = `${renderIcon(entry.data.icon, 'hidden sm:block w-3.5 h-3.5 sm:w-4 sm:h-4')}<span>${entry.data.name}</span>`;
+            el.addEventListener('click', () => jumpToProject(entry.data.id));
+          } else {
+            const ch = entry.data;
+            const display = ch.ready && LINKS[ch.urlKey] ? ch.label : ch.soonLabel;
+            const cls = `glass-pill on-loud orbit-item is-channel${ch.ready && LINKS[ch.urlKey] ? '' : ' is-soon'}`;
+            el = createChannelElement(ch, cls, `${renderIcon(ch.icon, 'hidden sm:block w-3.5 h-3.5 sm:w-4 sm:h-4')}<span>${display}</span>`);
+          }
+
+          el.addEventListener('mouseenter', () => { appState.orbitHovered = true; });
+          el.addEventListener('mouseleave', () => { appState.orbitHovered = false; });
+          el.addEventListener('focus', () => { appState.orbitHovered = true; });
+          el.addEventListener('blur', () => { appState.orbitHovered = false; });
+
+          layer.appendChild(el);
+          orbitNodes.push({ el, index });
+        });
+
+        measureOrbitEllipse();
+        positionOrbitNodes();
+
+        if (window.ResizeObserver) {
+          const ro = new ResizeObserver(() => {
+            measureOrbitEllipse();
+            positionOrbitNodes();
+          });
+          ro.observe(stage);
+        } else {
+          window.addEventListener('resize', () => {
+            measureOrbitEllipse();
+            positionOrbitNodes();
+          });
+        }
+      }
+
+      function positionOrbitNodes() {
+        const stage = document.getElementById('orbit-stage');
+        const isMobile = stage ? stage.clientWidth < 640 : false;
+        const count = orbitNodes.length;
+        for (let i = 0; i < count; i++) {
+          const node = orbitNodes[i];
+          const theta = appState.orbitAngle + (i / count) * Math.PI * 2 - Math.PI / 2;
+          const x = orbitRx * Math.cos(theta);
+          const y = orbitRy * Math.sin(theta);
+          const depth = (Math.sin(theta) + 1) / 2;
+          const scale = isMobile ? 0.94 + depth * 0.08 : 0.88 + depth * 0.16;
+          node.el.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px)) scale(${scale.toFixed(3)})`;
+          node.el.style.zIndex = String(Math.round(5 + depth * 22));
+        }
+      }
+
+      /* =====================================================================
+         5. PROJECT SHELF & ACTIVE STORY CARD
+         ===================================================================== */
+      function renderProjectShelf() {
+        const shelf = document.getElementById('project-shelf');
+        if (!shelf) return;
+        shelf.innerHTML = '';
+
+        PROJECTS.forEach((project) => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.role = 'tab';
+          card.id = `shelf-tab-${project.id}`;
+          card.setAttribute('aria-selected', String(project.id === appState.activeProjectId));
+          card.setAttribute('aria-controls', 'project-story');
+          card.className = 'shelf-card shrink-0 snap-start w-[238px] sm:w-[228px] lg:flex-1 lg:min-w-[198px] p-4 text-left flex flex-col gap-2.5';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg border-2 border-ink bg-snow text-ink">${renderIcon(project.icon, 'w-4 h-4')}</span>
+              <span class="rounded-full border border-ink px-2 py-0.5 font-pill text-[10px] font-bold tracking-wide ${project.badgeClass}">${project.status.split('•')[0].trim()}</span>
+            </div>
+            <div>
+              <h3 class="font-display font-extrabold text-lg leading-tight">${project.name}</h3>
+              <p class="mt-1 text-xs font-medium text-ink/70 line-clamp-2">${project.headline}</p>
+            </div>
+          `;
+          card.addEventListener('click', () => {
+            selectProject(project.id, false);
+          });
+          shelf.appendChild(card);
+        });
+      }
+
+      function renderActiveStory() {
+        const story = document.getElementById('project-story');
+        if (!story) return;
+        const project = PROJECTS.find((p) => p.id === appState.activeProjectId) || PROJECTS[0];
+
+        const tagsHtml = project.tags
+          .map((tag) => `<span class="rounded-full border-2 border-ink bg-snow px-3 py-1 font-pill text-xs font-semibold">${tag}</span>`)
+          .join('');
+
+        story.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="inline-flex items-center gap-1.5 rounded-full border-2 border-ink px-3.5 py-1 font-pill text-xs font-bold tracking-wide ${project.badgeClass}">${project.status}</span>
+            <div class="flex flex-wrap gap-2">${tagsHtml}</div>
+          </div>
+
+          <h3 class="mt-5 font-display font-black text-2xl sm:text-4xl tracking-[-0.03em] leading-tight">
+            ${project.name}: <span class="text-loud">${project.headline}</span>
+          </h3>
+
+          <div class="mt-6 grid gap-5 md:grid-cols-2">
+            <div class="rounded-2xl border-2 border-ink bg-[#F7F8FA] p-5">
+              <p class="font-pill font-bold text-xs uppercase tracking-wider text-loud">What it is</p>
+              <p class="mt-2 text-[15px] leading-relaxed text-ink/85">${project.whatItIs}</p>
+            </div>
+            <div class="rounded-2xl border-2 border-ink bg-[#F6FFCC] p-5">
+              <p class="font-pill font-bold text-xs uppercase tracking-wider text-ink">How I approached it</p>
+              <p class="mt-2 text-[15px] leading-relaxed text-ink/85">${project.approach}</p>
+            </div>
+          </div>
+
+          <div class="mt-7 flex flex-wrap gap-3" id="story-actions"></div>
+        `;
+
+        const actions = document.getElementById('story-actions');
+
+        if (project.liveReady && project.liveUrl) {
+          const liveA = document.createElement('a');
+          liveA.href = project.liveUrl;
+          liveA.target = '_blank';
+          liveA.rel = 'noopener noreferrer';
+          liveA.className = 'brutal-btn inline-flex items-center gap-2 bg-loud text-snow px-5 py-2.5 text-sm';
+          liveA.innerHTML = `${renderIcon('globe', 'w-4 h-4')}<span>Open Live</span>`;
+          actions.appendChild(liveA);
+        } else {
+          const liveBtn = document.createElement('button');
+          liveBtn.type = 'button';
+          liveBtn.className = 'brutal-btn inline-flex items-center gap-2 bg-[#E9ECEF] text-ink px-5 py-2.5 text-sm';
+          liveBtn.innerHTML = `${renderIcon('globe', 'w-4 h-4')}<span>Open Live</span>`;
+          liveBtn.addEventListener('click', () => showToast(project.liveToast));
+          actions.appendChild(liveBtn);
+        }
+
+        if (project.repoReady && project.repoUrl) {
+          const repoA = document.createElement('a');
+          repoA.href = project.repoUrl;
+          repoA.target = '_blank';
+          repoA.rel = 'noopener noreferrer';
+          repoA.className = 'brutal-btn inline-flex items-center gap-2 bg-ink text-snow px-5 py-2.5 text-sm';
+          repoA.innerHTML = `${renderIcon('code', 'w-4 h-4')}<span>GitHub Repo</span>`;
+          actions.appendChild(repoA);
+        } else {
+          const repoBtn = document.createElement('button');
+          repoBtn.type = 'button';
+          repoBtn.className = 'brutal-btn inline-flex items-center gap-2 bg-snow text-ink border-dashed px-5 py-2.5 text-sm';
+          repoBtn.innerHTML = `${renderIcon('code', 'w-4 h-4')}<span>GitHub Repo</span>`;
+          repoBtn.addEventListener('click', () => showToast(project.repoToast));
+          actions.appendChild(repoBtn);
+        }
+
+        const blurbBtn = document.createElement('button');
+        blurbBtn.type = 'button';
+        blurbBtn.className = 'brutal-btn inline-flex items-center gap-2 bg-lime text-ink px-5 py-2.5 text-sm';
+        blurbBtn.textContent = 'Copy Share Blurb';
+        blurbBtn.addEventListener('click', () => {
+          const primaryLink = project.liveReady && project.liveUrl
+            ? project.liveUrl
+            : (project.repoReady && project.repoUrl ? project.repoUrl : LINKS.website);
+          const blurb = `${project.name} by Felix Nyakwara Omariba — ${project.headline}. Stack: ${project.tags.join(', ')}. Check it out: ${primaryLink}`;
+          copyTextToClipboard(blurb, `${project.name} share blurb copied!`);
+        });
+        actions.appendChild(blurbBtn);
+      }
+
+      function selectProject(projectId, scrollTabIntoView) {
+        appState.activeProjectId = projectId;
+        PROJECTS.forEach((project) => {
+          const tab = document.getElementById(`shelf-tab-${project.id}`);
+          if (tab) {
+            const active = project.id === projectId;
+            tab.setAttribute('aria-selected', String(active));
+            if (active && scrollTabIntoView) {
+              tab.scrollIntoView({ behavior: appState.motionPaused ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+            }
+          }
+        });
+        renderActiveStory();
+      }
+
+      function jumpToProject(projectId) {
+        selectProject(projectId, true);
+        const workSection = document.getElementById('work');
+        if (workSection) {
+          workSection.scrollIntoView({ behavior: appState.motionPaused ? 'auto' : 'smooth', block: 'start' });
+        }
+      }
+
+      /* =====================================================================
+         6. TOOLBOX 5-STAGE INTERACTIVE SLIDER
+         ===================================================================== */
+      function renderToolboxControls() {
+        const group = document.getElementById('toolbox-stages');
+        if (!group) return;
+        group.innerHTML = '';
+
+        TOOLBOX_STAGES.forEach((stage, index) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.stage = String(index);
+          btn.className = 'brutal-btn px-3.5 sm:px-4 py-2 text-xs sm:text-sm';
+          btn.textContent = `${stage.code} ${stage.name}`;
+          btn.addEventListener('click', () => updateToolboxStage(index));
+          group.appendChild(btn);
+        });
+      }
+
+      function updateToolboxStage(index) {
+        const clamped = Math.max(0, Math.min(TOOLBOX_STAGES.length - 1, index));
+        appState.activeStageIndex = clamped;
+        const stage = TOOLBOX_STAGES[clamped];
+
+        const slider = document.getElementById('toolbox-slider');
+        if (slider) {
+          slider.value = String(clamped);
+          slider.style.setProperty('--fill', `${(clamped / (TOOLBOX_STAGES.length - 1)) * 100}%`);
+        }
+
+        document.querySelectorAll('#toolbox-stages button').forEach((btn, i) => {
+          const active = i === clamped;
+          btn.setAttribute('aria-pressed', String(active));
+          btn.classList.toggle('bg-lime', active);
+          btn.classList.toggle('text-ink', active);
+          btn.classList.toggle('bg-snow', !active);
+        });
+
+        const detail = document.getElementById('toolbox-detail');
+        if (!detail) return;
+        const toolChips = stage.tools
+          .map((tool) => `<span class="rounded-full border-2 border-ink bg-lime/65 px-3 py-1 font-pill text-xs font-semibold">${tool}</span>`)
+          .join('');
+
+        detail.innerHTML = `
+          <div class="rounded-2xl border-2 border-ink bg-[#F7F8FA] p-5">
+            <p class="font-pill font-bold text-xs uppercase tracking-wider text-loud">Tools</p>
+            <h3 class="mt-1 font-display font-extrabold text-xl">${stage.code} ${stage.name}</h3>
+            <div class="mt-3 flex flex-wrap gap-2">${toolChips}</div>
+          </div>
+          <div class="rounded-2xl border-2 border-ink bg-ink text-snow p-5">
+            <p class="font-pill font-bold text-xs uppercase tracking-wider text-lime">What AI does</p>
+            <p class="mt-2 text-[15px] leading-relaxed text-snow/90">${stage.aiDoes}</p>
+          </div>
+          <div class="rounded-2xl border-2 border-ink bg-lime p-5">
+            <p class="font-pill font-bold text-xs uppercase tracking-wider text-ink">My call</p>
+            <p class="mt-2 text-[15px] font-medium leading-relaxed text-ink">${stage.myCall}</p>
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+         7. PROCEDURAL INTERLOCKING SVG GEARS (36, 12, 9 TEETH)
+         ===================================================================== */
+      function buildGearPath(teeth, outerR, innerR, holeR) {
+        const step = (Math.PI * 2) / teeth;
+        let d = '';
+        for (let i = 0; i < teeth; i++) {
+          const base = i * step;
+          const a0 = base - step * 0.24;
+          const a1 = base - step * 0.14;
+          const a2 = base + step * 0.14;
+          const a3 = base + step * 0.24;
+          const p0x = Math.cos(a0) * innerR;
+          const p0y = Math.sin(a0) * innerR;
+          const p1x = Math.cos(a1) * outerR;
+          const p1y = Math.sin(a1) * outerR;
+          const p2x = Math.cos(a2) * outerR;
+          const p2y = Math.sin(a2) * outerR;
+          const p3x = Math.cos(a3) * innerR;
+          const p3y = Math.sin(a3) * innerR;
+          d += (i === 0 ? `M ${p0x.toFixed(2)} ${p0y.toFixed(2)}` : ` L ${p0x.toFixed(2)} ${p0y.toFixed(2)}`);
+          d += ` L ${p1x.toFixed(2)} ${p1y.toFixed(2)} L ${p2x.toFixed(2)} ${p2y.toFixed(2)} L ${p3x.toFixed(2)} ${p3y.toFixed(2)}`;
+        }
+        d += ' Z';
+        if (holeR > 0) {
+          d += ` M ${holeR} 0 A ${holeR} ${holeR} 0 1 0 ${-holeR} 0 A ${holeR} ${holeR} 0 1 0 ${holeR} 0 Z`;
+        }
+        return d;
+      }
+
+      const GEAR_MATH = {
+        cx: 206,
+        cy: 222,
+        module: 6.4,
+        alphaRed: (-46 * Math.PI) / 180,
+        alphaInk: (146 * Math.PI) / 180
+      };
+
+      function initGears() {
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const rimG = document.getElementById('gear-rim-36');
+        const redG = document.getElementById('gear-red-12');
+        const inkG = document.getElementById('gear-ink-9');
+        if (!rimG || !redG || !inkG) return;
+
+        const m = GEAR_MATH.module;
+        const r36 = 18 * m;
+        const r12 = 6 * m;
+        const r9 = 4.5 * m;
+
+        const rimPath = document.createElementNS(svgNS, 'path');
+        rimPath.setAttribute('d', buildGearPath(36, r36 + m * 0.9, r36 - m * 1.05, 82));
+        rimPath.setAttribute('fill', '#FDFDFF');
+        rimPath.setAttribute('fill-rule', 'evenodd');
+        rimPath.setAttribute('stroke', '#111111');
+        rimPath.setAttribute('stroke-width', '3');
+        rimPath.setAttribute('stroke-linejoin', 'round');
+        rimG.appendChild(rimPath);
+
+        const redPath = document.createElementNS(svgNS, 'path');
+        redPath.setAttribute('d', buildGearPath(12, r12 + m * 0.9, r12 - m * 1.05, 11.5));
+        redPath.setAttribute('fill', '#F42902');
+        redPath.setAttribute('fill-rule', 'evenodd');
+        redPath.setAttribute('stroke', '#111111');
+        redPath.setAttribute('stroke-width', '3');
+        redPath.setAttribute('stroke-linejoin', 'round');
+        redG.appendChild(redPath);
+
+        const inkPath = document.createElementNS(svgNS, 'path');
+        inkPath.setAttribute('d', buildGearPath(9, r9 + m * 0.9, r9 - m * 1.05, 8.5));
+        inkPath.setAttribute('fill', '#111111');
+        inkPath.setAttribute('fill-rule', 'evenodd');
+        inkPath.setAttribute('stroke', '#FDFDFF');
+        inkPath.setAttribute('stroke-width', '2');
+        inkPath.setAttribute('stroke-linejoin', 'round');
+        inkG.appendChild(inkPath);
+
+        applyGearTransforms(0);
+
+        const trigger = document.getElementById('geared-portrait-card');
+        const bubble = document.getElementById('portrait-bubble');
+        if (trigger && bubble) {
+          trigger.addEventListener('click', () => {
+            appState.quoteIndex = (appState.quoteIndex + 1) % PORTRAIT_QUOTES.length;
+            appState.gearClickOffset += 20;
+            bubble.textContent = PORTRAIT_QUOTES[appState.quoteIndex];
+            bubble.classList.remove('bubble-pop');
+            void bubble.offsetWidth;
+            bubble.classList.add('bubble-pop');
+            applyGearTransforms(appState.motionPaused ? appState.gearClickOffset : window.scrollY * 0.08 + appState.gearClickOffset);
+          });
+        }
+      }
+
+      function applyGearTransforms(angleDeg) {
+        const rimG = document.getElementById('gear-rim-36');
+        const redG = document.getElementById('gear-red-12');
+        const inkG = document.getElementById('gear-ink-9');
+        if (!rimG || !redG || !inkG) return;
+
+        const m = GEAR_MATH.module;
+        const r36 = 18 * m;
+        const r12 = 6 * m;
+        const r9 = 4.5 * m;
+
+        const dRed = r36 + r12;
+        const dInk = r36 + r9;
+
+        const redX = GEAR_MATH.cx + Math.cos(GEAR_MATH.alphaRed) * dRed;
+        const redY = GEAR_MATH.cy + Math.sin(GEAR_MATH.alphaRed) * dRed;
+        const inkX = GEAR_MATH.cx + Math.cos(GEAR_MATH.alphaInk) * dInk;
+        const inkY = GEAR_MATH.cy + Math.sin(GEAR_MATH.alphaInk) * dInk;
+
+        const a36 = angleDeg;
+        const aRedDeg = (GEAR_MATH.alphaRed * 180) / Math.PI;
+        const aInkDeg = (GEAR_MATH.alphaInk * 180) / Math.PI;
+
+        const redRot = aRedDeg + 180 + 180 / 12 - (a36 - aRedDeg) * (36 / 12);
+        const inkRot = aInkDeg + 180 + 180 / 9 - (a36 - aInkDeg) * (36 / 9);
+
+        rimG.setAttribute('transform', `translate(${GEAR_MATH.cx} ${GEAR_MATH.cy}) rotate(${a36.toFixed(2)})`);
+        redG.setAttribute('transform', `translate(${redX.toFixed(2)} ${redY.toFixed(2)}) rotate(${redRot.toFixed(2)})`);
+        inkG.setAttribute('transform', `translate(${inkX.toFixed(2)} ${inkY.toFixed(2)}) rotate(${inkRot.toFixed(2)})`);
+      }
+
+      /* =====================================================================
+         8. CONTACT CHANNEL ROW & NAVIGATION SCROLL SPY
+         ===================================================================== */
+      function renderContactChannels() {
+        const container = document.getElementById('contact-channels');
+        if (!container) return;
+        container.innerHTML = '';
+
+        CHANNEL_DEFS.forEach((ch) => {
+          const isLive = ch.ready && Boolean(LINKS[ch.urlKey]);
+          const label = isLive ? ch.label : ch.soonLabel;
+          const classes = isLive
+            ? 'brutal-btn inline-flex items-center gap-2 bg-snow text-ink hover:bg-lime px-5 py-2.5 text-sm'
+            : 'brutal-btn inline-flex items-center gap-2 bg-ink text-lime border-dashed px-5 py-2.5 text-sm';
+          const el = createChannelElement(ch, classes, `${renderIcon(ch.icon, 'w-4 h-4')}<span>${label}</span>`);
+          container.appendChild(el);
+        });
+      }
+
+      function initScrollSpyAndMarkers() {
+        const navLinks = Array.from(document.querySelectorAll('#site-nav a[data-nav]'));
+        const sectionIds = ['hero', 'work', 'toolbox', 'about', 'contact'];
+        const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+
+        if ('IntersectionObserver' in window) {
+          const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const activeId = entry.target.id;
+              navLinks.forEach((link) => {
+                link.setAttribute('aria-current', String(link.dataset.nav === activeId));
+              });
+            });
+          }, { rootMargin: '-38% 0px -50% 0px', threshold: 0.05 });
+
+          sections.forEach((sec) => navObserver.observe(sec));
+
+          const markerObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                markerObserver.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.2 });
+
+          document.querySelectorAll('section, footer').forEach((sec) => markerObserver.observe(sec));
+        } else {
+          document.querySelectorAll('section, footer').forEach((sec) => sec.classList.add('in-view'));
+        }
+      }
+
+      /* =====================================================================
+         9. MOTION PAUSE TOGGLE & ANIMATION LOOP
+         ===================================================================== */
+      function syncMotionUI() {
+        const toggle = document.getElementById('motion-toggle');
+        const label = document.getElementById('motion-label');
+        const dot = document.getElementById('motion-dot');
+        document.documentElement.classList.toggle('motion-paused', appState.motionPaused);
+        if (toggle) toggle.setAttribute('aria-pressed', String(appState.motionPaused));
+        if (label) label.textContent = appState.motionPaused ? 'Resume motion' : 'Pause motion';
+        if (dot) dot.classList.toggle('bg-snow', appState.motionPaused);
+        if (dot) dot.classList.toggle('bg-lime', !appState.motionPaused);
+      }
+
+      let lastFrameTime = performance.now();
+      function tick(now) {
+        const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+        lastFrameTime = now;
+        if (!appState.motionPaused && !appState.orbitHovered) {
+          appState.orbitAngle += dt * 0.22;
+          positionOrbitNodes();
+        }
+        requestAnimationFrame(tick);
+      }
+
+      /* =====================================================================
+         10. INITIALIZE ONCE
+         ===================================================================== */
+      function boot() {
+        bindGlassGlow();
+        buildOrbitRing();
+        renderProjectShelf();
+        renderActiveStory();
+        renderToolboxControls();
+        updateToolboxStage(0);
+        initGears();
+        renderContactChannels();
+        initScrollSpyAndMarkers();
+        syncMotionUI();
+
+        document.querySelectorAll('#role-pills button[data-jump-project]').forEach((btn) => {
+          btn.addEventListener('click', () => jumpToProject(btn.dataset.jumpProject));
+        });
+
+        const slider = document.getElementById('toolbox-slider');
+        if (slider) {
+          slider.addEventListener('input', (event) => updateToolboxStage(Number(event.target.value)));
+        }
+
+        document.querySelectorAll('#bio-copy-group button[data-copy-bio]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const payload = buildBioPayload(btn.dataset.copyBio);
+            copyTextToClipboard(payload.text, payload.label);
+          });
+        });
+
+        const motionToggle = document.getElementById('motion-toggle');
+        if (motionToggle) {
+          motionToggle.addEventListener('click', () => {
+            appState.motionPaused = !appState.motionPaused;
+            syncMotionUI();
+            showToast(appState.motionPaused ? 'Motion paused.' : 'Motion resumed.');
+          });
+        }
+
+        window.addEventListener('scroll', () => {
+          if (!appState.motionPaused) {
+            applyGearTransforms(window.scrollY * 0.08 + appState.gearClickOffset);
+          }
+        }, { passive: true });
+
+        requestAnimationFrame(tick);
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>
