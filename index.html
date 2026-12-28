@@ -1188,19 +1188,19 @@
         {
           id: 'linkedin',
           label: 'LinkedIn',
-          soonLabel: 'LinkedIn',
+          soonLabel: 'LinkedIn (Soon)',
           urlKey: 'linkedin',
           ready: LINKS.linkedinReady,
-          toastMsg: 'Send your LinkedIn link to wire this live.',
+          toastMsg: 'LinkedIn coming soon — check Website, Facebook, or GitHub for now.',
           icon: 'briefcase'
         },
         {
           id: 'telegram',
           label: 'Telegram',
-          soonLabel: 'Telegram',
+          soonLabel: 'Telegram (Soon)',
           urlKey: 'telegram',
           ready: LINKS.telegramReady,
-          toastMsg: 'Send your Telegram username to wire this live.',
+          toastMsg: 'Telegram coming soon — check Website, Facebook, or GitHub for now.',
           icon: 'send'
         }
       ];
@@ -2104,10 +2104,14 @@
           accountOrder.forEach((id) => {
             const def = CHANNEL_DEFS.find((c) => c.id === id);
             if (!def) return;
+            const isLive = def.ready && Boolean(LINKS[def.urlKey]);
+            const displayLabel = isLive ? def.label : def.soonLabel;
             const classes = id === 'github'
               ? 'action-pill bg-[#0B0B0D] text-white border-transparent hover:bg-loud px-5 py-2.5 text-xs sm:text-sm'
-              : 'action-pill bg-white/90 text-[#0B0B0D] border-transparent hover:bg-white px-5 py-2.5 text-xs sm:text-sm';
-            const el = createChannelElement(def, classes, `${renderIcon(def.icon, 'w-4 h-4')}<span>${def.label}</span>`);
+              : (isLive
+                  ? 'action-pill bg-white/90 text-[#0B0B0D] border-transparent hover:bg-white px-5 py-2.5 text-xs sm:text-sm'
+                  : 'action-pill bg-white/55 text-[#0B0B0D]/80 border-dashed border-[#0B0B0D]/25 hover:bg-white/80 px-5 py-2.5 text-xs sm:text-sm');
+            const el = createChannelElement(def, classes, `${renderIcon(def.icon, 'w-4 h-4')}<span>${displayLabel}</span>`);
             aboutLinks.appendChild(el);
           });
         }
@@ -2118,9 +2122,9 @@
 
         const featuredCols = [
           { id: 'website', label: 'Website', sub: 'omariba.vercel.app' },
-          { id: 'linkedin', label: 'LinkedIn', sub: 'Link pending' },
+          { id: 'linkedin', label: 'LinkedIn', sub: 'Coming soon' },
           { id: 'facebook', label: 'Facebook', sub: 'Latest updates' },
-          { id: 'telegram', label: 'Telegram', sub: 'Link pending' },
+          { id: 'telegram', label: 'Telegram', sub: 'Coming soon' },
           { id: 'github', label: 'GitHub', sub: 'Repos & code' }
         ];
 
